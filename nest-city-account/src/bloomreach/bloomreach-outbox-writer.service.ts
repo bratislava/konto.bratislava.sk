@@ -7,6 +7,7 @@ import {
   BloomreachCustomerCommandData,
   BloomreachEventCommandData,
   BloomreachEventLogContext,
+  BloomreachUnverificationReasonEnum,
   Consent,
   isBloomreachEventCommandData,
 } from './bloomreach.types'
@@ -58,6 +59,15 @@ export class BloomreachOutboxWriterService {
         this.upsertPendingEventCommand(externalId, commandData, terminal)
       )
     )
+  }
+
+  async queueUnverificationEvent(
+    externalId: string,
+    reason: BloomreachUnverificationReasonEnum
+  ): Promise<void> {
+    const { commandData } = this.payloadBuilder.buildUnverificationEventCommand(externalId, reason)
+
+    await this.upsertPendingEventCommand(externalId, commandData, false)
   }
 
   private async upsertPendingEventCommand(

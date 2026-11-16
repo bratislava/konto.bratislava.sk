@@ -67,6 +67,10 @@ export interface BloomreachConsentEventProperties {
   valid_until: string
 }
 
+export interface BloomreachUnverificationEventProperties {
+  reason: BloomreachUnverificationReasonEnum
+}
+
 interface BloomreachEventCommandDataBase<
   EventType extends BloomreachEventNameEnum,
   Properties extends object,
@@ -83,8 +87,14 @@ export type BloomreachConsentEventCommandData = BloomreachEventCommandDataBase<
   BloomreachConsentEventProperties
 >
 
+export type BloomreachUnverificationEventCommandData = BloomreachEventCommandDataBase<
+  BloomreachEventNameEnum.UNVERIFICATION,
+  BloomreachUnverificationEventProperties
+>
+
 /** Discriminated by `event_type`, each event type has its own properties shape. */
-export type BloomreachEventCommandData = BloomreachConsentEventCommandData
+export type BloomreachEventCommandData =
+  BloomreachConsentEventCommandData | BloomreachUnverificationEventCommandData
 
 /**
  * Identifies an event command in logs and errors, with its dedup key properties (e.g. `category`).
@@ -203,6 +213,12 @@ export const BloomreachExportEventsResponseSchema = z.object({
 
 export enum BloomreachEventNameEnum {
   CONSENT = 'consent',
+  UNVERIFICATION = 'un_verification',
+}
+
+export enum BloomreachUnverificationReasonEnum {
+  /** Verified by RFO, but IAM could not find the person with the data we currently have */
+  IAM_NOT_FOUND = 'iam_not_found',
 }
 
 export enum BloomreachConsentActionEnum {

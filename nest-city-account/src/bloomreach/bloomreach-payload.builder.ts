@@ -15,6 +15,8 @@ import {
   BloomreachCustomerCommand,
   BloomreachEventCommand,
   BloomreachEventNameEnum,
+  BloomreachUnverificationEventCommandData,
+  BloomreachUnverificationReasonEnum,
   Consent,
 } from './bloomreach.types'
 import { BloomreachContactDatabaseService } from './contact-database/bloomreach-contact-database.service'
@@ -150,6 +152,24 @@ export class BloomreachPayloadBuilder {
           ...anonymizationFlags,
         },
         update_timestamp: timestamp,
+      },
+    }
+  }
+
+  buildUnverificationEventCommand(
+    externalId: string,
+    reason: BloomreachUnverificationReasonEnum
+  ): BloomreachEventCommand<BloomreachUnverificationEventCommandData> {
+    return {
+      commandName: BloomreachCommandNameEnum.CUSTOMERS_EVENTS,
+      commandData: {
+        kind: BloomreachCommandDataKind.EVENT,
+        customer_ids: {
+          city_account_id: externalId,
+        },
+        properties: { reason },
+        event_type: BloomreachEventNameEnum.UNVERIFICATION,
+        timestamp: nowUnixSeconds(),
       },
     }
   }

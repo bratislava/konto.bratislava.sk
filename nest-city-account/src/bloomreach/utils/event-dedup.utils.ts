@@ -20,6 +20,7 @@ const EVENT_DEDUP_PROPERTIES: {
   ) => Record<string, string>
 } = {
   [BloomreachEventNameEnum.CONSENT]: (data) => ({ category: data.properties.category }),
+  [BloomreachEventNameEnum.UNVERIFICATION]: () => ({}),
 }
 
 function eventDedupProperties(data: BloomreachEventCommandData): Record<string, string> {

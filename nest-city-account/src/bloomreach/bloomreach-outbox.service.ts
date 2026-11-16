@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common'
 
 import BaConfigService from '../config/ba-config.service'
 import { ConsentEnum } from '../generated/prisma/enums'
-import { Consent } from './bloomreach.types'
+import { BloomreachUnverificationReasonEnum, Consent } from './bloomreach.types'
 import { BloomreachOutboxWriterService } from './bloomreach-outbox-writer.service'
 import { nowUnixSeconds } from './bloomreach-payload.builder'
 
@@ -79,6 +79,29 @@ export class BloomreachOutboxService {
       },
       'Failed to queue consent events',
       { externalId, userId, userType, eventCount: consents.length }
+    )
+  }
+
+  /**
+   * Track that the customer's identity verification was revoked.
+   *
+   * Bloomreach should set/reset its attributes in a scenario based on this event.
+   */
+  async trackUnverification(
+    externalId: string,
+    reason: BloomreachUnverificationReasonEnum
+  ): Promise<void> {
+    if (this.baConfigService.bloomreach.integrationState !== 'ACTIVE') {
+      return
+    }
+
+    await this.queueOrLogFailure(
+      async () => {
+        await this.outboxWriter.queueUnverificationEvent(externalId, reason)
+        this.logger.debug(`Queued unverification event for ${externalId}`)
+      },
+      'Failed to queue unverification event',
+      { externalId, reason }
     )
   }
 

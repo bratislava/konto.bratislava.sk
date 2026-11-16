@@ -15,6 +15,7 @@ import {
   BloomreachCommandNameEnum,
   BloomreachConsentActionEnum,
   BloomreachEventNameEnum,
+  BloomreachUnverificationReasonEnum,
 } from '../bloomreach.types'
 import { BloomreachOutboxWriterService } from '../bloomreach-outbox-writer.service'
 import { BloomreachPayloadBuilder } from '../bloomreach-payload.builder'
@@ -385,6 +386,61 @@ describe('BloomreachOutboxWriterService', () => {
         },
         alert: true,
         error: downgradeError,
+      })
+    })
+  })
+
+  describe('queueUnverificationEvent', () => {
+    const unVerificationCommand = {
+      commandName: BloomreachCommandNameEnum.CUSTOMERS_EVENTS as const,
+      commandData: {
+        kind: BloomreachCommandDataKind.EVENT as const,
+        customer_ids: { city_account_id: externalId },
+        event_type: BloomreachEventNameEnum.UNVERIFICATION as const,
+        properties: { reason: BloomreachUnverificationReasonEnum.IAM_NOT_FOUND },
+        timestamp: NEW_TIMESTAMP,
+      },
+    }
+
+    it('should create a new non-terminal PENDING event entry when none exists', async () => {
+      payloadBuilder.buildUnverificationEventCommand.mockReturnValue(unVerificationCommand)
+      prismaMock.bloomreachOutbox.findFirst.mockResolvedValue(null)
+
+      await service.queueUnverificationEvent(
+        externalId,
+        BloomreachUnverificationReasonEnum.IAM_NOT_FOUND
+      )
+
+      expect(payloadBuilder.buildUnverificationEventCommand).toHaveBeenCalledWith(
+        externalId,
+        BloomreachUnverificationReasonEnum.IAM_NOT_FOUND
+      )
+      expect(prismaMock.bloomreachOutbox.create).toHaveBeenCalledWith({
+        data: {
+          externalId,
+          commandName: BloomreachCommandName.CUSTOMERS_EVENTS,
+          commandData: unVerificationCommand.commandData,
+          isTerminal: false,
+        },
+      })
+    })
+
+    it('should dedup by event type alone, without a category', async () => {
+      payloadBuilder.buildUnverificationEventCommand.mockReturnValue(unVerificationCommand)
+      prismaMock.bloomreachOutbox.findFirst.mockResolvedValue(null)
+
+      await service.queueUnverificationEvent(
+        externalId,
+        BloomreachUnverificationReasonEnum.IAM_NOT_FOUND
+      )
+
+      expect(prismaMock.$executeRaw.mock.calls[0]).toContain(
+        `${externalId}:CUSTOMERS_EVENTS:un_verification`
+      )
+      expect(prismaMock.bloomreachOutbox.findFirst).toHaveBeenCalledWith({
+        where: expectObjectContaining({
+          AND: [{ commandData: { path: ['event_type'], equals: 'un_verification' } }],
+        }),
       })
     })
   })

@@ -12,8 +12,13 @@ import { AdminService } from './admin.service'
 import {
   ManuallyVerifyUserRequestDto,
   MarkDeceasedAccountRequestDto,
+  UnverifyUsersWithFailingEdeskUpdateRequestDto,
 } from './dtos/requests.admin.dto'
-import { OnlySuccessDto, UserVerifyState } from './dtos/responses.admin.dto'
+import {
+  OnlySuccessDto,
+  UnverifyUsersWithFailingEdeskUpdateResponseDto,
+  UserVerifyState,
+} from './dtos/responses.admin.dto'
 
 @ApiTags('ADMIN')
 @Controller('admin')
@@ -84,6 +89,23 @@ export class AdminController {
   ): Promise<MarkDeceasedAccountResponseDto> {
     const response = await this.adminService.markAccountsAsDeceased(data.birthNumbers)
     return response
+  }
+
+  @HttpCode(200)
+  @ApiOperation({
+    summary: 'Unverify users verified by RFO whose eDesk update keeps failing or whom IAM rejected',
+    description:
+      'One-off operation (#1806). Revokes the verification of users verified by ID card whose linked PhysicalEntity failed the eDesk update at least `minFailCount` times in a row or was rejected by the IAM lookup: removes their delivery method from Noris, clears birth number, IFO and delivery methods, unlinks and resets their PhysicalEntity (URI and eDesk status), sets the tier to NEW and sends an un_verification event to Bloomreach. Runs as a dry run unless `dryRun` is false. Checks at most `limit` candidates per call, continue with `nextAfterUserId`.',
+  })
+  @ApiOkResponse({
+    type: UnverifyUsersWithFailingEdeskUpdateResponseDto,
+  })
+  @UseGuards(AdminGuard)
+  @Post('unverify-users-with-failing-edesk-update')
+  async unverifyUsersWithFailingEdeskUpdate(
+    @Body() data: UnverifyUsersWithFailingEdeskUpdateRequestDto
+  ): Promise<UnverifyUsersWithFailingEdeskUpdateResponseDto> {
+    return await this.adminService.unverifyUsersWithFailingEdeskUpdate(data)
   }
 
   @HttpCode(200)

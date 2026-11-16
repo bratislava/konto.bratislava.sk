@@ -1,5 +1,15 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
-import { IsBoolean, IsEnum, IsOptional, IsString } from 'class-validator'
+import { Type } from 'class-transformer'
+import {
+  IsArray,
+  IsBoolean,
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUUID,
+  ValidateNested,
+} from 'class-validator'
 
 import { CognitoUserAttributesTierEnum } from '../../generated/prisma/enums'
 import { CognitoUserAccountTypesEnum } from '../../utils/global-dtos/cognito.dto'
@@ -110,4 +120,88 @@ export class ResponseValidatePhysicalEntityRfoDto {
   })
   //TODO: add types
   upvsResult: unknown
+}
+
+export enum UnverifySkipReasonEnum {
+  MISSING_BIRTH_NUMBER = 'MISSING_BIRTH_NUMBER',
+}
+
+export class UnverifySkippedUserDto {
+  @ApiProperty({ description: 'Cognito id of the user' })
+  @IsString()
+  externalId!: string
+
+  @ApiProperty({
+    enum: UnverifySkipReasonEnum,
+    enumName: 'UnverifySkipReasonEnum',
+  })
+  @IsEnum(UnverifySkipReasonEnum)
+  reason!: UnverifySkipReasonEnum
+}
+
+export class UnverifyUsersStatsDto {
+  @ApiProperty({ description: 'Users whose PhysicalEntity has a URI' })
+  @IsInt()
+  withUri!: number
+
+  @ApiProperty({ description: 'Users whose PhysicalEntity has no URI' })
+  @IsInt()
+  withoutUri!: number
+
+  @ApiProperty({ description: 'Users whose PhysicalEntity was rejected by the IAM lookup' })
+  @IsInt()
+  iamRejected!: number
+
+  @ApiProperty({ description: 'Users whose current delivery preference is CITY_ACCOUNT' })
+  @IsInt()
+  cityAccountPreference!: number
+
+  @ApiProperty({ description: 'Users whose delivery method locked on 1.2. is CITY_ACCOUNT' })
+  @IsInt()
+  cityAccountLocked!: number
+}
+
+export class UnverifyUsersWithFailingEdeskUpdateResponseDto {
+  @ApiProperty()
+  @IsBoolean()
+  dryRun!: boolean
+
+  @ApiProperty({
+    description:
+      'Cognito ids of users eligible for unverification. They were unverified, unless this is a dry run.',
+    type: [String],
+  })
+  @IsArray()
+  @IsString({ each: true })
+  eligible!: string[]
+
+  @ApiProperty({
+    description: 'Counts over `eligible`',
+    type: UnverifyUsersStatsDto,
+  })
+  @ValidateNested()
+  @Type(() => UnverifyUsersStatsDto)
+  stats!: UnverifyUsersStatsDto
+
+  @ApiProperty({ type: [UnverifySkippedUserDto] })
+  @ValidateNested({ each: true })
+  @Type(() => UnverifySkippedUserDto)
+  skipped!: UnverifySkippedUserDto[]
+
+  @ApiProperty({
+    description:
+      'Cognito ids of users whose unverification failed and was rolled back. Look them up in the logs. Safe to retry.',
+    type: [String],
+  })
+  @IsArray()
+  @IsString({ each: true })
+  failed!: string[]
+
+  @ApiPropertyOptional({
+    description:
+      'Database id of the last checked candidate. Pass it as `afterUserId` to continue, missing when there are no more candidates.',
+  })
+  @IsOptional()
+  @IsUUID()
+  nextAfterUserId?: string
 }

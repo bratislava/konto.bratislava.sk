@@ -67,9 +67,11 @@ other:
 
 - **Customer upserts** (`customers` command): if a PENDING entry already exists for the same `externalId`, its
   `commandData` is updated in place instead of creating a duplicate row.
-- **Event commands** (`customers/events`): deduplicated by `externalId` + `event_type` + `category`. If a PENDING entry
-  with the same combination exists and the incoming command doesn't outrank it (see Terminal Entries below), its
-  `commandData` is updated in place; otherwise a new row is created.
+- **Event commands** (`customers/events`): deduplicated by `externalId` + `event_type` + the event's dedup
+  properties, set per event type in `EVENT_DEDUP_PROPERTIES` (`utils/event-dedup.utils.ts`): `category` for consent
+  events.
+  If a PENDING entry with the same key exists and the incoming command doesn't outrank it (see Terminal Entries below),
+  its `commandData` is updated in place; otherwise a new row is created.
 
 This ensures the outbox contains at most one PENDING `customers` entry per user at any time, so the processor doesn't
 need to merge at read time. Two partial unique indexes enforce the same invariant at the DB level as a backstop. The

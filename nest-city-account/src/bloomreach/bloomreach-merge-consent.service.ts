@@ -1,4 +1,4 @@
-import { ErrorEnum, ErrorFactoryService, LineLoggerService, toLogfmt } from '@bratislava/log-nest'
+import { ErrorEnum, ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { Injectable } from '@nestjs/common'
 import { isAxiosError } from 'axios'
 import dayjs from 'dayjs'
@@ -12,8 +12,8 @@ import { PrismaService } from '../prisma/prisma.service'
 import {
   BloomreachConsentActionEnum,
   Consent,
+  isBloomreachConsentEventCommandData,
   isBloomreachCustomerData,
-  isBloomreachEventCommandData,
 } from './bloomreach.types'
 import { BloomreachExportService } from './bloomreach-export.service'
 import { BloomreachOutboxWriterService } from './bloomreach-outbox-writer.service'
@@ -179,10 +179,8 @@ export class BloomreachMergeConsentService {
 
     if (consents.length === 0) {
       this.logger.warn(
-        `Customer merging with anonymized profile has no consent events to re-assert, ${toLogfmt({
-          externalId: entry.externalId,
-          contactId,
-        })}`
+        'Customer merging with anonymized profile has no consent events to re-assert',
+        { externalId: entry.externalId, contactId }
       )
       return
     }
@@ -197,9 +195,8 @@ export class BloomreachMergeConsentService {
     await this.outboxWriter.queueConsentEvents(consentsToRestore, entry.externalId)
 
     this.logger.debug(
-      `Queued ${consentsToRestore.length} consent events to survive merge with anonymized profile, ${toLogfmt(
-        { externalId: entry.externalId, contactId, anonymizedInBloomreach, anonymizationTimestamp }
-      )}`
+      `Queued ${consentsToRestore.length} consent events to survive merge with anonymized profile`,
+      { externalId: entry.externalId, contactId, anonymizedInBloomreach, anonymizationTimestamp }
     )
   }
 
@@ -315,7 +312,7 @@ export class BloomreachMergeConsentService {
 
     return rows
       .map((row) => row.commandData)
-      .filter(isBloomreachEventCommandData)
+      .filter(isBloomreachConsentEventCommandData)
       .flatMap((commandData) => {
         const consentType = consentTypeFromCategory(commandData.properties.category)
         if (!consentType) {

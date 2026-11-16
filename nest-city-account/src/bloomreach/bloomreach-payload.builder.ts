@@ -11,6 +11,7 @@ import {
   BloomreachCommandDataKind,
   BloomreachCommandNameEnum,
   BloomreachConsentActionEnum,
+  BloomreachConsentEventCommandData,
   BloomreachCustomerCommand,
   BloomreachEventCommand,
   BloomreachEventNameEnum,
@@ -153,7 +154,10 @@ export class BloomreachPayloadBuilder {
     }
   }
 
-  buildConsentEventCommands(consents: Consent[], externalId: string): BloomreachEventCommand[] {
+  buildConsentEventCommands(
+    consents: Consent[],
+    externalId: string
+  ): BloomreachEventCommand<BloomreachConsentEventCommandData>[] {
     return consents.map((consent) => ({
       commandName: BloomreachCommandNameEnum.CUSTOMERS_EVENTS,
       commandData: {

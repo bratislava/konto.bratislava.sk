@@ -46,7 +46,7 @@ describe('BloomreachOutboxWriterService', () => {
     commandData: {
       kind: BloomreachCommandDataKind.EVENT as const,
       customer_ids: { city_account_id: externalId },
-      event_type: BloomreachEventNameEnum.CONSENT,
+      event_type: BloomreachEventNameEnum.CONSENT as const,
       properties: {
         action: BloomreachConsentActionEnum.ACCEPT,
         category: 'ESBS-MARKETING',

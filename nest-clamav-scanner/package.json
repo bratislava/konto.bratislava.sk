@@ -68,7 +68,7 @@
     "dotenv": "18.0.9",
     "eslint": "9.39.5",
     "path": "0.12.7",
-    "prettier": "3.9.10",
+    "prettier": "3.10.1",
     "source-map-support": "0.5.21",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",

@@ -287,8 +287,7 @@ describe('AdminService', () => {
       ).rejects.toThrowEqualLogNestError({
         status: HttpStatus.UNPROCESSABLE_ENTITY,
         errorEnum: ErrorEnum.UNPROCESSABLE_ENTITY_ERROR,
-        message:
-          'Testing tax was not created. The birth number has no city account user, a tax of this type and year already exists for it, or the import failed.',
+        message: 'Testing tax was not created.',
         console: {
           variableSymbol: mockNorisData.variableSymbol,
           year: 1970,

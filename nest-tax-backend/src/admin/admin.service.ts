@@ -144,8 +144,7 @@ export class AdminService {
     if (!birthNumbers.includes(norisData.fakeBirthNumber)) {
       throw this.errorFactoryService.UnprocessableEntityException({
         errorEnum: ErrorEnum.UNPROCESSABLE_ENTITY_ERROR,
-        message:
-          'Testing tax was not created. The birth number has no city account user, a tax of this type and year already exists for it, or the import failed.',
+        message: 'Testing tax was not created.',
         console: { variableSymbol: norisData.variableSymbol, year, taxType },
       })
     }

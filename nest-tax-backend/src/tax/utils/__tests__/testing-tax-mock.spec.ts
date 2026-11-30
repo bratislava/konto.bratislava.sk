@@ -191,6 +191,35 @@ describe('testing-tax-mock', () => {
           },
         ])
       })
+
+      it('should create a single installment in SPL1 accepted by the Noris mapping', () => {
+        mockNorisData.singleInstallment = true
+
+        const result = createTestingRealEstateTaxMock(
+          mockNorisData,
+          mockTaxAdministrator,
+          2024,
+        )
+
+        expect(result).toMatchObject({
+          SPL1: '150,00',
+          SPL4_1: '',
+          SPL4_2: '',
+          SPL4_3: '',
+          SPL4_4: '',
+          datum_spl2: null,
+          datum_spl3: null,
+          datum_spl4: null,
+        })
+        expect(mapNorisToTaxInstallmentsData(result, 1)).toEqual([
+          {
+            taxId: 1,
+            amount: 15_000,
+            order: 1,
+            dueDate: new Date('2024-07-19T00:00:00.000Z'),
+          },
+        ])
+      })
     })
 
     describe('mock data fields', () => {
@@ -406,6 +435,35 @@ describe('testing-tax-mock', () => {
             amount: 3750,
             order: 4,
             dueDate: new Date('2024-10-31T00:00:00.000Z'),
+          },
+        ])
+      })
+
+      it('should create a single installment in SPL1 accepted by the Noris mapping', () => {
+        mockNorisData.singleInstallment = true
+
+        const result = createTestingCommunalWasteTaxMock(
+          mockNorisData,
+          mockTaxAdministrator,
+          2024,
+        )
+
+        expect(result).toMatchObject({
+          SPL1: '150,00',
+          SPL4_1: '',
+          SPL4_2: '',
+          SPL4_3: '',
+          SPL4_4: '',
+          datum_spl2: null,
+          datum_spl3: null,
+          datum_spl4: null,
+        })
+        expect(mapNorisToTaxInstallmentsData(result, 1)).toEqual([
+          {
+            taxId: 1,
+            amount: 15_000,
+            order: 1,
+            dueDate: new Date('2024-04-11T00:00:00.000Z'),
           },
         ])
       })

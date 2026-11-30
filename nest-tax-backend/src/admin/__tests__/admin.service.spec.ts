@@ -206,7 +206,9 @@ describe('AdminService', () => {
 
     it('should create testing tax successfully for DZN type', async () => {
       prismaMock.tax.findFirst.mockResolvedValue(null)
-      const processNorisTaxData = vi.mocked(norisService.processNorisTaxData)
+      const processNorisTaxData = vi
+        .mocked(norisService.processNorisTaxData)
+        .mockResolvedValue({ birthNumbers: [mockNorisData.fakeBirthNumber] })
       prismaMock.taxAdministrator.findFirst.mockResolvedValue(
         mockTaxAdministrator,
       )
@@ -237,7 +239,9 @@ describe('AdminService', () => {
 
     it('should create testing tax successfully for KO type', async () => {
       prismaMock.tax.findFirst.mockResolvedValue(null)
-      const processNorisTaxData = vi.mocked(norisService.processNorisTaxData)
+      const processNorisTaxData = vi
+        .mocked(norisService.processNorisTaxData)
+        .mockResolvedValue({ birthNumbers: [mockNorisData.fakeBirthNumber] })
       prismaMock.taxAdministrator.findFirst.mockResolvedValue(
         mockTaxAdministrator,
       )
@@ -266,6 +270,30 @@ describe('AdminService', () => {
         prepareOnly: false,
         ignoreBatchLimit: true,
         suppressEmail: false,
+      })
+    })
+
+    it('should throw UnprocessableEntityException without alert when the import creates no tax', async () => {
+      prismaMock.tax.findFirst.mockResolvedValue(null)
+      prismaMock.taxAdministrator.findFirst.mockResolvedValue(
+        mockTaxAdministrator,
+      )
+      vi.mocked(norisService.processNorisTaxData).mockResolvedValue({
+        birthNumbers: [],
+      })
+
+      await expect(
+        adminService.createTestingTax(mockRequest, TaxType.DZN),
+      ).rejects.toThrowEqualLogNestError({
+        status: HttpStatus.UNPROCESSABLE_ENTITY,
+        errorEnum: ErrorEnum.UNPROCESSABLE_ENTITY_ERROR,
+        message:
+          'Testing tax was not created. The birth number has no city account user, a tax of this type and year already exists for it, or the import failed.',
+        console: {
+          variableSymbol: mockNorisData.variableSymbol,
+          year: 1970,
+          taxType: TaxType.DZN,
+        },
       })
     })
 

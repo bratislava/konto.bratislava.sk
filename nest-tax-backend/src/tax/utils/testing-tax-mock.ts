@@ -195,7 +195,7 @@ export const createTestingCommunalWasteTaxMock = (
             pocet_nadob: 1,
             pocet_odvozov: 52,
             sadzba: 0.5,
-            poplatok: total,
+            poplatok: total / 100,
             druh_nadoby: 'KLASICKA_NADOBA',
           },
         ],

@@ -450,7 +450,7 @@ describe('testing-tax-mock', () => {
         expect(container.druh_nadoby).toBe('KLASICKA_NADOBA')
       })
 
-      it('should set container poplatok to match total in cents', () => {
+      it('should set container poplatok to match total in euros', () => {
         mockNorisData.taxTotal = '150.00'
 
         const result = createTestingCommunalWasteTaxMock(
@@ -460,9 +460,8 @@ describe('testing-tax-mock', () => {
         )
 
         const container = result.addresses[0].containers[0]
-        const totalInCents = Math.round(150 * 100)
 
-        expect(container.poplatok).toBe(totalInCents)
+        expect(container.poplatok).toBe(150)
       })
     })
 

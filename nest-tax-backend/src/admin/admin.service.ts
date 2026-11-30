@@ -130,7 +130,7 @@ export class AdminService {
     )
 
     // Process the mock data to create the testing tax
-    await this.norisService.processNorisTaxData(
+    const { birthNumbers } = await this.norisService.processNorisTaxData(
       taxType,
       [mockTaxRecord],
       year,
@@ -140,6 +140,15 @@ export class AdminService {
         suppressEmail: false,
       },
     )
+
+    if (!birthNumbers.includes(norisData.fakeBirthNumber)) {
+      throw this.errorFactoryService.UnprocessableEntityException({
+        errorEnum: ErrorEnum.UNPROCESSABLE_ENTITY_ERROR,
+        message:
+          'Testing tax was not created. The birth number has no city account user, a tax of this type and year already exists for it, or the import failed.',
+        console: { variableSymbol: norisData.variableSymbol, year, taxType },
+      })
+    }
   }
 
   async deleteTax({

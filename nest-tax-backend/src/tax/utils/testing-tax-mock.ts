@@ -6,6 +6,47 @@ import {
   NorisCommunalWasteTaxGrouped,
   NorisRealEstateTax,
 } from '../../noris/types/noris.types'
+import { convertCurrencyToInt } from '../../noris/utils/mapping.helper'
+
+const REAL_ESTATE_INSTALLMENT_COUNT = 3
+const COMMUNAL_WASTE_INSTALLMENT_COUNT = 4
+
+const formatNorisAmount = (cents: number): string =>
+  (cents / 100).toFixed(2).replace('.', ',')
+
+const createInstallmentFields = (
+  total: number,
+  installmentCount: number,
+  singleInstallment: boolean,
+) => {
+  if (singleInstallment) {
+    return {
+      SPL1: formatNorisAmount(total),
+      SPL4_1: '',
+      SPL4_2: '',
+      SPL4_3: '',
+      SPL4_4: '',
+    }
+  }
+
+  const amounts: number[] = []
+  let remaining = total
+  for (let left = installmentCount; left > 0; left -= 1) {
+    const amount = Math.round(remaining / left)
+    amounts.push(amount)
+    remaining -= amount
+  }
+  const [spl1 = '', spl2 = '', spl3 = '', spl4 = ''] =
+    amounts.map(formatNorisAmount)
+
+  return {
+    SPL1: '',
+    SPL4_1: spl1,
+    SPL4_2: spl2,
+    SPL4_3: spl3,
+    SPL4_4: spl4,
+  }
+}
 
 /**
  * Creates a mock Noris tax record for testing purposes based on user input
@@ -15,21 +56,16 @@ export const createTestingRealEstateTaxMock = (
   taxAdministrator: TaxAdministrator,
   year: number,
 ): NorisRealEstateTax => {
-  // This is not exact, but makes sure the total will be correct
-  const total = Math.round(
-    parseFloat(norisData.taxTotal.replace(',', '')) * 100,
-  )
-  const spl1InCents = Math.round(total / 3)
-  const spl2InCents = Math.round((total - spl1InCents) / 2)
-  const spl3InCents = total - spl1InCents - spl2InCents
-
-  const spl1 = spl1InCents / 100
-  const spl2 = spl2InCents / 100
-  const spl3 = spl3InCents / 100
+  const singleInstallment = norisData.singleInstallment ?? false
+  const total = convertCurrencyToInt(norisData.taxTotal)
   return {
     datum_spl1: new Date(`${year}-07-19T00:00:00.000Z`),
-    datum_spl2: new Date(`${year}-09-01T00:00:00.000Z`),
-    datum_spl3: new Date(`${year}-11-01T00:00:00.000Z`),
+    datum_spl2: singleInstallment
+      ? null
+      : new Date(`${year}-09-01T00:00:00.000Z`),
+    datum_spl3: singleInstallment
+      ? null
+      : new Date(`${year}-11-01T00:00:00.000Z`),
     datum_spl4: null,
     ICO_RC: norisData.fakeBirthNumber,
     subjekt_nazev: norisData.nameSurname,
@@ -57,11 +93,11 @@ export const createTestingRealEstateTaxMock = (
     obec_nazev_tb: 'test obec',
 
     // splátky (installments) data
-    SPL1: norisData.taxTotal,
-    SPL4_1: spl1.toFixed(2).replace('.', ','),
-    SPL4_2: spl2.toFixed(2).replace('.', ','),
-    SPL4_3: spl3.toFixed(2).replace('.', ','),
-    SPL4_4: '',
+    ...createInstallmentFields(
+      total,
+      REAL_ESTATE_INSTALLMENT_COUNT,
+      singleInstallment,
+    ),
 
     // tax detail fields - mock only
     det_zaklad_dane_byt: '100,50',
@@ -127,25 +163,20 @@ export const createTestingCommunalWasteTaxMock = (
   taxAdministrator: TaxAdministrator,
   year: number,
 ): NorisCommunalWasteTaxGrouped => {
-  // This is not exact, but makes sure the total will be correct
-  const total = Math.round(
-    parseFloat(norisData.taxTotal.replace(',', '')) * 100,
-  )
-  const spl1InCents = Math.round(total / 4)
-  const spl2InCents = Math.round((total - spl1InCents) / 3)
-  const spl3InCents = Math.round((total - spl1InCents - spl2InCents) / 2)
-  const spl4InCents = total - spl1InCents - spl2InCents - spl3InCents
-
-  const spl1 = spl1InCents / 100
-  const spl2 = spl2InCents / 100
-  const spl3 = spl3InCents / 100
-  const spl4 = spl4InCents / 100
+  const singleInstallment = norisData.singleInstallment ?? false
+  const total = convertCurrencyToInt(norisData.taxTotal)
 
   return {
     datum_spl1: new Date(`${year}-04-11T00:00:00.000Z`),
-    datum_spl2: new Date(`${year}-05-31T00:00:00.000Z`),
-    datum_spl3: new Date(`${year}-08-31T00:00:00.000Z`),
-    datum_spl4: new Date(`${year}-10-31T00:00:00.000Z`),
+    datum_spl2: singleInstallment
+      ? null
+      : new Date(`${year}-05-31T00:00:00.000Z`),
+    datum_spl3: singleInstallment
+      ? null
+      : new Date(`${year}-08-31T00:00:00.000Z`),
+    datum_spl4: singleInstallment
+      ? null
+      : new Date(`${year}-10-31T00:00:00.000Z`),
     stav_dokladu: norisData.isCancelled ? 'S' : 'Z',
     type: TaxType.KO,
     // base identification
@@ -177,11 +208,11 @@ export const createTestingCommunalWasteTaxMock = (
     datum_realizacie: new Date(),
 
     // splátky (installments) data
-    SPL1: norisData.taxTotal,
-    SPL4_1: spl1.toFixed(2).replace('.', ','),
-    SPL4_2: spl2.toFixed(2).replace('.', ','),
-    SPL4_3: spl3.toFixed(2).replace('.', ','),
-    SPL4_4: spl4.toFixed(2).replace('.', ','),
+    ...createInstallmentFields(
+      total,
+      COMMUNAL_WASTE_INSTALLMENT_COUNT,
+      singleInstallment,
+    ),
 
     forma_uhrady: 'I',
 
@@ -198,7 +229,7 @@ export const createTestingCommunalWasteTaxMock = (
             pocet_nadob: 1,
             pocet_odvozov: 52,
             sadzba: 0.5,
-            poplatok: total,
+            poplatok: total / 100,
             druh_nadoby: 'KLASICKA_NADOBA',
           },
         ],

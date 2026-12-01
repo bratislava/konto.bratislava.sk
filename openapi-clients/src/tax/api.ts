@@ -210,6 +210,10 @@ export interface RequestAdminCreateTestingTaxNorisData {
    * Indicates if tax is cancelled
    */
   isCancelled: boolean
+  /**
+   * Create the tax with a single installment (Noris SPL1) instead of multiple installments
+   */
+  singleInstallment?: boolean
 }
 export interface RequestAdminDeleteTaxDto {
   /**

@@ -3,7 +3,7 @@ import {
   HandleErrors,
   LineLoggerService,
 } from '@bratislava/log-nest'
-import { Injectable } from '@nestjs/common'
+import { Injectable, OnApplicationBootstrap } from '@nestjs/common'
 import { Cron, CronExpression } from '@nestjs/schedule'
 import { isAxiosError } from 'axios'
 import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
@@ -25,7 +25,7 @@ enum FormRegistrationStatus {
 }
 
 @Injectable()
-export default class NasesCronService {
+export default class NasesCronService implements OnApplicationBootstrap {
   constructor(
     private readonly clientsService: ClientsService,
     private readonly apiJwtTokensService: ApiJwtTokensService,
@@ -51,6 +51,14 @@ export default class NasesCronService {
      */
     // return isDisabled ? 'published-but-disabled' : 'valid'
     return 'valid'
+  }
+
+  /**
+   * Checks the registrations right after a deploy, so sending of a new `pospVersion` is not blocked until the midnight cron.
+   * Not awaited, so the app starts even if slovensko.sk is slow or unavailable (errors are handled by `@HandleErrors`).
+   */
+  onApplicationBootstrap(): void {
+    void this.validateFormRegistrations()
   }
 
   @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)

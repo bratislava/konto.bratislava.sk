@@ -1,3 +1,5 @@
+import type { Server } from 'node:http'
+
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
 import { Test, TestingModule } from '@nestjs/testing'
@@ -45,6 +47,7 @@ vi.mock('forms-shared/definitions/formDefinitions', () => ({
 }))
 
 describe('NasesCronService', () => {
+  let module: TestingModule
   let service: NasesCronService
   let apiJwtTokensService: Mocked<ApiJwtTokensService>
   let logger: LineLoggerService
@@ -55,7 +58,7 @@ describe('NasesCronService', () => {
   }
 
   beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
+    module = await Test.createTestingModule({
       providers: [
         {
           provide: LineLoggerService,
@@ -106,6 +109,68 @@ describe('NasesCronService', () => {
 
     it('should initialize logger', () => {
       expect(service['logger']).toBeDefined()
+    })
+  })
+
+  describe('onApplicationBootstrap', () => {
+    it('should start the form registrations validation and finish it without errors', async () => {
+      apiJwtTokensService.createTechnicalAccountJwtToken.mockReturnValue(
+        'mock-jwt-token',
+      )
+      mockSlovenskoSkApi.apiEformStatusGet.mockResolvedValue({
+        data: { status: 'Publikovaný' },
+      })
+      const validateFormRegistrationsSpy = vi.spyOn(
+        service,
+        'validateFormRegistrations',
+      )
+      // `@HandleErrors` logs with its own logger instance, not the injected one
+      const handleErrorsLoggerSpy = vi.spyOn(
+        LineLoggerService.prototype,
+        'error',
+      )
+      onTestFinished(() => {
+        handleErrorsLoggerSpy.mockRestore()
+      })
+
+      await module.init()
+
+      expect(validateFormRegistrationsSpy).toHaveBeenCalledOnce()
+      // `@HandleErrors` resolves to null if the validation throws
+      await expect(
+        validateFormRegistrationsSpy.mock.results[0].value,
+      ).resolves.not.toBeNull()
+      expect(handleErrorsLoggerSpy).not.toHaveBeenCalled()
+      expect(vi.mocked(logger.error)).not.toHaveBeenCalled()
+    })
+
+    it('should start the app and log the error when the validation fails', async () => {
+      const error = new Error('JWT token creation failed')
+      apiJwtTokensService.createTechnicalAccountJwtToken.mockImplementation(
+        () => {
+          throw error
+        },
+      )
+      // `@HandleErrors` logs with its own logger instance, not the injected one
+      const loggerErrorSpy = vi
+        .spyOn(LineLoggerService.prototype, 'error')
+        .mockImplementation(() => undefined)
+      onTestFinished(() => {
+        loggerErrorSpy.mockRestore()
+      })
+
+      const app = module.createNestApplication()
+      onTestFinished(async () => {
+        await app.close()
+      })
+
+      await app.listen(0, '127.0.0.1')
+
+      expect((app.getHttpServer() as Server).listening).toBe(true)
+      // The validation is not awaited by the bootstrap, so the error is logged later
+      await vi.waitFor(() => {
+        expect(loggerErrorSpy).toHaveBeenCalled()
+      })
     })
   })
 

@@ -1,4 +1,4 @@
-import { ErrorEnum, ErrorFactoryService, LineLoggerService, toLogfmt } from '@bratislava/log-nest'
+import { ErrorEnum, ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { Injectable } from '@nestjs/common'
 
 import { BloomreachCommandName, BloomreachOutboxStatus } from '../generated/prisma/enums'
@@ -6,11 +6,13 @@ import { PrismaService } from '../prisma/prisma.service'
 import {
   BloomreachCustomerCommandData,
   BloomreachEventCommandData,
-  BloomreachEventNameEnum,
+  BloomreachEventLogContext,
+  BloomreachUnverificationReasonEnum,
   Consent,
   isBloomreachEventCommandData,
 } from './bloomreach.types'
 import { BloomreachPayloadBuilder } from './bloomreach-payload.builder'
+import { eventDedupKeyParts, eventDedupWhere, eventLogContext } from './utils/event-dedup.utils'
 import {
   isAnonymizationCommand,
   isExistingHigherPriorityEventCommand,
@@ -59,6 +61,15 @@ export class BloomreachOutboxWriterService {
     )
   }
 
+  async queueUnverificationEvent(
+    externalId: string,
+    reason: BloomreachUnverificationReasonEnum
+  ): Promise<void> {
+    const { commandData } = this.payloadBuilder.buildUnverificationEventCommand(externalId, reason)
+
+    await this.upsertPendingEventCommand(externalId, commandData, false)
+  }
+
   private async upsertPendingEventCommand(
     externalId: string,
     commandData: BloomreachEventCommandData,
@@ -69,8 +80,7 @@ export class BloomreachOutboxWriterService {
         tx,
         externalId,
         BloomreachCommandName.CUSTOMERS_EVENTS,
-        commandData.event_type,
-        commandData.properties.category
+        ...eventDedupKeyParts(commandData)
       )
 
       const existing = await tx.bloomreachOutbox.findFirst({
@@ -78,28 +88,11 @@ export class BloomreachOutboxWriterService {
           externalId,
           commandName: BloomreachCommandName.CUSTOMERS_EVENTS,
           status: BloomreachOutboxStatus.PENDING,
-          AND: [
-            {
-              commandData: {
-                path: ['event_type'],
-                equals: commandData.event_type,
-              },
-            },
-            {
-              commandData: {
-                path: ['properties', 'category'],
-                equals: commandData.properties.category,
-              },
-            },
-          ],
+          AND: eventDedupWhere(commandData),
         },
       })
 
-      const eventContext = {
-        externalId,
-        eventType: commandData.event_type,
-        category: commandData.properties.category,
-      }
+      const eventContext = eventLogContext(externalId, commandData)
 
       if (!existing) {
         try {
@@ -201,10 +194,7 @@ export class BloomreachOutboxWriterService {
     })
   }
 
-  private handleEventDowngradeFailure(
-    error: unknown,
-    context: { externalId: string; eventType: BloomreachEventNameEnum; category: string }
-  ): void {
+  private handleEventDowngradeFailure(error: unknown, context: BloomreachEventLogContext): void {
     if (!isTerminalDowngradeError(error)) {
       throw error
     }
@@ -217,15 +207,11 @@ export class BloomreachOutboxWriterService {
     })
   }
 
-  private handleEventCreateFailure(
-    error: unknown,
-    context: { externalId: string; eventType: BloomreachEventNameEnum; category: string }
-  ): void {
+  private handleEventCreateFailure(error: unknown, context: BloomreachEventLogContext): void {
     if (isTerminalOverrideError(error)) {
       this.logger.warn(
-        `Skipped queuing consent event - a terminal entry for this dedup key is at least as recent, ${toLogfmt(
-          context
-        )}`
+        'Skipped queuing event - a terminal entry for this dedup key is at least as recent',
+        context
       )
       return
     }

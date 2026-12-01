@@ -1,5 +1,16 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
-import { IsArray, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID } from 'class-validator'
+import {
+  IsArray,
+  IsBoolean,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Max,
+  Min,
+} from 'class-validator'
 
 import { IsBirthNumber, IsIco } from '../../utils/decorators/validation.decorators'
 
@@ -62,4 +73,50 @@ export class MarkDeceasedAccountRequestDto {
   @IsString({ each: true })
   @IsNotEmpty({ each: true })
   birthNumbers: string[]
+}
+
+export const UNVERIFY_USERS_WITH_FAILING_EDESK_UPDATE_DEFAULT_LIMIT = 100
+export const UNVERIFY_USERS_WITH_FAILING_EDESK_UPDATE_MAX_LIMIT = 1000
+/** Same threshold as the daily `alertFailingEdeskUpdate` alert. */
+export const UNVERIFY_USERS_WITH_FAILING_EDESK_UPDATE_DEFAULT_MIN_FAIL_COUNT = 7
+
+export class UnverifyUsersWithFailingEdeskUpdateRequestDto {
+  @ApiPropertyOptional({
+    description:
+      'When true, only reports which users would be unverified, without changing anything.',
+    default: true,
+  })
+  @IsOptional()
+  @IsBoolean()
+  dryRun?: boolean
+
+  @ApiPropertyOptional({
+    description: 'Maximum number of candidate users to check in this call.',
+    default: UNVERIFY_USERS_WITH_FAILING_EDESK_UPDATE_DEFAULT_LIMIT,
+    maximum: UNVERIFY_USERS_WITH_FAILING_EDESK_UPDATE_MAX_LIMIT,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(UNVERIFY_USERS_WITH_FAILING_EDESK_UPDATE_MAX_LIMIT)
+  limit?: number
+
+  @ApiPropertyOptional({
+    description:
+      'Only check candidates with a database id greater than this one. Pass `nextAfterUserId` from the previous response to continue.',
+    example: 'a86bdfb7-7134-4dc2-b49b-1bc051d3825b',
+  })
+  @IsOptional()
+  @IsUUID()
+  afterUserId?: string
+
+  @ApiPropertyOptional({
+    description:
+      'Only users whose linked PhysicalEntity failed the eDesk update at least this many times in a row, or was rejected by IAM.',
+    default: UNVERIFY_USERS_WITH_FAILING_EDESK_UPDATE_DEFAULT_MIN_FAIL_COUNT,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  minFailCount?: number
 }

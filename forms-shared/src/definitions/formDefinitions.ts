@@ -133,7 +133,7 @@ export const formDefinitions: FormDefinition[] = [
     schema: stanoviskoKInvesticnemuZameru,
     sendPolicy: FormSendPolicy.EidOrAuthenticatedVerified,
     pospID: '00603481.stanoviskoKInvesticnemuZameru',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: generalTermsAndConditions,
     subject: {
@@ -156,7 +156,7 @@ export const formDefinitions: FormDefinition[] = [
     schema: zavazneStanoviskoKInvesticnejCinnosti,
     sendPolicy: FormSendPolicy.EidOrAuthenticatedVerified,
     pospID: '00603481.zavazneStanoviskoKInvesticnejCinnosti',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: generalTermsAndConditions,
     subject: {
@@ -179,7 +179,7 @@ export const formDefinitions: FormDefinition[] = [
     schema: predzahradky,
     sendPolicy: FormSendPolicy.EidOrAuthenticatedNotVerified,
     pospID: '00603481.predzahradky',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: generalTermsAndConditions,
     subject: {
@@ -203,7 +203,7 @@ export const formDefinitions: FormDefinition[] = [
     schema: komunitneZahrady,
     sendPolicy: FormSendPolicy.EidOrAuthenticatedNotVerified,
     pospID: '00603481.komunitneZahrady',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: generalTermsAndConditions,
     subject: {
@@ -264,7 +264,7 @@ export const formDefinitions: FormDefinition[] = [
     sendPolicy: FormSendPolicy.EidOrAuthenticatedNotVerified,
     // pospID contains different wording because the original form was created with a different name
     pospID: '00603481.ziadostONajomnyByt',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: ziadostONajomBytuTermsAndConditions,
     sharepointData: ziadostONajomBytuSharepointData,
@@ -606,7 +606,7 @@ export const formDefinitions: FormDefinition[] = [
     schema: oznamenieOPoplatkovejPovinnostiZaKomunalneOdpady,
     sendPolicy: FormSendPolicy.EidSigned,
     pospID: '00603481.oznamenieOPoplatkovejPovinnostiZaKomunalneOdpady',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: generalTermsAndConditions,
     ginisDocumentTypeId: 'MAG00400ACBN',
@@ -624,7 +624,7 @@ export const formDefinitions: FormDefinition[] = [
     schema: ziadostOSlobodnyPristupKInformaciam,
     sendPolicy: FormSendPolicy.EidOrNotAuthenticated,
     pospID: '00603481.ziadostOSlobodnyPristupKInformaciam',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: generalTermsAndConditions,
     ginisDocumentTypeId: 'MAG00400ACF3',
@@ -642,7 +642,7 @@ export const formDefinitions: FormDefinition[] = [
     schema: ziadostOUzemnoplanovaciuInformaciu,
     sendPolicy: FormSendPolicy.EidOrAuthenticatedVerified,
     pospID: '00603481.ziadostOUzemnoplanovaciuInformaciu',
-    pospVersion: '1.3',
+    pospVersion: '1.4',
     publisher: 'ico://sk/00603481',
     termsAndConditions: generalTermsAndConditions,
     subject: {

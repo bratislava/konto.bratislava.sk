@@ -1,6 +1,7 @@
 import type { GenericObjectType } from '@rjsf/utils'
 
 import { FormDefinition } from '../definitions/formDefinitionTypes'
+import { solemnDeclaration } from '../definitions/formSummaryTexts'
 import { BaRjsfValidatorRegistry } from '../form-utils/validatorRegistry'
 import { renderFormAdditionalInfo } from '../string-templates/renderTemplate'
 import { getSummaryJsonNode } from '../summary-json/getSummaryJsonNode'
@@ -10,6 +11,7 @@ export interface FormSummary {
   summaryJson: SummaryJsonForm
   additionalInfo: string | null
   termsAndConditions: string
+  solemnDeclaration?: string
 }
 
 type GetFormSummaryParams = {
@@ -35,5 +37,6 @@ export const getFormSummary = ({
     summaryJson,
     additionalInfo,
     termsAndConditions,
+    solemnDeclaration,
   }
 }

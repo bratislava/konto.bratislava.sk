@@ -1,14 +1,14 @@
 import showcase, { showcaseFiles } from '../schemas/showcase'
 import { FormSendPolicy } from '../send-policy/sendPolicy'
 import { FormDefinition, FormDefinitionType } from './formDefinitionTypes'
-import { generalTermsAndConditions } from './termsAndConditions'
+import { generalTermsAndConditions } from './formSummaryTexts'
 
 export const devFormDefinitions: FormDefinition[] = [
   {
     type: FormDefinitionType.SlovenskoSkGeneric,
     slug: 'showcase',
     title: 'Showcase',
-    jsonVersion: '1.0.2',
+    jsonVersion: '1.0.3',
     sendPolicy: FormSendPolicy.EidOrNotAuthenticated,
     schema: showcase,
     pospID: '',

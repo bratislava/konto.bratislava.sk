@@ -1,0 +1,3335 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > komunitne-zahrady: empty data 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ulicaACislo",
+      "label": "Adresa trvalého pobytu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_obcianskeZdruzenie_nazovObcianskehoZdruzenia",
+      "label": "Názov občianskeho združenia",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_obcianskeZdruzenie_ico",
+      "label": "IČO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_obcianskeZdruzenie_ulicaACislo",
+      "label": "Adresa sídla",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_obcianskeZdruzenie_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_obcianskeZdruzenie_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_obcianskeZdruzenie_statutar_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_obcianskeZdruzenie_statutar_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_pozemok_odporucanyPozemokVyber",
+      "label": "Ponuka odporúčaných mestských pozemkov",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zahrada_dovodyZalozenia",
+      "label": "Dôvody založenia komunitnej záhrady na danom pozemku",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zahrada_suhlasKomunity",
+      "label": "Súhlas miestnej komunity",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zahrada_organizacnyTim",
+      "label": "Organizačný tím záhrady",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zahrada_prevadzka",
+      "label": "Prevádzka a údržba záhrady",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zahrada_inkluzivnost",
+      "label": "Inkluzívnosť projektu a režim komunitnej záhrady",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zahrada_financovanie",
+      "label": "Spôsob financovania záhrady",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_prilohy_umiestnenie",
+      "label": "Presné umiestnenie záhrady na pozemku",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_prilohy_dizajn",
+      "label": "Dizajn/projekt záhrady",
+    },
+  ],
+  "leftOutErrors": [
+    ".pozemok if",
+    " if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > komunitneZahradyExample: example data 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > komunitneZahradyExample: example data w… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > kontaktnyFormularPaasExample1: example … 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > kontaktnyFormularPaasExample1: example … 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > kontaktnyFormularPaasExample2: example … 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > kontaktnyFormularPaasExample2: example … 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > nahlasenie-podnetu-k-elektrickym-kolobe… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_poskytovatel",
+      "label": "Poskytovateľ kolobežky",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_miestoPodnetu",
+      "label": "Miesto podnetu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_podnet_fotografia",
+      "label": "Fotografia podnetu",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > nahlaseniePodnetuKElektrickymKolobezkam… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > nahlaseniePodnetuKElektrickymKolobezkam… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-docistenie-stanovista-zbernych-nado… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_fakturacia_iban",
+      "label": "IBAN",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_fakturacia_elektronickaFaktura",
+      "label": "Súhlas so zaslaním elektronickej faktúry",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_komodita",
+      "label": "Vyberte komoditu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_preferovanyDatum",
+      "label": "Preferovaný dátum vykonania služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-energeticke-zhodnotenie-odpadu-v-ze… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_preferovanyDatumDovozu",
+      "label": "Preferovaný dátum dovozu odpadu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_preferovanyCasMechanickaVykladka",
+      "label": "Preferovaný čas dovozu odpadu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieODovoze_spzVozidla",
+      "label": "ŠPZ vozidla",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieODovoze_predpokladaneMnozstvo",
+      "label": "Predpokladané množstvo dovezeného odpadu (kg)",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasPodmienkyPrijatiaOdpadu",
+      "label": "Súhlas s Podmienkami prijatia odpadu do ZEVO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasZasadySpravavania",
+      "label": "Súhlas so Zásadami správania sa zákazníkov v ZEVO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-kolo-taxi: empty data 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaTrvalehoPobytu_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaTrvalehoPobytu_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaTrvalehoPobytu_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_popisDarovanychVeci",
+      "label": "Popis darovaných vecí",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_sluzba_fotoDarovanychVeci",
+      "label": "Foto darovaných vecí",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_suhlasSPlatbou",
+      "label": "Vyjadrenie súhlasu s platbou",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-mimoriadny-odvoz-a-zhodnotenie-odpa… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_preferovanyDatum",
+      "label": "Preferovaný dátum vykonania služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-odvoz-objemneho-odpadu-valnikom: em… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_nazov",
+      "label": "Názov organizácie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ico",
+      "label": "IČO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_dic",
+      "label": "DIČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_konatel",
+      "label": "Konateľ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_zastupeny",
+      "label": "Zastúpený - na základe splnomocnenia",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_kontaktnaOsoba",
+      "label": "Meno kontaktnej osoby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_fakturacia_iban",
+      "label": "IBAN",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_preferovanyDatumPristavenia",
+      "label": "Preferovaný dátum pristavenia vozidla",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-odvoz-odpadu-velkokapacitnym-alebo-… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_fakturacia_iban",
+      "label": "IBAN",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_fakturacia_elektronickaFaktura",
+      "label": "Súhlas so zaslaním elektronickej faktúry",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_druhOdpadu",
+      "label": "Druh odpadu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_objemKontajnera",
+      "label": "Objem kontajnera",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_preferovanyDatumPristavenia",
+      "label": "Preferovaný dátum pristavenia kontajnera",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_casPristavenia",
+      "label": "Čas pristavenia kontajnera",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_datumOdvozu",
+      "label": "Presný dátum odvozu kontajnera",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_casOdvozu",
+      "label": "Čas odvozu kontajnera",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-olo-taxi: empty data 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaTrvalehoPobytu_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaTrvalehoPobytu_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaTrvalehoPobytu_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_preferovanyDatumOdvozu",
+      "label": "Preferovaný dátum odvozu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_preferovanyCasOdvozu",
+      "label": "Preferovaný čas odvozu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_mnozstvoADruhOdpadu",
+      "label": "Množstvo a druh odpadu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sluzba_suhlasSPlatbou",
+      "label": "Vyjadrenie súhlasu s platbou",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-podnety-a-pochvaly-obcanov: empty d… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_kategoriaPodnetu",
+      "label": "Kategória podnetu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_podnet_sprava",
+      "label": "Správa",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-triedeny-zber-papiera-plastov-a-skl… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_nazovOrganizacie",
+      "label": "Názov organizácie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ico",
+      "label": "IČO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_dic",
+      "label": "DIČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoKontaktnejOsoby",
+      "label": "Meno kontaktnej osoby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_fakturacia_iban",
+      "label": "IBAN",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_pocetNadob",
+      "label": "Počet nádob",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-triedeny-zber-papiera-plastov-a-skl… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_nazovOrganizacie",
+      "label": "Názov organizácie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaSidla_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ico",
+      "label": "IČO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_dic",
+      "label": "DIČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_konatel",
+      "label": "Konateľ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_zastupeny",
+      "label": "Zastúpený - na základe splnomocnenia",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoKontaktnejOsoby",
+      "label": "Meno kontaktnej osoby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_fakturacia_iban",
+      "label": "IBAN",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_pocetNadob",
+      "label": "Počet nádob",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > olo-uzatvorenie-zmluvy-o-nakladani-s-od… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_menoPriezvisko_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_adresaObyvatel_mestoPsc_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOMnozstve_predpokladaneMnozstvo",
+      "label": "Predpokladané množstvo odpadu za obdobie / rok (kg)",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasPodmienkyPrijatiaOdpadu",
+      "label": "Súhlas s Podmienkami prijatia odpadu do ZEVO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasZasadySpravavania",
+      "label": "Súhlas so Zásadami správania sa zákazníkov v ZEVO",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_suhlasy_suhlasSVop",
+      "label": "Súhlas so Všeobecnými obchodnými podmienkami OLO",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloDocistenieStanovistaZbernychNadobExa… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloDocistenieStanovistaZbernychNadobExa… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloEnergetickeZhodnotenieOdpaduVZevoExa… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloEnergetickeZhodnotenieOdpaduVZevoExa… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloKoloTaxiExample: example data 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloKoloTaxiExample: example data with e… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloMimoriadnyOdvozAZhodnotenieOdpaduExa… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloMimoriadnyOdvozAZhodnotenieOdpaduExa… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 2",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_1_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloOdvozObjemnehoOdpaduValnikomExample:… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloOdvozObjemnehoOdpaduValnikomExample:… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloOdvozOdpaduVelkokapacitnymAleboLisov… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloOdvozOdpaduVelkokapacitnymAleboLisov… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloOloTaxiExample: example data 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloOloTaxiExample: example data with em… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloPodnetyAPochvalyObcanovExample: exam… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloPodnetyAPochvalyObcanovExample: exam… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloTriedenyZberPapieraPlastovASklaPrePr… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloTriedenyZberPapieraPlastovASklaPrePr… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_pocetNadob",
+      "label": "Počet nádob",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 2",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_1_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 2",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_1_pocetNadob",
+      "label": "Počet nádob",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloTriedenyZberPapieraPlastovASklaPreSp… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloTriedenyZberPapieraPlastovASklaPreSp… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_miestoDodania",
+      "label": "Miesto dodania / výkonu služby",
+    },
+    {
+      "arrayItemTitles": [
+        "Odpad č. 1",
+      ],
+      "error": "required",
+      "id": "root_sluzba_infoOOdpade_0_pocetNadob",
+      "label": "Počet nádob",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloUzatvorenieZmluvyONakladaniSOdpadom:… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oloUzatvorenieZmluvyONakladaniSOdpadom:… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oznamenie-o-poplatkovej-povinnosti-za-k… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_rodneCislo",
+      "label": "Rodné číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_ulicaACislo",
+      "label": "Adresa trvalého pobytu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_oznamovatel_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_datum",
+      "label": "Dátum vzniku poplatkovej povinnosti odo dňa",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_odvozneMiesto",
+      "label": "Odvozné miesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_supisneCislo",
+      "label": "Súpisné/orientačné číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_katastralneUzemie",
+      "label": "Katastrálne územie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_druhNehnutelnosti",
+      "label": "Druh nehnuteľnosti",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_informacieOOdvoze_pocetOsob",
+      "label": "Počet osôb užívajúcich nehnuteľnosť",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 1",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_0_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 1",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_0_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 1",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_0_rodneCislo",
+      "label": "Rodné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Nádoba č. 1",
+      ],
+      "error": "required",
+      "id": "root_komunalnyOdpad_nadoby_0_objemNadoby",
+      "label": "Objem nádoby",
+    },
+    {
+      "arrayItemTitles": [
+        "Nádoba č. 1",
+      ],
+      "error": "required",
+      "id": "root_komunalnyOdpad_nadoby_0_pocetNadob",
+      "label": "Počet nádob",
+    },
+    {
+      "arrayItemTitles": [
+        "Nádoba č. 1",
+      ],
+      "error": "required",
+      "id": "root_komunalnyOdpad_nadoby_0_frekvenciaOdvozu",
+      "label": "Frekvencia odvozu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_biologickyRozlozitelnyOdpadZoZahrad_nadoba_objemNadoby",
+      "label": "Objem nádoby",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sposobPlatby_sposobPlatby",
+      "label": "Spôsob platby",
+    },
+  ],
+  "leftOutErrors": [
+    ".oznamovatel if",
+    ".informacieOOdvoze if",
+    " if",
+    ".komunalnyOdpad.nadoby.0 if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oznamenieOPoplatkovejPovinnostiZaKomuna… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > oznamenieOPoplatkovejPovinnostiZaKomuna… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 1",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_0_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 1",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_0_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 1",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_0_rodneCislo",
+      "label": "Rodné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 2",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_1_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 2",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_1_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [
+        "Poplatník č. 2",
+      ],
+      "error": "required",
+      "id": "root_poplatnici_poplatnici_1_rodneCislo",
+      "label": "Rodné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Nádoba č. 1",
+      ],
+      "error": "required",
+      "id": "root_komunalnyOdpad_nadoby_0_objemNadoby",
+      "label": "Objem nádoby",
+    },
+    {
+      "arrayItemTitles": [
+        "Nádoba č. 1",
+      ],
+      "error": "required",
+      "id": "root_komunalnyOdpad_nadoby_0_pocetNadob",
+      "label": "Počet nádob",
+    },
+    {
+      "arrayItemTitles": [
+        "Nádoba č. 1",
+      ],
+      "error": "required",
+      "id": "root_komunalnyOdpad_nadoby_0_frekvenciaOdvozu",
+      "label": "Frekvencia odvozu",
+    },
+  ],
+  "leftOutErrors": [
+    " if",
+    ".komunalnyOdpad.nadoby.0 if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > paas-kontaktny-formular: empty data 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udaje_kategoria",
+      "label": "Kategória",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udaje_sprava",
+      "label": "Správa",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udaje_kontaktneUdaje_menoPriezviskoObchodneMeno",
+      "label": "Meno a priezvisko / Obchodné meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udaje_kontaktneUdaje_email",
+      "label": "Email",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > predzahradky: empty data 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ulicaACislo",
+      "label": "Adresa trvalého pobytu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_predzahradka_adresa",
+      "label": "Adresa predzáhradky",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_predzahradka_mestskaCast",
+      "label": "Mestská časť, v ktorej sa pozemok nachádza",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_predzahradka_parcelneCislo",
+      "label": "Parcelné číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_predzahradka_rozlozenie",
+      "label": "Plánované rozloženie predzáhradky",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_prilohy_mapa",
+      "label": "Snímka z mapy so zakreslením miesta predzáhradky",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_prilohy_fotografie",
+      "label": "Fotografie predzáhradky alebo miesta, na ktorom si chcete vytvoriť predzáhradku",
+    },
+  ],
+  "leftOutErrors": [
+    ".predzahradka if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > predzahradkyExample: example data 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > predzahradkyExample: example data with … 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanie-k-dani-z-nehnutelnosti: empty… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_druhPriznania_rok",
+      "label": "Za aký rok podávate priznanie?",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udajeODanovnikovi_rodneCislo",
+      "label": "Rodné číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udajeODanovnikovi_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udajeODanovnikovi_menoTitul_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udajeODanovnikovi_ulicaCisloFyzickaOsoba_ulica",
+      "label": "Ulica",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udajeODanovnikovi_ulicaCisloFyzickaOsoba_cislo",
+      "label": "Čislo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udajeODanovnikovi_obecPsc_obec",
+      "label": "Obec",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_udajeODanovnikovi_obecPsc_psc",
+      "label": "PSČ",
+    },
+  ],
+  "leftOutErrors": [
+    ".udajeODanovnikovi if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample1: e… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample1: e… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_parcelneCisloSposobVyuzitiaPozemku_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_druhPozemku",
+      "label": "Druh pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_celkovaVymeraPozemku",
+      "label": "Celková výmera pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_podielPriestoruNaSpolocnychCastiachAZariadeniachDomu",
+      "label": "Podiel priestoru na spoločných častiach a zariadeniach domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_spoluvlastnickyPodiel",
+      "label": "Spoluvlastnícky podiel",
+    },
+  ],
+  "leftOutErrors": [
+    ".danZPozemkov if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample2: e… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample2: e… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_parcelneCisloSposobVyuzitiaPozemku_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_druhPozemku",
+      "label": "Druh pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_celkovaVymeraPozemku",
+      "label": "Celková výmera pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_podielPriestoruNaSpolocnychCastiachAZariadeniachDomu",
+      "label": "Podiel priestoru na spoločných častiach a zariadeniach domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_spoluvlastnickyPodiel",
+      "label": "Spoluvlastnícky podiel",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 2",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_1_pozemky_0_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 2",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_1_pozemky_0_parcelneCisloSposobVyuzitiaPozemku_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 2",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_1_pozemky_0_druhPozemku",
+      "label": "Druh pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 2",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_1_pozemky_0_celkovaVymeraPozemku",
+      "label": "Celková výmera pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 2",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_1_pozemky_0_podielPriestoruNaSpolocnychCastiachAZariadeniachDomu",
+      "label": "Podiel priestoru na spoločných častiach a zariadeniach domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 2",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_1_pozemky_0_spoluvlastnickyPodiel",
+      "label": "Spoluvlastnícky podiel",
+    },
+  ],
+  "leftOutErrors": [
+    ".danZPozemkov if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample3: e… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample3: e… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok1_ulicaACisloDomu",
+      "label": "Ulica a číslo domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok1_supisneCislo",
+      "label": "Súpisné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok2_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok2_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_priznanieZaByt_priznanieZaByt",
+      "label": "Podávate priznanie za byt?",
+    },
+  ],
+  "leftOutErrors": [
+    ".danZBytovANebytovychPriestorov if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample4: e… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample4: e… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample5: e… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample5: e… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_parcelneCisloSposobVyuzitiaPozemku_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_druhPozemku",
+      "label": "Druh pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_celkovaVymeraPozemku",
+      "label": "Celková výmera pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_podielPriestoruNaSpolocnychCastiachAZariadeniachDomu",
+      "label": "Podiel priestoru na spoločných častiach a zariadeniach domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_spoluvlastnickyPodiel",
+      "label": "Spoluvlastnícky podiel",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok1_ulicaACisloDomu",
+      "label": "Ulica a číslo domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok1_supisneCislo",
+      "label": "Súpisné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok2_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok2_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_predmetDane",
+      "label": "Predmet dane",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_celkovaZastavanaPlocha",
+      "label": "Celková zastavaná plocha",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_spoluvlastnickyPodiel",
+      "label": "Spoluvlastnícky podiel",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_pocetNadzemnychAPodzemnychPodlaziStavbyOkremPrvehoNadzemnehoPodlazia",
+      "label": "Počet nadzemných a podzemných podlaží stavby okrem prvého nadzemného podlažia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok1_ulicaACisloDomu",
+      "label": "Ulica a číslo domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok1_supisneCislo",
+      "label": "Súpisné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok2_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok2_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_popisStavby",
+      "label": "Popis stavby",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_celkovaVymera",
+      "label": "Celková výmera zastavanej plochy viacúčelovej stavby",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_pocetNadzemnychAPodzemnychPodlaziStavbyOkremPrvehoNadzemnehoPodlazia",
+      "label": "Počet nadzemných a podzemných podlaží stavby okrem prvého nadzemného podlažia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+        "Časť stavby č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_nehnutelnosti_nehnutelnosti_0_ucelVyuzitiaStavby",
+      "label": "Účel využitia stavby",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+        "Časť stavby č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_nehnutelnosti_nehnutelnosti_0_podielPriestoruNaSpolocnychCastiachAZariadeniachDomu",
+      "label": "Podiel priestoru na spoločných častiach a zariadeniach domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+        "Časť stavby č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_nehnutelnosti_nehnutelnosti_0_spoluvlastnickyPodiel",
+      "label": "Spoluvlastnícky podiel",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok1_ulicaACisloDomu",
+      "label": "Ulica a číslo domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok1_supisneCislo",
+      "label": "Súpisné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok2_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok2_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_priznanieZaByt_priznanieZaByt",
+      "label": "Podávate priznanie za byt?",
+    },
+  ],
+  "leftOutErrors": [
+    ".danZPozemkov if",
+    ".danZoStaviebJedenUcel if",
+    ".danZoStaviebViacereUcely if",
+    ".danZBytovANebytovychPriestorov if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample5NoC… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > priznanieKDaniZNehnutelnostiExample5NoC… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_parcelneCisloSposobVyuzitiaPozemku_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_druhPozemku",
+      "label": "Druh pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z pozemkov č. 1",
+        "Pozemok č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZPozemkov_priznania_0_pozemky_0_vymeraPozemku",
+      "label": "Vaša výmera pozemku",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok1_ulicaACisloDomu",
+      "label": "Ulica a číslo domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok1_supisneCislo",
+      "label": "Súpisné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok2_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_riadok2_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_predmetDane",
+      "label": "Predmet dane",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_zakladDane",
+      "label": "Základ dane",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavby slúžiacej na jeden účel č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebJedenUcel_priznania_0_pocetNadzemnychAPodzemnychPodlaziStavbyOkremPrvehoNadzemnehoPodlazia",
+      "label": "Počet nadzemných a podzemných podlaží stavby okrem prvého nadzemného podlažia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok1_ulicaACisloDomu",
+      "label": "Ulica a číslo domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok1_supisneCislo",
+      "label": "Súpisné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok2_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_riadok2_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_popisStavby",
+      "label": "Popis stavby",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_celkovaVymera",
+      "label": "Celková výmera zastavanej plochy viacúčelovej stavby",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_pocetNadzemnychAPodzemnychPodlaziStavbyOkremPrvehoNadzemnehoPodlazia",
+      "label": "Počet nadzemných a podzemných podlaží stavby okrem prvého nadzemného podlažia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+        "Časť stavby č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_nehnutelnosti_nehnutelnosti_0_ucelVyuzitiaStavby",
+      "label": "Účel využitia stavby",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+        "Časť stavby č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_nehnutelnosti_nehnutelnosti_0_vymeraPodlahovejPlochy",
+      "label": "Výmera podlahovej plochy",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_nehnutelnosti_sumar_vymeraPodlahovychPloch",
+      "label": "Celková výmera podlahových plôch všetkých podlaží stavby",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani zo stavieb – stavba slúžiaca na viaceré účely č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZoStaviebViacereUcely_priznania_0_nehnutelnosti_sumar_zakladDane",
+      "label": "Základ dane – výmera zastavanej plochy stavby vo výške spoluvlastníckych podielov",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok1_ulicaACisloDomu",
+      "label": "Ulica a číslo domu",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok1_supisneCislo",
+      "label": "Súpisné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok2_kataster",
+      "label": "Názov katastrálneho územia",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_riadok2_cisloParcely",
+      "label": "Číslo parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Priznanie k dani z bytov a z nebytových priestorov v bytovom dome č. 1",
+      ],
+      "error": "required",
+      "id": "root_danZBytovANebytovychPriestorov_priznania_0_priznanieZaByt_priznanieZaByt",
+      "label": "Podávate priznanie za byt?",
+    },
+  ],
+  "leftOutErrors": [
+    ".danZPozemkov if",
+    ".danZoStaviebJedenUcel if",
+    ".danZoStaviebViacereUcely if",
+    ".danZBytovANebytovychPriestorov if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > stanovisko-k-investicnemu-zameru: empty… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ulicaACislo",
+      "label": "Korešpondenčná adresa",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_autorizacneOsvedcenie",
+      "label": "Číslo autorizačného osvedčenia",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_datumSpracovania",
+      "label": "Dátum spracovania projektovej dokumentácie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_nazov",
+      "label": "Názov stavby/projektu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_ulica",
+      "label": "Ulica",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_parcelneCisla",
+      "label": "Parcelné čísla",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_stavba_katastralneUzemia",
+      "label": "Katastrálne územie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_clenenieStavby_hlavnaStavba",
+      "label": "Hlavná stavba",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_clenenieStavby_hlavnaStavbaPodlaUcelu",
+      "label": "Hlavná stavba podľa účelu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_prilohy_architektonickaStudia",
+      "label": "Architektonická štúdia",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > stanoviskoKInvesticnemuZameruExample: e… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > stanoviskoKInvesticnemuZameruExample: e… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > zavazne-stanovisko-k-investicnej-cinnos… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ulicaACislo",
+      "label": "Korešpondenčná adresa",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_autorizacneOsvedcenie",
+      "label": "Číslo autorizačného osvedčenia",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_zodpovednyProjektant_datumSpracovania",
+      "label": "Dátum spracovania projektovej dokumentácie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_nazov",
+      "label": "Názov stavby/projektu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_ulica",
+      "label": "Ulica",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_parcelneCisla",
+      "label": "Parcelné čísla",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_stavba_katastralneUzemia",
+      "label": "Katastrálne územie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_clenenieStavby_hlavnaStavba",
+      "label": "Hlavná stavba",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_stavba_clenenieStavby_hlavnaStavbaPodlaUcelu",
+      "label": "Hlavná stavba podľa účelu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_typZiadosti_typ",
+      "label": "Typ žiadosti",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_prilohy_projektovaDokumentacia",
+      "label": "Projektová dokumentácia",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > zavazneStanoviskoKInvesticnejCinnostiEx… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > zavazneStanoviskoKInvesticnejCinnostiEx… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadost-o-najom-bytu: empty data 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_datumNarodenia",
+      "label": "Dátum narodenia",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_rodinnyStav",
+      "label": "Rodinný stav",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_telefonneCislo",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_adresaTrvalehoPobytu_ulicaACislo",
+      "label": "Ulica a číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_adresaTrvalehoPobytu_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_osobneUdaje_adresaTrvalehoPobytu_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_sucasneByvanie_typByvania",
+      "label": "Typ bývania",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_sucasneByvanie_dlzkaBytovejNudze",
+      "label": "Uveďte, ako dlho trvá vaša bytová núdza",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_ziadatelZiadatelka_rizikoveFaktory_zoznamRizikovychFaktorov",
+      "label": "Označte rizikové faktory",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatelZiadatelka_rizikoveFaktory_vekNajstarsiehoClena",
+      "label": "Zvoľte vek najstaršieho člena domácnosti",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ineOkolnosti_preferovanaVelkost",
+      "label": "Akú veľkosť nájomného bytu preferujete?",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ineOkolnosti_maPreferovanuLokalitu",
+      "label": "Máte preferovanú lokalitu nájomného bytu (mestskú časť)?",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ineOkolnosti_maximalnaVyskaNajomneho",
+      "label": "Uveďte maximálnu výšku nájomného (vrátane energií), ktorú dokážete mesačne platiť",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sucetPrijmovCestneVyhlasenie_cestneVyhlasenie",
+      "label": "Čestné vyhlásenie",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatelZiadatelka.sucasneByvanie if",
+    ".ziadatelZiadatelka.rizikoveFaktory if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadost-o-slobodny-pristup-k-informacia… 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ulicaCislo",
+      "label": "Adresa pobytu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_pozadovaneInformacie_predmetZiadosti",
+      "label": "Predmet žiadosti",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_pozadovaneInformacie_obsahZiadosti",
+      "label": "Obsah žiadosti",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_sposobSpristupnenia_sposobSpristupnenia",
+      "label": "Akým spôsobom chcete sprístupniť požadované informácie",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadost-o-uzemnoplanovaciu-informaciu: … 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_ulicaCislo",
+      "label": "Adresa pobytu",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_mesto",
+      "label": "Mesto",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_psc",
+      "label": "PSČ",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_kontaktneUdaje_email",
+      "label": "Email",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_kontaktneUdaje_telefon",
+      "label": "Telefónne číslo",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_ziadatel_formaDorucovania",
+      "label": "Akou formou chcete doručiť územnoplánovaciu informáciu?",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_detailAUcel_katastralneUzemie",
+      "label": "Katastrálne územie",
+    },
+    {
+      "arrayItemTitles": [
+        "Lokalita č. 1",
+      ],
+      "error": "required",
+      "id": "root_detailAUcel_informacieOLokalite_lokality_0_parcelneCislo",
+      "label": "Parcelné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Lokalita č. 1",
+      ],
+      "error": "required",
+      "id": "root_detailAUcel_informacieOLokalite_lokality_0_registerParcely",
+      "label": "Register parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Lokalita č. 1",
+      ],
+      "error": "required",
+      "id": "root_detailAUcel_informacieOLokalite_lokality_0_ulicaACislo",
+      "label": "Ulica a číslo / popis lokality",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "required",
+      "id": "root_detailAUcel_ucelUzemnoplanovacichiInformacii",
+      "label": "Účel územnoplánovacej informácie",
+    },
+    {
+      "arrayItemTitles": [],
+      "error": "minItems",
+      "id": "root_prilohy_zakresZaujmovychParciel",
+      "label": "Zákres záujmových parciel do kópie katastrálnej mapy",
+    },
+  ],
+  "leftOutErrors": [
+    ".ziadatel if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadostONajomBytuExample: example data 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadostONajomBytuExample: example data … 1`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Dieťa č. 1",
+      ],
+      "error": "required",
+      "id": "root_deti_zoznamDeti_0_osobneUdaje_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [
+        "Dieťa č. 1",
+      ],
+      "error": "required",
+      "id": "root_deti_zoznamDeti_0_osobneUdaje_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [
+        "Dieťa č. 1",
+      ],
+      "error": "required",
+      "id": "root_deti_zoznamDeti_0_osobneUdaje_datumNarodenia",
+      "label": "Dátum narodenia",
+    },
+    {
+      "arrayItemTitles": [
+        "Dieťa č. 2",
+      ],
+      "error": "required",
+      "id": "root_deti_zoznamDeti_1_osobneUdaje_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [
+        "Dieťa č. 2",
+      ],
+      "error": "required",
+      "id": "root_deti_zoznamDeti_1_osobneUdaje_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [
+        "Dieťa č. 2",
+      ],
+      "error": "required",
+      "id": "root_deti_zoznamDeti_1_osobneUdaje_datumNarodenia",
+      "label": "Dátum narodenia",
+    },
+    {
+      "arrayItemTitles": [
+        "Člen/členka domácnosti č. 1",
+      ],
+      "error": "required",
+      "id": "root_inyClenoviaClenkyDomacnosti_zoznamInychClenov_0_osobneUdaje_meno",
+      "label": "Meno",
+    },
+    {
+      "arrayItemTitles": [
+        "Člen/členka domácnosti č. 1",
+      ],
+      "error": "required",
+      "id": "root_inyClenoviaClenkyDomacnosti_zoznamInychClenov_0_osobneUdaje_priezvisko",
+      "label": "Priezvisko",
+    },
+    {
+      "arrayItemTitles": [
+        "Člen/členka domácnosti č. 1",
+      ],
+      "error": "required",
+      "id": "root_inyClenoviaClenkyDomacnosti_zoznamInychClenov_0_osobneUdaje_datumNarodenia",
+      "label": "Dátum narodenia",
+    },
+    {
+      "arrayItemTitles": [
+        "Člen/členka domácnosti č. 1",
+      ],
+      "error": "required",
+      "id": "root_inyClenoviaClenkyDomacnosti_zoznamInychClenov_0_osobneUdaje_rodinnyStav",
+      "label": "Rodinný stav",
+    },
+  ],
+  "leftOutErrors": [
+    ".deti if",
+    " if",
+    ".inyClenoviaClenkyDomacnosti if",
+  ],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadostOSlobodnyPristupKInformaciamExam… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadostOSlobodnyPristupKInformaciamExam… 2`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadostOUzemnoplanovaciuInformaciuExamp… 1`] = `
+{
+  "items": [],
+  "leftOutErrors": [],
+}
+`;
+
+exports[`getSummaryJsonErrorItems > lists the errors of the displayed fields and arrays > ziadostOUzemnoplanovaciuInformaciuExamp… 2`] = `
+{
+  "items": [
+    {
+      "arrayItemTitles": [
+        "Lokalita č. 1",
+      ],
+      "error": "required",
+      "id": "root_detailAUcel_informacieOLokalite_lokality_0_parcelneCislo",
+      "label": "Parcelné číslo",
+    },
+    {
+      "arrayItemTitles": [
+        "Lokalita č. 1",
+      ],
+      "error": "required",
+      "id": "root_detailAUcel_informacieOLokalite_lokality_0_registerParcely",
+      "label": "Register parcely",
+    },
+    {
+      "arrayItemTitles": [
+        "Lokalita č. 1",
+      ],
+      "error": "required",
+      "id": "root_detailAUcel_informacieOLokalite_lokality_0_ulicaACislo",
+      "label": "Ulica a číslo / popis lokality",
+    },
+  ],
+  "leftOutErrors": [],
+}
+`;

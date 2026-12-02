@@ -1,20 +1,10 @@
 import { Typography } from '@bratislava/component-library'
 import { focusWithoutScrolling, isTabbable } from '@react-aria/utils'
-import {
-  ErrorListProps,
-  ERRORS_KEY,
-  getByPath,
-  RJSFValidationError,
-  toFieldPathId,
-  toPath,
-} from '@rjsf/utils'
+import { ErrorListProps } from '@rjsf/utils'
 import { BAJSONSchema7 } from 'forms-shared/form-utils/ajvKeywords'
 import { getSummaryJson } from 'forms-shared/summary-json/getSummaryJson'
-import {
-  SummaryJsonFieldOrArray,
-  SummaryJsonForm,
-  SummaryJsonType,
-} from 'forms-shared/summary-json/summaryJsonTypes'
+import { getSummaryJsonErrorItems } from 'forms-shared/summary-json/getSummaryJsonErrorItems'
+import { SummaryJsonType } from 'forms-shared/summary-json/summaryJsonTypes'
 import { useTranslation } from 'next-i18next/pages'
 import { createContext, MouseEvent, RefObject, useContext, useDeferredValue, useMemo } from 'react'
 
@@ -73,51 +63,17 @@ const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>, fieldId: string) 
   fieldElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
-type ErrorSummaryItem = {
-  /** Id of the field, the same in the form and in the summary JSON. */
-  id: string
-  /** Label of the field with the titles of the array items it is in, e.g. "Stavba č. 1 › Meno". */
-  name: string
-  error: RJSFValidationError
-}
-
-/**
- * Goes through the fields and arrays of the summary JSON, in the order of the form, and lists those with an error.
- */
-const getErrorSummaryItems = (
-  summaryJson: SummaryJsonForm,
-  errorsById: Map<string, RJSFValidationError>,
-) => {
-  const items: ErrorSummaryItem[] = []
-
-  const visit = (nodes: SummaryJsonFieldOrArray[], breadcrumbs: string[]) => {
-    nodes.forEach((node) => {
-      const error = errorsById.get(node.id)
-      if (error) {
-        const label = node.type === SummaryJsonType.Field ? node.label : node.title
-        items.push({ id: node.id, name: [...breadcrumbs, label].join(' › '), error })
-      }
-
-      if (node.type === SummaryJsonType.Array) {
-        node.items.forEach((item) => visit(item.children, [...breadcrumbs, item.title]))
-      }
-    })
-  }
-  summaryJson.steps.forEach((step) => visit(step.children, []))
-
-  return items
-}
-
 /**
  * Error summary displayed at the top of the form after a failed submit, modelled on the GOV.UK error summary:
  * https://design-system.service.gov.uk/components/error-summary/
  *
  * Each item names the field with the titles of the array items it is in, e.g. "Stavba č. 1 › Meno: Vyplňte pole.", and
- * links to it. The fields come from the summary JSON of the step, which holds what the form displays for the current
- * data, with the labels it displays, so the items are in the order of the form and the errors of fields that are not
- * displayed anymore (e.g. of a branch of a conditional field that doesn't apply after a change) are left out.
+ * links to it. The items come from `getSummaryJsonErrorItems` with the summary JSON of the step, which holds what the
+ * form displays for the current data, with the labels it displays, so the items are in the order of the form and the
+ * errors of fields that are not displayed anymore (e.g. of a branch of a conditional field that doesn't apply after a
+ * change) are left out.
  */
-const BAErrorListTemplate = ({ errors, errorSchema, schema, registry }: ErrorListProps) => {
+const BAErrorListTemplate = ({ errors, errorSchema, schema }: ErrorListProps) => {
   const { t } = useTranslation()
   const { getMessage } = useFormErrorTranslations()
   const { formData } = useFormData()
@@ -143,19 +99,7 @@ const BAErrorListTemplate = ({ errors, errorSchema, schema, registry }: ErrorLis
     [deferredSchema, deferredFormData, formSchema.title, validatorRegistry],
   )
 
-  const errorsById = new Map<string, RJSFValidationError>()
-  errors.forEach((error) => {
-    const path = toPath(error.property ?? '')
-    // RJSF keeps the list of errors until the next submit, but as soon as a field changes, it removes the field's errors
-    // from `errorSchema`, which hides its inline error. The summary follows the inline errors.
-    const fieldErrors = getByPath<string[] | undefined>(errorSchema, [...path, ERRORS_KEY])
-    const { $id } = toFieldPathId('', registry.globalFormOptions, path)
-    // A field can have more errors (all of them are displayed inline), the summary lists each field once.
-    if (fieldErrors?.length && !errorsById.has($id)) {
-      errorsById.set($id, error)
-    }
-  })
-  const items = getErrorSummaryItems(summaryJson, errorsById)
+  const items = getSummaryJsonErrorItems(summaryJson.steps, { errors, errorSchema })
 
   if (items.length === 0) {
     return null
@@ -176,17 +120,22 @@ const BAErrorListTemplate = ({ errors, errorSchema, schema, registry }: ErrorLis
             {t('BAErrorListTemplate.title')}
           </Typography>
           <ul className="flex flex-col gap-2">
-            {items.map(({ id, name, error }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  onClick={(event) => handleLinkClick(event, id)}
-                  className="text-size-p-small-r font-medium underline underline-offset-4 lg:text-size-p-small"
-                >
-                  {`${name}: ${getMessage(error, { withFieldLabel: false })}`}
-                </a>
-              </li>
-            ))}
+            {items.map(({ node, arrayItemTitles, error }) => {
+              const label = node.type === SummaryJsonType.Field ? node.label : node.title
+              const name = [...arrayItemTitles, label].join(' › ')
+
+              return (
+                <li key={node.id}>
+                  <a
+                    href={`#${node.id}`}
+                    onClick={(event) => handleLinkClick(event, node.id)}
+                    className="text-size-p-small-r font-medium underline underline-offset-4 lg:text-size-p-small"
+                  >
+                    {`${name}: ${getMessage(error, { withFieldLabel: false })}`}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { defaultUiSchema, getBaFormDefaults } from 'forms-shared/form-utils/formDefaults'
+import { useMemo, useRef } from 'react'
 import { useIsomorphicLayoutEffect } from 'usehooks-ts'
 
 import FormControls from '@/src/components/forms/FormControls'
@@ -16,39 +17,54 @@ import FormModals from '@/src/components/modals/FormModals/FormModals'
 import TemporarilyDisabledAlert from '@/src/components/segments/TemporarilyDisabledAlert/TemporarilyDisabledAlert'
 import FormBottomMenu from '@/src/components/simple-components/FormBottomMenu'
 import FormHeader from '@/src/components/simple-components/FormHeader'
+import {
+  ErrorSummaryContext,
+  focusErrorSummary,
+} from '@/src/components/widget-wrappers/BAErrorListTemplate'
 
 const FormStep = () => {
-  const { isReadonly } = useFormContext()
+  const {
+    isReadonly,
+    formDefinition: { schema },
+  } = useFormContext()
   const { formData } = useFormData()
   const { currentStepperStep, currentStepSchema, handleFormOnSubmit, handleFormOnChange } =
     useFormState()
   const validatorRegistry = useFormValidatorRegistry()
   const { transformErrors } = useFormErrorTranslations()
+  const errorSummaryRef = useRef<HTMLDivElement>(null)
+  const errorSummaryContext = useMemo(
+    () => ({ summaryRef: errorSummaryRef, formSchema: schema }),
+    [schema],
+  )
 
   return (
-    <ThemedForm
-      key={`form-step-${currentStepperStep.index}`}
-      schema={currentStepSchema!}
-      uiSchema={defaultUiSchema}
-      formData={formData}
-      readonly={isReadonly}
-      onSubmit={(e) => {
-        handleFormOnSubmit(e.formData)
-      }}
-      onChange={(e) => {
-        handleFormOnChange(e.formData)
-      }}
-      transformErrors={transformErrors}
-      showErrorList={false}
-      omitExtraData
-      liveOmit
-      noHtml5Validate
-      {...getBaFormDefaults(currentStepSchema!, validatorRegistry)}
-    >
-      {/* returning null would make RJSF render the default submit button */}
-      {/* eslint-disable-next-line react/jsx-no-useless-fragment */}
-      {isReadonly ? <></> : <FormControls />}
-    </ThemedForm>
+    <ErrorSummaryContext.Provider value={errorSummaryContext}>
+      <ThemedForm
+        key={`form-step-${currentStepperStep.index}`}
+        schema={currentStepSchema!}
+        uiSchema={defaultUiSchema}
+        formData={formData}
+        readonly={isReadonly}
+        onSubmit={(e) => {
+          handleFormOnSubmit(e.formData)
+        }}
+        onChange={(e) => {
+          handleFormOnChange(e.formData)
+        }}
+        transformErrors={transformErrors}
+        showErrorList="top"
+        focusOnFirstError={() => focusErrorSummary(errorSummaryRef.current)}
+        omitExtraData
+        liveOmit
+        noHtml5Validate
+        {...getBaFormDefaults(currentStepSchema!, validatorRegistry)}
+      >
+        {/* returning null would make RJSF render the default submit button */}
+        {/* eslint-disable-next-line react/jsx-no-useless-fragment */}
+        {isReadonly ? <></> : <FormControls />}
+      </ThemedForm>
+    </ErrorSummaryContext.Provider>
   )
 }
 

@@ -84,6 +84,7 @@
   "auth.verifyIdentity": "Overiť totožnosť",
   "BAArrayFieldItemTemplate.aria.remove": "Vymazať",
   "BackButton.aria": "Späť",
+  "BAErrorListTemplate.title": "Opravte nasledujúce chyby",
   "BottomSheetMenuModal.aria.close": "Zavrieť",
   "BottomSheetMenuModal.title": "Akcie",
   "Brand.cityAccount": "Bratislavské konto",

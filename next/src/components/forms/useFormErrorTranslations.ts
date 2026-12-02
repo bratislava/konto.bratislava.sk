@@ -58,7 +58,13 @@ export const useFormErrorTranslations = () => {
   const unknownFormatMessage = t('useFormErrorTranslations.formats.unknown')
   const unknownErrorMessage = t('useFormErrorTranslations.errors.unknown')
 
-  const getMessage = (error: RJSFValidationError) => {
+  /**
+   * `withFieldLabel: false` is for messages displayed together with the field label, e.g. in the error summary.
+   */
+  const getMessage = (
+    error: RJSFValidationError,
+    { withFieldLabel }: { withFieldLabel: boolean },
+  ) => {
     if (error.name === 'format') {
       const format = getErrorFormat(error)
 
@@ -74,13 +80,13 @@ export const useFormErrorTranslations = () => {
     // Fields that hold an array (`checkboxGroup`, `selectMultiple`, `fileUploadMultiple`) are
     // prefilled with an empty array, so leaving them empty yields a `minItems` error instead of a
     // `required` one.
-    if (error.name === 'required' && error.title) {
+    if (withFieldLabel && error.name === 'required' && error.title) {
       return t('useFormErrorTranslations.errors.requiredWithFieldLabel', {
         fieldLabel: error.title,
       })
     }
 
-    if (error.name === 'minItems' && error.title) {
+    if (withFieldLabel && error.name === 'minItems' && error.title) {
       return t('useFormErrorTranslations.errors.minItemsWithFieldLabel', {
         fieldLabel: error.title,
       })
@@ -92,7 +98,7 @@ export const useFormErrorTranslations = () => {
   }
 
   const transformErrors = (errors: Array<RJSFValidationError>) =>
-    errors.map((error) => ({ ...error, message: getMessage(error) }))
+    errors.map((error) => ({ ...error, message: getMessage(error, { withFieldLabel: true }) }))
 
-  return { transformErrors }
+  return { transformErrors, getMessage }
 }

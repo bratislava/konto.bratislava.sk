@@ -6,6 +6,7 @@ import { ComponentType } from 'react'
 
 import BAArrayFieldItemTemplate from '@/src/components/widget-wrappers/BAArrayFieldItemTemplate'
 import BAArrayFieldTemplate from '@/src/components/widget-wrappers/BAArrayFieldTemplate'
+import BAErrorListTemplate from '@/src/components/widget-wrappers/BAErrorListTemplate'
 import BAFieldTemplate from '@/src/components/widget-wrappers/BAFieldTemplate'
 import BAObjectFieldTemplate from '@/src/components/widget-wrappers/BAObjectFieldTemplate'
 import CheckboxGroupWidgetRJSF from '@/src/components/widget-wrappers/CheckboxGroupWidgetRJSF'
@@ -50,6 +51,7 @@ const theme: ThemeProps = {
     ArrayFieldTemplate: BAArrayFieldTemplate,
     FieldTemplate: BAFieldTemplate,
     ArrayFieldItemTemplate: BAArrayFieldItemTemplate,
+    ErrorListTemplate: BAErrorListTemplate,
   },
 }
 

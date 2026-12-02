@@ -26,6 +26,10 @@ import useToast from '@/src/components/simple-components/Toast/useToast'
 import SelectField, {
   SelectOption,
 } from '@/src/components/widget-components/SelectField/SelectField'
+import {
+  ErrorSummaryContext,
+  focusErrorSummary,
+} from '@/src/components/widget-wrappers/BAErrorListTemplate'
 import { downloadBlob } from '@/src/frontend/utils/general'
 
 export type FormsPlaygroundProps = {
@@ -115,6 +119,7 @@ const FormsPlayground = ({ formDefinitions, devFormDefinitions }: FormsPlaygroun
   const { transformErrors } = useFormErrorTranslations()
   const validatorRegistry = useFormValidatorRegistry()
   const formRef = createRef<Form>()
+  const errorSummaryRef = useRef<HTMLDivElement>(null)
   const allForms = useMemo(
     () => [...formDefinitions, ...devFormDefinitions],
     [formDefinitions, devFormDefinitions],
@@ -141,6 +146,11 @@ const FormsPlayground = ({ formDefinitions, devFormDefinitions }: FormsPlaygroun
   const selectedForm = useMemo(() => {
     return allForms.find((form) => form.slug === slug) || null
   }, [allForms, slug])
+
+  const errorSummaryContext = useMemo(
+    () => selectedForm && { summaryRef: errorSummaryRef, formSchema: selectedForm.schema },
+    [selectedForm],
+  )
 
   const defaultFormData = useMemo(
     () =>
@@ -377,26 +387,29 @@ const FormsPlayground = ({ formDefinitions, devFormDefinitions }: FormsPlaygroun
         </div>
         <div className="w-full p-4 lg:mx-auto lg:w-2/3 lg:max-w-[800px]">
           {selectedForm ? (
-            <ThemedForm
-              key={`form-instance-${formInstanceIndex}`}
-              schema={selectedForm.schema}
-              uiSchema={defaultUiSchema}
-              formData={formData}
-              onChange={(e) => {
-                setFormData(e.formData)
-                setJsonInput(JSON.stringify(e.formData, null, 2))
-              }}
-              noHtml5Validate
-              showErrorList={false}
-              omitExtraData
-              liveOmit
-              transformErrors={transformErrors}
-              ref={formRef}
-              {...getBaFormDefaults(selectedForm.schema, validatorRegistry)}
-            >
-              {/* eslint-disable-next-line react/jsx-no-useless-fragment */}
-              <></>
-            </ThemedForm>
+            <ErrorSummaryContext.Provider value={errorSummaryContext}>
+              <ThemedForm
+                key={`form-instance-${formInstanceIndex}`}
+                schema={selectedForm.schema}
+                uiSchema={defaultUiSchema}
+                formData={formData}
+                onChange={(e) => {
+                  setFormData(e.formData)
+                  setJsonInput(JSON.stringify(e.formData, null, 2))
+                }}
+                noHtml5Validate
+                showErrorList="top"
+                focusOnFirstError={() => focusErrorSummary(errorSummaryRef.current)}
+                omitExtraData
+                liveOmit
+                transformErrors={transformErrors}
+                ref={formRef}
+                {...getBaFormDefaults(selectedForm.schema, validatorRegistry)}
+              >
+                {/* eslint-disable-next-line react/jsx-no-useless-fragment */}
+                <></>
+              </ThemedForm>
+            </ErrorSummaryContext.Provider>
           ) : null}
         </div>
       </div>

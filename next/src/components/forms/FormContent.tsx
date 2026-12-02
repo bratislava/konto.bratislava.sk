@@ -94,7 +94,18 @@ const FormContent = () => {
           className="flex flex-col gap-10 pt-0 pb-6 lg:flex-row lg:gap-20 lg:py-10"
           data-cy="form-container"
         >
-          <StepperView />
+          {/*
+            Keeps the form in place when content above the viewport changes height, e.g. when errors leave the error
+            summary or conditional fields are hidden. Browsers compensate such changes by scroll anchoring: they keep
+            one visible element (the anchor) in place, picking the first one in DOM order
+            (https://drafts.csswg.org/css-scroll-anchoring/). On desktop, the stepper column is next to the form and
+            comes before it in the DOM, so it becomes the anchor whenever it is on screen, which is always, as the
+            column spans the whole height of the form. Changes in the form don't move it, so nothing is compensated and
+            the form jumps. Excluded from the anchor selection, the anchor is picked in the form and the browser keeps
+            it in place. Moving the stepper after the form in the DOM would do the same, but would break the reading and
+            focus order. On mobile, the stepper is above the form and scrolls away.
+          */}
+          <StepperView className="lg:[overflow-anchor:none]" />
           <div className="grow">
             {/* On the summary step the alert is rendered by SummaryHeader. */}
             {currentStepperStep.index !== 'summary' ? (

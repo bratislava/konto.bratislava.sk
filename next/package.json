@@ -118,7 +118,7 @@
     "@types/react-dom": "catalog:",
     "app-root-dir": "1.0.2",
     "cross-env": "10.1.0",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "eslint-plugin-better-tailwindcss": "4.11.0",
     "i18next-cli": "1.94.1",
     "postcss": "8.5.33",

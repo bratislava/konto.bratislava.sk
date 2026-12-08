@@ -816,6 +816,7 @@ export interface ApiMunicipalServiceMunicipalService extends Struct.CollectionTy
     moreInformationUrl: Schema.Attribute.String
     pageHeaderText: Schema.Attribute.Text
     publishedAt: Schema.Attribute.DateTime
+    searchKeywords: Schema.Attribute.Text
     sections: Schema.Attribute.DynamicZone<
       [
         'sections.richtext',
@@ -857,6 +858,20 @@ export interface ApiMunicipalServicesPageMunicipalServicesPage extends Struct.Si
       'api::municipal-services-page.municipal-services-page'
     > &
       Schema.Attribute.Private
+    pinnedServices: Schema.Attribute.Component<'blocks.municipal-service-pin', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3
+        },
+        number
+      >
+    pinnedServicesLegalPerson: Schema.Attribute.Component<'blocks.municipal-service-pin', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3
+        },
+        number
+      >
     publishedAt: Schema.Attribute.DateTime
     services: Schema.Attribute.Relation<'oneToMany', 'api::municipal-service.municipal-service'>
     servicesLegalPerson: Schema.Attribute.Relation<

@@ -21,6 +21,18 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::municipal-service.municipal-service"
+    },
+    "pinnedServices": {
+      "type": "component",
+      "component": "blocks.municipal-service-pin",
+      "repeatable": true,
+      "max": 3
+    },
+    "pinnedServicesLegalPerson": {
+      "type": "component",
+      "component": "blocks.municipal-service-pin",
+      "repeatable": true,
+      "max": 3
     }
   }
 }

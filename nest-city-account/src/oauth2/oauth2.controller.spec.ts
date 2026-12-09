@@ -1,10 +1,11 @@
 import { LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
 import { HttpStatus } from '@nestjs/common'
+import { GUARDS_METADATA } from '@nestjs/common/constants'
 import { Test, TestingModule } from '@nestjs/testing'
 import { Response } from 'express'
 
-import { expectStringContaining } from '../__tests__/matchers'
+import { CognitoGuard } from '../auth/guards/cognito.guard'
 import { HttpsGuard } from '../utils/guards/https.guard'
 import { AuthorizationRequestDto, TokenRequestDto } from './dtos/requests.oauth2.dto'
 import { OAuth2ExceptionFilter } from './filters/oauth2-exception.filter'
@@ -15,16 +16,12 @@ import {
 import { AuthorizationRequestGuard } from './guards/authorization-request.guard'
 import { RequestWithClientCredentials, TokenRequestGuard } from './guards/token-request.guard'
 import { OAuth2Controller } from './oauth2.controller'
-import { OAuth2AuthorizationErrorCode } from './oauth2.error.enum'
-import { OAuth2Exception } from './oauth2.exception'
 import { OAuth2Service } from './oauth2.service'
-import { OAuth2ErrorThrower } from './oauth2-error.thrower'
 import { TokenRequestValidationPipe } from './pipes/token-request-validation.pipe'
 
 describe('OAuth2Controller', () => {
   let controller: OAuth2Controller
   let oauth2Service: OAuth2Service
-  let oAuth2ErrorThrower: OAuth2ErrorThrower
 
   const validAuthRequestData: AuthorizationRequestDto = {
     response_type: 'code',
@@ -64,13 +61,18 @@ describe('OAuth2Controller', () => {
     })
   }
 
+  function guardsOf(method: keyof OAuth2Controller): unknown {
+    const handler = Object.getOwnPropertyDescriptor(OAuth2Controller.prototype, method)
+      ?.value as object
+    return Reflect.getMetadata(GUARDS_METADATA, handler) as unknown
+  }
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [OAuth2Controller],
       providers: [
         LineLoggerService,
         { provide: OAuth2Service, useValue: createMock<OAuth2Service>() },
-        { provide: OAuth2ErrorThrower, useValue: createMock<OAuth2ErrorThrower>() },
       ],
     })
       .overrideGuard(HttpsGuard)
@@ -78,6 +80,8 @@ describe('OAuth2Controller', () => {
       .overrideGuard(AuthorizationRequestGuard)
       .useValue({ canActivate: () => true })
       .overrideGuard(AuthRequestIdGuard)
+      .useValue({ canActivate: () => true })
+      .overrideGuard(CognitoGuard)
       .useValue({ canActivate: () => true })
       .overrideGuard(TokenRequestGuard)
       .useValue({ canActivate: () => true })
@@ -89,15 +93,6 @@ describe('OAuth2Controller', () => {
 
     controller = module.get<OAuth2Controller>(OAuth2Controller)
     oauth2Service = module.get<OAuth2Service>(OAuth2Service)
-    oAuth2ErrorThrower = module.get<OAuth2ErrorThrower>(OAuth2ErrorThrower)
-
-    vi.mocked(oAuth2ErrorThrower.authorizationException).mockImplementation(
-      (errorCode, errorDescription) =>
-        new OAuth2Exception(
-          { error: errorCode, error_description: errorDescription },
-          HttpStatus.BAD_REQUEST
-        )
-    )
   })
 
   it('should be defined', () => {
@@ -153,18 +148,24 @@ describe('OAuth2Controller', () => {
    * Cognito proxy. Not part of any RFC, but feeds into the RFC-conformant /token endpoint.
    */
   describe('storeTokens', () => {
-    it('should call service with authRequestId, client_id, and refreshToken', async () => {
+    it('should require a logged-in user (CognitoGuard) before loading the authorization request', () => {
+      expect(guardsOf('storeTokens')).toEqual([CognitoGuard, AuthRequestIdGuard])
+    })
+
+    it('should call service with authRequestId, client_id, refreshToken, and the logged-in user', async () => {
       const req = mockReqWithAuthData({
         body: { authRequestId: 'auth-req-id-123', refreshToken: 'refresh-abc' },
       })
       await controller.storeTokens(
         { authRequestId: 'auth-req-id-123', refreshToken: 'refresh-abc' },
-        req
+        req,
+        'user-sub'
       )
       expect(oauth2Service.storeTokensForAuthRequest).toHaveBeenCalledWith(
         'auth-req-id-123',
         'test-client-id',
-        'refresh-abc'
+        'refresh-abc',
+        'user-sub'
       )
     })
   })
@@ -172,56 +173,36 @@ describe('OAuth2Controller', () => {
   /**
    * GET /oauth2/continue - Continue Authorization Endpoint
    *
-   * RFC 6749 Section 4.1.2 - Authorization Response (deliver auth code via redirect)
-   * RFC 9700 - 303 See Other
+   * RFC 6749 Section 4.1.2 - Authorization Response
    */
   describe('continueComplete', () => {
-    it('should check if tokens are stored before generating authorization code', async () => {
-      vi.mocked(oauth2Service.areTokensStoredForAuthRequest).mockResolvedValue(true)
-      vi.mocked(oauth2Service.continueAuthorization).mockResolvedValue({
-        code: 'code-xyz',
-        state: 'csrf-123',
-      })
-      vi.mocked(oauth2Service.buildAuthorizationResponseRedirectUrl).mockReturnValue(
-        'https://example.com/callback?code=code-xyz'
-      )
-      const req = mockReqWithAuthData({ query: { authRequestId: 'auth-req-id-123' } })
-      await controller.continueComplete({ authRequestId: 'auth-req-id-123' }, req, mockResponse())
-      expect(oauth2Service.areTokensStoredForAuthRequest).toHaveBeenCalledWith('auth-req-id-123')
+    it('should require a logged-in user (CognitoGuard) before loading the authorization request', () => {
+      expect(guardsOf('continueComplete')).toEqual([CognitoGuard, AuthRequestIdGuard])
     })
 
-    it('should throw SERVER_ERROR when tokens are not stored', async () => {
-      vi.mocked(oauth2Service.areTokensStoredForAuthRequest).mockResolvedValue(false)
-      const req = mockReqWithAuthData({ query: { authRequestId: 'auth-req-id-123' } })
-      await expect(
-        controller.continueComplete({ authRequestId: 'auth-req-id-123' }, req, mockResponse())
-      ).rejects.toThrow(OAuth2Exception)
-      expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
-        OAuth2AuthorizationErrorCode.SERVER_ERROR,
-        expectStringContaining('unable to provide tokens')
-      )
-    })
-
-    it('should generate authorization code and redirect with 303 per RFC 9700', async () => {
-      vi.mocked(oauth2Service.areTokensStoredForAuthRequest).mockResolvedValue(true)
+    it('should generate the authorization code for the logged-in user and return the redirect URL', async () => {
       vi.mocked(oauth2Service.continueAuthorization).mockResolvedValue({
         code: 'code-xyz',
         state: 'csrf-123',
       })
       const redirectUrl = 'https://example.com/callback?code=code-xyz&state=csrf-123'
       vi.mocked(oauth2Service.buildAuthorizationResponseRedirectUrl).mockReturnValue(redirectUrl)
-      const res = mockResponse()
       const req = mockReqWithAuthData({ query: { authRequestId: 'auth-req-id-123' } })
-      await controller.continueComplete({ authRequestId: 'auth-req-id-123' }, req, res)
+      const result = await controller.continueComplete(
+        { authRequestId: 'auth-req-id-123' },
+        req,
+        'user-sub'
+      )
       expect(oauth2Service.continueAuthorization).toHaveBeenCalledWith(
         'auth-req-id-123',
-        validAuthRequestData
+        validAuthRequestData,
+        'user-sub'
       )
       expect(oauth2Service.buildAuthorizationResponseRedirectUrl).toHaveBeenCalledWith(
         'https://example.com/callback',
         { code: 'code-xyz', state: 'csrf-123' }
       )
-      expect(res.redirect).toHaveBeenCalledWith(HttpStatus.SEE_OTHER, redirectUrl)
+      expect(result).toEqual({ redirectUrl })
     })
   })
 

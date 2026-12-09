@@ -72,15 +72,17 @@ sequenceDiagram
 
     rect rgb(79, 88, 132)
         Note over UA, COG: Non-standard "token staging" bridge
-        CAF ->> CAB: POST /oauth2/store<br/>{ authRequestId, refreshToken }
+        CAF ->> CAB: POST /oauth2/store (Bearer accessToken)<br/>{ authRequestId, refreshToken }
         CAB ->> COG: send InitiateAuthCommand (refreshToken)
         COG -->> CAB: Tokens (accessToken / idToken)
         rect rgb(101, 92, 40)
-            CAB -->> CAB: Compute and store tokens for client in DB.<br/>Tokens are formed using the original Cognito token,<br/>clientID and computed using encryption.<br/>The tokens are opaque for the client.
+            CAB -->> CAB: Check the tokens belong to the logged-in user (sub).<br/>Compute and store tokens for client in DB, with the user's sub.<br/>Tokens are formed using the original Cognito token,<br/>clientID and computed using encryption.<br/>The tokens are opaque for the client.
         end
         CAB -->> CAF: 200 OK
-        CAF ->> CAB: GET /oauth2/continue?authRequestId=…
-        CAB -->> UA: 303 See Other → DPB redirect_uri?code=…&state=…
+        CAF ->> CAB: GET /oauth2/continue?authRequestId=… (Bearer accessToken)
+        CAB -->> CAB: Check the caller is the user whose tokens are stored,<br/>generate the authorization code
+        CAB -->> CAF: 200 OK { redirectUrl: redirect_uri?code=…&state=… }
+        CAF ->> UA: Navigate to redirectUrl
     end
 
     rect rgb(124, 73, 89)

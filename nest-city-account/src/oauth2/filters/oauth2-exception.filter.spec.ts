@@ -337,7 +337,7 @@ describe('OAuth2ExceptionFilter', () => {
       expect(responseOutput).not.toContain('DB_001')
     })
 
-    it('should use redirect_uri from authorizationRequestData when available', () => {
+    it('should return the error redirect URL as JSON for /oauth2/continue (XHR cannot follow it), using the stored redirect_uri', () => {
       const mockClient = createMock<OAuth2Client>({
         isRedirectUriAllowed: vi.fn().mockReturnValue(true),
       })
@@ -359,6 +359,39 @@ describe('OAuth2ExceptionFilter', () => {
       )
 
       filter.catch(exception, mockArgumentsHost)
+
+      expect(mockResponse.redirect).not.toHaveBeenCalled()
+      expect(mockResponse.status).toHaveBeenCalledWith(HttpStatus.BAD_REQUEST)
+      const body = sentResponse.json as { error: string; redirectUrl: string }
+      expect(body.error).toBe(OAuth2AuthorizationErrorCode.ACCESS_DENIED)
+      const redirectUrl = new URL(body.redirectUrl)
+      expect(`${redirectUrl.origin}${redirectUrl.pathname}`).toBe(
+        'https://example.com/stored-callback'
+      )
+      expect(redirectUrl.searchParams.get('error')).toBe('access_denied')
+      expect(redirectUrl.searchParams.get('state')).toBe('stored-state')
+    })
+
+    it('should redirect with 303 to the stored redirect_uri for other authorization endpoints', () => {
+      const mockClient = createMock<OAuth2Client>({
+        isRedirectUriAllowed: vi.fn().mockReturnValue(true),
+      })
+      vi.mocked(oauth2ClientSubservice.findClientById).mockReturnValue(mockClient)
+
+      mockRequest.path = '/oauth2/authorize'
+      mockRequest.authorizationRequestData = {
+        client_id: 'test-client',
+        redirect_uri: 'https://example.com/stored-callback',
+        state: 'stored-state',
+      }
+
+      filter.catch(
+        new HttpException(
+          { error: OAuth2AuthorizationErrorCode.ACCESS_DENIED, error_description: 'Access denied' },
+          HttpStatus.FORBIDDEN
+        ),
+        mockArgumentsHost
+      )
 
       expect(mockResponse.redirect).toHaveBeenCalledWith(
         HttpStatus.SEE_OTHER,

@@ -29,17 +29,17 @@ env:
   E2E_PACKAGE: city-account-e2e-tests
 
 jobs:
-  dependabot-approval:
-    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
+  renovate-approval:
+    if: github.event_name == 'pull_request' && github.actor == 'bratislava-renovates[bot]'
     runs-on: ubuntu-latest
-    environment: dependabot
+    environment: renovate
     steps:
       - name: Wait for approval
-        run: echo "Approved to run E2E tests for Dependabot PR"
+        run: echo "Approved to run E2E tests for Renovate PR"
 
   e2e-tests:
-    needs: [ dependabot-approval ]
-    if: always() && (needs.dependabot-approval.result == 'success' || needs.dependabot-approval.result == 'skipped')
+    needs: [ renovate-approval ]
+    if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 25
 

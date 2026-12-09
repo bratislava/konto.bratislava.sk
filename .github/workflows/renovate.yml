@@ -59,6 +59,10 @@ jobs:
       - uses: renovatebot/github-action@9fea9f0fbf80401026d11d03911d62b1f70fef1f # v46.3.3
         with:
           token: ${{ steps.token.outputs.token }}
+          # The Renovate image the action runs. Without it, the action uses the
+          # floating major tag (`44`). Renovate bumps it itself (custom.regex
+          # manager in renovate.json5).
+          renovate-version: 44.264.1
         env:
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           RENOVATE_CONFIG_FILE: /tmp/renovate-config.json5

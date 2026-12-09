@@ -15,9 +15,10 @@
   // of a fresh release would fail to install. Our own packages are exempt there
   // too.
   minimumReleaseAge: '3 days',
-  // npm for the workspace, github-actions so Renovate also keeps itself and the
-  // other actions up to date, custom.jsonata for docker-bake.json below.
-  enabledManagers: ['npm', 'github-actions', 'custom.jsonata'],
+  // npm for the workspace, github-actions so Renovate also keeps its action and
+  // the other actions up to date, custom.jsonata for docker-bake.json and
+  // custom.regex for the Renovate version in the workflow (both below).
+  enabledManagers: ['npm', 'github-actions', 'custom.jsonata', 'custom.regex'],
   packageRules: [
     {
       description: 'Dependencies outside the catalog are updated per package, never across packages in one PR.',
@@ -111,6 +112,16 @@
       groupName: 'github-actions',
       matchManagers: ['github-actions'],
     },
+    {
+      // Every commit on that PR starts CI that waits for a reviewer (it is
+      // pushed by the bot) and a Renovate dry run (it changes renovate.yml).
+      // Following each release would mean several approvals a day; this way
+      // the PR moves to the newest version once a week.
+      description: 'Renovate releases several times a day. Its open PR is updated only in the schedule window, not on every hourly run.',
+      matchManagers: ['custom.regex'],
+      matchDepNames: ['renovate'],
+      updateNotScheduled: false,
+    },
   ],
   customManagers: [
     {
@@ -124,6 +135,14 @@
         "{ 'depName': 'turbo', 'datasource': 'npm', 'currentValue': variable.TURBO_VERSION.default }",
         "{ 'depName': 'playwright', 'datasource': 'npm', 'currentValue': variable.PLAYWRIGHT_VERSION.default }",
       ],
+    },
+    {
+      description: 'The Renovate version the workflow runs (renovate-version of the action).',
+      customType: 'regex',
+      managerFilePatterns: ['/^\\.github/workflows/renovate\\.yml$/'],
+      matchStrings: ['renovate-version: (?<currentValue>\\S+)'],
+      depNameTemplate: 'renovate',
+      datasourceTemplate: 'npm',
     },
   ],
 }

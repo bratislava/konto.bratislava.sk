@@ -26,13 +26,8 @@
       commitMessageSuffix: 'in {{parentDir}}',
     },
     {
-      description: 'Only security updates open PRs on their own; everything else waits for approval in the Dependency Dashboard.',
-      matchFileNames: [
-        'next/package.json',
-        'strapi/package.json',
-        'e2e-tests/package.json',
-        'scripts/package.json',
-      ],
+      description: 'Only security updates open PRs on their own; everything else waits for approval in the Dependency Dashboard. next is kept security-only; Strapi upgrades are done deliberately, as CI only builds the CMS and does not test it.',
+      matchFileNames: ['next/package.json', 'strapi/package.json'],
       dependencyDashboardApproval: true,
     },
     {
@@ -56,12 +51,6 @@
       description: '`pnpm run generate-assets` must be executed after Tailwind update.',
       matchFileNames: ['forms-shared/package.json'],
       matchPackageNames: ['@tailwindcss/postcss', 'tailwindcss', 'postcss'],
-      enabled: false,
-    },
-    {
-      description: 'The @swc/core overrides in pnpm-workspace.yaml pin a version without a Windows bug; they are removed by hand once a fixed release is out.',
-      matchFileNames: ['pnpm-workspace.yaml'],
-      matchPackageNames: ['@swc/core'],
       enabled: false,
     },
     {

@@ -40,17 +40,19 @@
       matchPackageNames: ['@bratislava/*'],
       minimumReleaseAge: null,
     },
+    {
+      description: 'Tailwind is compiled into forms-shared/src/generated-assets, and the verifyAssets test fails until the assets are regenerated.',
+      matchFileNames: ['forms-shared/package.json'],
+      matchPackageNames: ['@tailwindcss/postcss', 'tailwindcss', 'postcss'],
+      prBodyNotes: [
+        '⚠️ Run `pnpm run generate-assets` in `forms-shared` and commit the result, otherwise the `verifyAssets` test fails.',
+      ],
+    },
 
     // Updated manually.
     {
       description: 'RJSF and Ajv packages must be updated manually and thoroughly checked if they work.',
       matchPackageNames: ['@rjsf/*', 'ajv', 'ajv-*'],
-      enabled: false,
-    },
-    {
-      description: '`pnpm run generate-assets` must be executed after Tailwind update.',
-      matchFileNames: ['forms-shared/package.json'],
-      matchPackageNames: ['@tailwindcss/postcss', 'tailwindcss', 'postcss'],
       enabled: false,
     },
     {

@@ -31,7 +31,20 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # A Renovate PR that bumps the actions or the Renovate version in this file
+  # would otherwise run the new code with the app's key before anyone looks at
+  # it. Same gate as in pull-request.yml.
+  renovate-approval:
+    if: github.event_name == 'pull_request' && github.actor == 'bratislava-renovates[bot]'
+    runs-on: ubuntu-latest
+    environment: renovate
+    steps:
+      - name: Wait for approval
+        run: echo "Approved to dry-run Renovate for a Renovate PR"
+
   renovate:
+    needs: [renovate-approval]
+    if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -71,7 +84,9 @@ jobs:
         env:
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           RENOVATE_CONFIG_FILE: /tmp/renovate-config.json5
-          RENOVATE_REQUIRE_CONFIG: ${{ env.IS_PULL_REQUEST == 'true' && 'ignored' || 'optional' }}
+          # Real runs skip the repository if renovate.json5 is missing, instead
+          # of running with Renovate's defaults.
+          RENOVATE_REQUIRE_CONFIG: ${{ env.IS_PULL_REQUEST == 'true' && 'ignored' || 'required' }}
           RENOVATE_ONBOARDING: 'false'
           RENOVATE_PLATFORM_COMMIT: enabled
           RENOVATE_DRY_RUN: ${{ env.DRY_RUN == 'true' && 'full' || '' }}

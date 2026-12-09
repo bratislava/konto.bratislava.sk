@@ -186,7 +186,37 @@ export default class FormsService {
 
   async updateFormWithUser(
     id: string,
-    requestData: FormUpdateBodyDto,
+    requestData: UpdateFormRequestDto,
+    user: User,
+  ): Promise<UpdateFormResponseDto> {
+    const form = await this.getUniqueForm(id)
+    if (form === null) {
+      throw this.errorFactoryService.NotFoundException({
+        errorEnum: FormsErrorsEnum.FORM_NOT_FOUND_ERROR,
+        message: `${FormsErrorsResponseEnum.FORM_NOT_FOUND_ERROR} Received form id: ${id}`,
+      })
+    }
+
+    // Explicitly allowlist user-editable fields and apply server-authoritative fields last.
+    const safeUserData: FormUpdateBodyDto = {
+      ...(requestData.formDataJson !== undefined && {
+        formDataJson: requestData.formDataJson,
+      }),
+      ...(requestData.formSignature !== undefined && {
+        formSignature: requestData.formSignature,
+      }),
+    }
+
+    return this.updateForm(id, {
+      ...safeUserData,
+      ...getUserFormFields(user),
+    })
+  }
+
+  async updateFormEid(
+    id: string,
+    nasesUser: JwtNasesPayload,
+    requestData: UpdateFormRequestDto,
     user: User,
   ): Promise<UpdateFormResponseDto> {
     const form = await this.getUniqueForm(id)
@@ -198,24 +228,16 @@ export default class FormsService {
     }
 
     return this.updateForm(id, {
+      ...(requestData.formDataJson !== undefined && {
+        formDataJson: requestData.formDataJson,
+      }),
+      ...(requestData.formSignature !== undefined && {
+        formSignature: requestData.formSignature,
+      }),
       ...getUserFormFields(user),
-      // eslint-disable-next-line @typescript-eslint/no-misused-spread -- FormUpdateBodyDto is a plain data DTO; spreading into update payload is safe
-      ...requestData,
+      mainUri: nasesUser.sub,
+      actorUri: nasesUser.actor.sub,
     })
-  }
-
-  async updateFormEid(
-    id: string,
-    nasesUser: JwtNasesPayload,
-    requestData: UpdateFormRequestDto,
-    user: User,
-  ): Promise<UpdateFormResponseDto> {
-    return this.updateFormWithUser(
-      id,
-      // eslint-disable-next-line @typescript-eslint/no-misused-spread -- UpdateFormRequestDto is a plain data DTO; spreading into object literal is safe
-      { mainUri: nasesUser.sub, actorUri: nasesUser.actor.sub, ...requestData },
-      user,
-    )
   }
 
   async getForms(

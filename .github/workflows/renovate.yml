@@ -87,6 +87,12 @@ jobs:
           # Real runs skip the repository if renovate.json5 is missing, instead
           # of running with Renovate's defaults.
           RENOVATE_REQUIRE_CONFIG: ${{ env.IS_PULL_REQUEST == 'true' && 'ignored' || 'required' }}
+          # The PR dry run ignores `schedule`, or outside the schedule window
+          # every branch is `not-scheduled` and never processed, so lockfile
+          # and install failures go unnoticed. `force` overrides the config
+          # file and every packageRule. `schedule` itself can't be set from
+          # env. An empty value is ignored, so real runs keep the schedule.
+          RENOVATE_FORCE: ${{ env.IS_PULL_REQUEST == 'true' && '{"schedule":["at any time"]}' || '' }}
           RENOVATE_ONBOARDING: 'false'
           RENOVATE_PLATFORM_COMMIT: enabled
           RENOVATE_DRY_RUN: ${{ env.DRY_RUN == 'true' && 'full' || '' }}

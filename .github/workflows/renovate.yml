@@ -7,8 +7,13 @@ on:
     paths:
       - renovate.json5
       - .github/workflows/renovate.yml
+  # Hourly, as Renovate recommends. Each run also acts on boxes ticked in the
+  # Dependency Dashboard and keeps open PRs up to date; when new PRs are opened
+  # is decided by `schedule` in renovate.json5. At minute 17 because GitHub
+  # delays, or even drops, scheduled runs at the start of the hour:
+  # https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
   schedule:
-    - cron: '0 3 * * 0'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       dryRun:

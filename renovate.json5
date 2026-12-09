@@ -11,6 +11,11 @@
     'group:aws-sdk-js-v3Monorepo',
   ],
   timezone: 'Europe/Bratislava',
+  // New update PRs are opened on Monday morning only. The window spans several
+  // hourly runs, as prHourlyLimit lets each hour open only 2 new PRs. Security
+  // fixes, updates approved in the Dependency Dashboard and open PRs are not
+  // held to it.
+  schedule: ['* 0-6 * * 1'],
   // pnpm rejects versions published too recently (minimumReleaseAge), so a bump
   // of a fresh release would fail to install. Our own packages are exempt there
   // too.

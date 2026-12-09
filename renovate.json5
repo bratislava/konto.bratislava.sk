@@ -1,14 +1,18 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: ['config:recommended'],
-  // Our own nestjs, prisma, eslint and aws groups below replace these. With
-  // both, a package matched by both rules lands in whichever group is applied
-  // last, so each group would be split across two PRs.
+  // Our own groups below replace these. With both, a package matched by both
+  // rules lands in whichever group is applied last, so a group could be split
+  // across two PRs. The PR dry run (config passed as global config) also applies
+  // preset rules after ours, so it would show groups that real runs don't make.
   ignorePresets: [
     'group:nestMonorepo',
     'group:prismaMonorepo',
     'group:eslintMonorepo',
     'group:aws-sdk-js-v3Monorepo',
+    'group:react-emailMonorepo',
+    'group:turboMonorepo',
+    'group:playwrightMonorepo',
   ],
   timezone: 'Europe/Bratislava',
   // New update PRs are opened on Monday morning only. The window spans several
@@ -87,12 +91,17 @@
       matchPackageNames: ['prisma', 'prisma-*', '@prisma/*'],
     },
     {
+      // Without updateNotScheduled: false, an open PR would get a new commit, and wait for a CI
+      // approval, almost every day.
+      description: 'The AWS SDK releases almost daily. Its open PRs are updated only in the schedule window.',
       groupName: 'aws',
       matchPackageNames: ['@aws-sdk/*', 'aws-jwt-verify'],
+      updateNotScheduled: false,
     },
     {
+      description: '@eslint/js is released from the eslint repository and requires the same eslint major.',
       groupName: 'eslint',
-      matchPackageNames: ['eslint', '@bratislava/eslint-config-nest'],
+      matchPackageNames: ['eslint', '@eslint/js', '@bratislava/eslint-config-nest'],
     },
     {
       groupName: 'react-email',

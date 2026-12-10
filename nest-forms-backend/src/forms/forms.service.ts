@@ -198,17 +198,13 @@ export default class FormsService {
     }
 
     // Explicitly allowlist user-editable fields and apply server-authoritative fields last.
-    const safeUserData: FormUpdateBodyDto = {
+    return this.updateForm(id, {
       ...(requestData.formDataJson !== undefined && {
         formDataJson: requestData.formDataJson,
       }),
       ...(requestData.formSignature !== undefined && {
         formSignature: requestData.formSignature,
       }),
-    }
-
-    return this.updateForm(id, {
-      ...safeUserData,
       ...getUserFormFields(user),
     })
   }

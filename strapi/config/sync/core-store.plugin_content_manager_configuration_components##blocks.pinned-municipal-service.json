@@ -1,5 +1,5 @@
 {
-  "key": "plugin_content_manager_configuration_components::blocks.municipal-service-pin",
+  "key": "plugin_content_manager_configuration_components::blocks.pinned-municipal-service",
   "value": {
     "settings": {
       "bulkable": true,
@@ -98,7 +98,7 @@
         ]
       ]
     },
-    "uid": "blocks.municipal-service-pin",
+    "uid": "blocks.pinned-municipal-service",
     "isComponent": true
   },
   "type": "object",

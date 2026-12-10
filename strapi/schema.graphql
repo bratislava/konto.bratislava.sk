@@ -418,25 +418,25 @@ input ComponentBlocksMunicipalServiceLinkInput {
   url: String
 }
 
-type ComponentBlocksMunicipalServicePin {
+type ComponentBlocksPinnedMunicipalService {
   highlightText: String
-  highlightVariant: ENUM_COMPONENTBLOCKSMUNICIPALSERVICEPIN_HIGHLIGHTVARIANT!
+  highlightVariant: ENUM_COMPONENTBLOCKSPINNEDMUNICIPALSERVICE_HIGHLIGHTVARIANT!
   id: ID!
   service: MunicipalService
 }
 
-input ComponentBlocksMunicipalServicePinFiltersInput {
-  and: [ComponentBlocksMunicipalServicePinFiltersInput]
+input ComponentBlocksPinnedMunicipalServiceFiltersInput {
+  and: [ComponentBlocksPinnedMunicipalServiceFiltersInput]
   highlightText: StringFilterInput
   highlightVariant: StringFilterInput
-  not: ComponentBlocksMunicipalServicePinFiltersInput
-  or: [ComponentBlocksMunicipalServicePinFiltersInput]
+  not: ComponentBlocksPinnedMunicipalServiceFiltersInput
+  or: [ComponentBlocksPinnedMunicipalServiceFiltersInput]
   service: MunicipalServiceFiltersInput
 }
 
-input ComponentBlocksMunicipalServicePinInput {
+input ComponentBlocksPinnedMunicipalServiceInput {
   highlightText: String
-  highlightVariant: ENUM_COMPONENTBLOCKSMUNICIPALSERVICEPIN_HIGHLIGHTVARIANT
+  highlightVariant: ENUM_COMPONENTBLOCKSPINNEDMUNICIPALSERVICE_HIGHLIGHTVARIANT
   id: ID
   service: ID
 }
@@ -809,7 +809,7 @@ enum ENUM_COMPONENTBLOCKSMUNICIPALSERVICECARD_PICTOGRAM {
   zoo
 }
 
-enum ENUM_COMPONENTBLOCKSMUNICIPALSERVICEPIN_HIGHLIGHTVARIANT {
+enum ENUM_COMPONENTBLOCKSPINNEDMUNICIPALSERVICE_HIGHLIGHTVARIANT {
   default
   error
   success
@@ -1068,7 +1068,7 @@ type GeneralRelationResponseCollection {
   nodes: [General!]!
 }
 
-union GenericMorph = ComponentBlocksChecklist | ComponentBlocksChecklistItem | ComponentBlocksCommonLink | ComponentBlocksContactCard | ComponentBlocksContactDirectionsCard | ComponentBlocksContactPersonCard | ComponentBlocksExternalDocument | ComponentBlocksFooterColumn | ComponentBlocksFormLandingPage | ComponentBlocksFormLandingPageFormCta | ComponentBlocksFormLandingPageLinkCta | ComponentBlocksFormSentPage | ComponentBlocksFormSentPageAlert | ComponentBlocksHelpCategory | ComponentBlocksHelpItem | ComponentBlocksMunicipalServiceCard | ComponentBlocksMunicipalServiceLink | ComponentBlocksMunicipalServicePin | ComponentBlocksQuestion | ComponentGeneralAlert | ComponentMunicipalChargeDeliveryMethod | ComponentMunicipalChargeDeliveryMethodChangePendingAlert | ComponentMunicipalChargeMunicipalChargeIdentifier | ComponentSectionsContacts | ComponentSectionsDocuments | ComponentSectionsFaq | ComponentSectionsRichtext | ComponentSectionsStepper | ComponentSectionsTowing | Footer | Form | General | HelpPage | Homepage | HomepageAnnouncement | I18NLocale | MunicipalCharge | MunicipalChargeConfig | MunicipalService | MunicipalServiceCategory | MunicipalServiceTag | MunicipalServicesPage | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser
+union GenericMorph = ComponentBlocksChecklist | ComponentBlocksChecklistItem | ComponentBlocksCommonLink | ComponentBlocksContactCard | ComponentBlocksContactDirectionsCard | ComponentBlocksContactPersonCard | ComponentBlocksExternalDocument | ComponentBlocksFooterColumn | ComponentBlocksFormLandingPage | ComponentBlocksFormLandingPageFormCta | ComponentBlocksFormLandingPageLinkCta | ComponentBlocksFormSentPage | ComponentBlocksFormSentPageAlert | ComponentBlocksHelpCategory | ComponentBlocksHelpItem | ComponentBlocksMunicipalServiceCard | ComponentBlocksMunicipalServiceLink | ComponentBlocksPinnedMunicipalService | ComponentBlocksQuestion | ComponentGeneralAlert | ComponentMunicipalChargeDeliveryMethod | ComponentMunicipalChargeDeliveryMethodChangePendingAlert | ComponentMunicipalChargeMunicipalChargeIdentifier | ComponentSectionsContacts | ComponentSectionsDocuments | ComponentSectionsFaq | ComponentSectionsRichtext | ComponentSectionsStepper | ComponentSectionsTowing | Footer | Form | General | HelpPage | Homepage | HomepageAnnouncement | I18NLocale | MunicipalCharge | MunicipalChargeConfig | MunicipalService | MunicipalServiceCategory | MunicipalServiceTag | MunicipalServicesPage | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser
 
 type HelpPage {
   categories(filters: ComponentBlocksHelpCategoryFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksHelpCategory]!
@@ -1676,8 +1676,8 @@ type MunicipalServiceTagRelationResponseCollection {
 type MunicipalServicesPage {
   createdAt: DateTime
   documentId: ID!
-  pinnedServices(filters: ComponentBlocksMunicipalServicePinFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksMunicipalServicePin]
-  pinnedServicesLegalPerson(filters: ComponentBlocksMunicipalServicePinFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksMunicipalServicePin]
+  pinnedServices(filters: ComponentBlocksPinnedMunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksPinnedMunicipalService]
+  pinnedServicesLegalPerson(filters: ComponentBlocksPinnedMunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksPinnedMunicipalService]
   publishedAt: DateTime
   services(filters: MunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [MunicipalService]!
   servicesLegalPerson(filters: MunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [MunicipalService]!
@@ -1705,8 +1705,8 @@ input MunicipalServicesPageFiltersInput {
   createdAt: DateTimeFilterInput
   not: MunicipalServicesPageFiltersInput
   or: [MunicipalServicesPageFiltersInput]
-  pinnedServices: ComponentBlocksMunicipalServicePinFiltersInput
-  pinnedServicesLegalPerson: ComponentBlocksMunicipalServicePinFiltersInput
+  pinnedServices: ComponentBlocksPinnedMunicipalServiceFiltersInput
+  pinnedServicesLegalPerson: ComponentBlocksPinnedMunicipalServiceFiltersInput
   publishedAt: DateTimeFilterInput
   services: MunicipalServiceFiltersInput
   servicesLegalPerson: MunicipalServiceFiltersInput
@@ -1715,8 +1715,8 @@ input MunicipalServicesPageFiltersInput {
 
 input MunicipalServicesPageInput {
   locale: String
-  pinnedServices: [ComponentBlocksMunicipalServicePinInput]
-  pinnedServicesLegalPerson: [ComponentBlocksMunicipalServicePinInput]
+  pinnedServices: [ComponentBlocksPinnedMunicipalServiceInput]
+  pinnedServicesLegalPerson: [ComponentBlocksPinnedMunicipalServiceInput]
   publishedAt: DateTime
   services: [ID]
   servicesLegalPerson: [ID]

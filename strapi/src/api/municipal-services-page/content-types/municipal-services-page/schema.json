@@ -24,13 +24,13 @@
     },
     "pinnedServices": {
       "type": "component",
-      "component": "blocks.municipal-service-pin",
+      "component": "blocks.pinned-municipal-service",
       "repeatable": true,
       "max": 3
     },
     "pinnedServicesLegalPerson": {
       "type": "component",
-      "component": "blocks.municipal-service-pin",
+      "component": "blocks.pinned-municipal-service",
       "repeatable": true,
       "max": 3
     }

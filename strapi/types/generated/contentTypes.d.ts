@@ -858,14 +858,14 @@ export interface ApiMunicipalServicesPageMunicipalServicesPage extends Struct.Si
       'api::municipal-services-page.municipal-services-page'
     > &
       Schema.Attribute.Private
-    pinnedServices: Schema.Attribute.Component<'blocks.municipal-service-pin', true> &
+    pinnedServices: Schema.Attribute.Component<'blocks.pinned-municipal-service', true> &
       Schema.Attribute.SetMinMax<
         {
           max: 3
         },
         number
       >
-    pinnedServicesLegalPerson: Schema.Attribute.Component<'blocks.municipal-service-pin', true> &
+    pinnedServicesLegalPerson: Schema.Attribute.Component<'blocks.pinned-municipal-service', true> &
       Schema.Attribute.SetMinMax<
         {
           max: 3

@@ -255,11 +255,11 @@ export interface BlocksMunicipalServiceLink extends Struct.ComponentSchema {
   }
 }
 
-export interface BlocksMunicipalServicePin extends Struct.ComponentSchema {
-  collectionName: 'components_blocks_municipal_service_pins'
+export interface BlocksPinnedMunicipalService extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_pinned_municipal_services'
   info: {
     description: ''
-    displayName: 'Municipal service pin'
+    displayName: 'Pinned municipal service'
   }
   attributes: {
     highlightText: Schema.Attribute.String
@@ -437,7 +437,7 @@ declare module '@strapi/strapi' {
       'blocks.help-item': BlocksHelpItem
       'blocks.municipal-service-card': BlocksMunicipalServiceCard
       'blocks.municipal-service-link': BlocksMunicipalServiceLink
-      'blocks.municipal-service-pin': BlocksMunicipalServicePin
+      'blocks.pinned-municipal-service': BlocksPinnedMunicipalService
       'blocks.question': BlocksQuestion
       'general.alert': GeneralAlert
       'municipal-charge.delivery-method': MunicipalChargeDeliveryMethod

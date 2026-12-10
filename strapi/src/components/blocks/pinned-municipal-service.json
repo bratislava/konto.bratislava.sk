@@ -1,7 +1,7 @@
 {
-  "collectionName": "components_blocks_municipal_service_pins",
+  "collectionName": "components_blocks_pinned_municipal_services",
   "info": {
-    "displayName": "Municipal service pin",
+    "displayName": "Pinned municipal service",
     "description": ""
   },
   "options": {},

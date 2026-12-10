@@ -318,20 +318,10 @@ export class OAuth2Service {
 
     const authorizationCode = randomBytes(64).toString('base64url')
 
-    // Conditional on userSub in case the owner changed since the check above
-    const updated = await this.prisma.oAuth2Data.updateMany({
-      where: { id: authRequestId, userSub },
+    await this.prisma.oAuth2Data.update({
+      where: { id: authRequestId },
       data: { authorizationCode, authorizationCodeCreatedAt: new Date() },
     })
-    if (updated.count !== 1) {
-      throw this.oAuth2ErrorThrower.authorizationException(
-        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
-        'Authorization request belongs to a different user',
-        undefined,
-        'Authenticated user does not match the user whose tokens were stored',
-        { authRequestId }
-      )
-    }
 
     this.logger.debug('Authorization code generated and stored', {
       authRequestId,

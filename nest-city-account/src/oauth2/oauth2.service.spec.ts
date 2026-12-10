@@ -478,7 +478,7 @@ describe('OAuth2Service', () => {
 
     beforeEach(() => {
       vi.mocked(prisma.oAuth2Data.findUnique).mockResolvedValue(tokensStoredRow)
-      vi.mocked(prisma.oAuth2Data.updateMany).mockResolvedValue({ count: 1 })
+      vi.mocked(prisma.oAuth2Data.update).mockResolvedValue(tokensStoredRow)
     })
 
     it('should generate a random authorization code and store it', async () => {
@@ -497,8 +497,8 @@ describe('OAuth2Service', () => {
       expect(result.code).toBeDefined()
       expect(result.code.length).toBeGreaterThan(0)
       expect(result.state).toBe('csrf')
-      expect(prisma.oAuth2Data.updateMany).toHaveBeenCalledWith({
-        where: { id: 'auth-req-id', userSub: USER_SUB },
+      expect(prisma.oAuth2Data.update).toHaveBeenCalledWith({
+        where: { id: 'auth-req-id' },
         data: { authorizationCode: result.code, authorizationCodeCreatedAt: expectAny<Date>(Date) },
       })
     })
@@ -546,7 +546,7 @@ describe('OAuth2Service', () => {
         'Authenticated user does not match the user whose tokens were stored',
         { authRequestId: 'auth-req-id' }
       )
-      expect(prisma.oAuth2Data.updateMany).not.toHaveBeenCalled()
+      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
     })
 
     it.each([
@@ -565,21 +565,7 @@ describe('OAuth2Service', () => {
         'Tokens not stored for authorization request',
         { authRequestId: 'auth-req-id' }
       )
-      expect(prisma.oAuth2Data.updateMany).not.toHaveBeenCalled()
-    })
-
-    it('should throw ACCESS_DENIED when the owner changed between the check and the code write', async () => {
-      vi.mocked(prisma.oAuth2Data.updateMany).mockResolvedValue({ count: 0 })
-      await expect(
-        service.continueAuthorization('auth-req-id', authRequest, USER_SUB)
-      ).rejects.toThrow(OAuth2Exception)
-      expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
-        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
-        'Authorization request belongs to a different user',
-        undefined,
-        'Authenticated user does not match the user whose tokens were stored',
-        { authRequestId: 'auth-req-id' }
-      )
+      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
     })
   })
 

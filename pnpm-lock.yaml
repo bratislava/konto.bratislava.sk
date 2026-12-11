@@ -232,6 +232,12 @@ catalogs:
     axios:
       specifier: 1.21.1
       version: 1.21.1
+    class-transformer:
+      specifier: 0.5.1
+      version: 0.5.1
+    class-validator:
+      specifier: 0.15.1
+      version: 0.15.1
     playwright:
       specifier: 1.65.1
       version: 1.65.1
@@ -509,6 +515,37 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
+  konto-shared:
+    dependencies:
+      class-transformer:
+        specifier: 'catalog:'
+        version: 0.5.1
+      class-validator:
+        specifier: 'catalog:'
+        version: 0.15.1
+    devDependencies:
+      '@bratislava/log-nest':
+        specifier: 2.2.0
+        version: 2.2.0(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(express@5.3.0(supports-color@10.2.2))(reflect-metadata@0.2.2)(vitest@5.1.1)
+      '@nestjs/common':
+        specifier: 12.3.2
+        version: 12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      prettier:
+        specifier: 3.10.1
+        version: 3.10.1
+      tsdown:
+        specifier: 0.23.7
+        version: 0.23.7(tsx@4.23.15)(typescript@7.0.2)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.1
+        version: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+
   nest-city-account:
     dependencies:
       '@aws-sdk/client-cognito-identity-provider':
@@ -566,10 +603,10 @@ importers:
         specifier: 1.0.8
         version: 1.0.8
       class-transformer:
-        specifier: 0.5.1
+        specifier: 'catalog:'
         version: 0.5.1
       class-validator:
-        specifier: 0.15.1
+        specifier: 'catalog:'
         version: 0.15.1
       cross-env:
         specifier: 10.1.0
@@ -586,6 +623,9 @@ importers:
       jwks-rsa:
         specifier: 4.1.0
         version: 4.1.0(supports-color@10.2.2)
+      konto-shared:
+        specifier: workspace:*
+        version: link:../konto-shared
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -747,10 +787,10 @@ importers:
         specifier: 1.0.2
         version: 1.0.2
       class-transformer:
-        specifier: 0.5.1
+        specifier: 'catalog:'
         version: 0.5.1
       class-validator:
-        specifier: 0.15.1
+        specifier: 'catalog:'
         version: 0.15.1
       cross-env:
         specifier: 10.1.0
@@ -758,6 +798,9 @@ importers:
       express:
         specifier: 5.3.0
         version: 5.3.0(supports-color@10.2.2)
+      konto-shared:
+        specifier: workspace:*
+        version: link:../konto-shared
       mime-types:
         specifier: 3.0.2
         version: 3.0.2
@@ -904,10 +947,10 @@ importers:
         specifier: 4.16.5
         version: 4.16.5(supports-color@10.2.2)
       class-transformer:
-        specifier: 0.5.1
+        specifier: 'catalog:'
         version: 0.5.1
       class-validator:
-        specifier: 0.15.1
+        specifier: 'catalog:'
         version: 0.15.1
       content-disposition:
         specifier: 3.0.0
@@ -930,6 +973,9 @@ importers:
       jsonwebtoken:
         specifier: 9.0.3
         version: 9.0.3
+      konto-shared:
+        specifier: workspace:*
+        version: link:../konto-shared
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -1130,10 +1176,10 @@ importers:
         specifier: 3.0.0
         version: 3.0.0
       class-transformer:
-        specifier: 0.5.1
+        specifier: 'catalog:'
         version: 0.5.1
       class-validator:
-        specifier: 0.15.1
+        specifier: 'catalog:'
         version: 0.15.1
       cross-env:
         specifier: 10.1.0
@@ -1153,6 +1199,9 @@ importers:
       form-urlencoded:
         specifier: 6.1.8
         version: 6.1.8
+      konto-shared:
+        specifier: workspace:*
+        version: link:../konto-shared
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -10573,6 +10622,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -19231,6 +19281,16 @@ snapshots:
     optionalDependencies:
       axios: 1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       vitest: 5.0.5(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+
+  '@bratislava/log-nest@2.2.0(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(express@5.3.0(supports-color@10.2.2))(reflect-metadata@0.2.2)(vitest@5.1.1)':
+    dependencies:
+      '@nestjs/common': 12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2)
+      '@nestjs/core': 12.3.2(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/platform-express@12.3.2)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      express: 5.3.0(supports-color@10.2.2)
+      reflect-metadata: 0.2.2
+    optionalDependencies:
+      axios: 1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+      vitest: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
   '@cacheable/memory@2.2.0':
     dependencies:

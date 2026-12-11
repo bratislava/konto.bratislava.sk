@@ -25,6 +25,8 @@ catalog:
   ajv-errors: 3.0.0
   ajv-formats: 3.0.1
   axios: 1.21.1
+  class-transformer: 0.5.1
+  class-validator: 0.15.1
   playwright: 1.65.1
   react: 19.3.1
   react-aria: 3.53.1
@@ -35,6 +37,7 @@ catalog:
 packages:
   - e2e-tests
   - forms-shared
+  - konto-shared
   - nest-city-account
   - nest-clamav-scanner
   - nest-forms-backend

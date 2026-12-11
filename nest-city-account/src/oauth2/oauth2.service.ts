@@ -199,14 +199,10 @@ export class OAuth2Service {
       )
     }
 
-    // Conditional: another user must not replace the owner's tokens, and once a code exists the
-    // tokens it will be exchanged for must not change
+    // Only once per request: otherwise anyone holding the authRequestId could replace the stored
+    // tokens, including after a code was issued for them
     const updated = await this.prisma.oAuth2Data.updateMany({
-      where: {
-        id: authRequestId,
-        authorizationCode: null,
-        OR: [{ userSub: null }, { userSub }],
-      },
+      where: { id: authRequestId, userSub: null },
       data: {
         accessTokenEnc,
         accessTokenExpiresAt,
@@ -218,9 +214,9 @@ export class OAuth2Service {
     if (updated.count !== 1) {
       throw this.oAuth2ErrorThrower.authorizationException(
         OAuth2AuthorizationErrorCode.ACCESS_DENIED,
-        'Authorization request belongs to a different user or is already completed',
+        'Tokens already stored for this authorization request',
         undefined,
-        'Token store refused: request owned by another user or code already issued',
+        'Token store refused: tokens already stored for this authorization request',
         { authRequestId }
       )
     }
@@ -279,39 +275,16 @@ export class OAuth2Service {
       authRequestId,
     })
 
-    const storedRequest = await this.prisma.oAuth2Data.findUnique({
-      where: { id: authRequestId },
-      select: {
-        userSub: true,
-        accessTokenEnc: true,
-        refreshTokenEnc: true,
-        accessTokenExpiresAt: true,
-      },
-    })
-
-    if (
-      !storedRequest?.userSub ||
-      !storedRequest.accessTokenEnc ||
-      !storedRequest.refreshTokenEnc ||
-      !storedRequest.accessTokenExpiresAt
-    ) {
-      throw this.oAuth2ErrorThrower.authorizationException(
-        OAuth2AuthorizationErrorCode.SERVER_ERROR,
-        'Authorization server error: unable to provide tokens for this authorization request',
-        undefined,
-        'Tokens not stored for authorization request',
-        { authRequestId }
-      )
-    }
-
-    // Knowing the authRequestId is not enough to get the code. The code itself is not bound to the
-    // user, which relies on it only ever being delivered to the client's registered redirect_uri.
-    if (storedRequest.userSub !== userSub) {
+    // Tokens are missing or another user
+    const storedTokensUserSub = await this.getStoredTokensUserSub(authRequestId)
+    if (storedTokensUserSub !== userSub) {
       throw this.oAuth2ErrorThrower.authorizationException(
         OAuth2AuthorizationErrorCode.ACCESS_DENIED,
-        'Authorization request belongs to a different user',
+        'Authorization request cannot be completed',
         undefined,
-        'Authenticated user does not match the user whose tokens were stored',
+        storedTokensUserSub
+          ? 'Authenticated user does not match the user whose tokens were stored'
+          : 'Tokens not stored for authorization request',
         { authRequestId }
       )
     }
@@ -334,6 +307,29 @@ export class OAuth2Service {
     }
 
     return response
+  }
+
+  /**
+   * Cognito sub of the user whose tokens are stored for the authorization request
+   *
+   * @param authRequestId - ID of the authorization request
+   * @returns The user's sub, or null if the tokens are not (fully) stored
+   */
+  private async getStoredTokensUserSub(authRequestId: string): Promise<string | null> {
+    const row = await this.prisma.oAuth2Data.findUnique({
+      where: { id: authRequestId },
+      select: {
+        userSub: true,
+        accessTokenEnc: true,
+        refreshTokenEnc: true,
+        accessTokenExpiresAt: true,
+      },
+    })
+    if (!row?.userSub || !row.accessTokenEnc || !row.refreshTokenEnc || !row.accessTokenExpiresAt) {
+      return null
+    }
+
+    return row.userSub
   }
 
   /**

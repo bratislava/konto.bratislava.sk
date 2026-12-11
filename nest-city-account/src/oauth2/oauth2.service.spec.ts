@@ -236,11 +236,7 @@ describe('OAuth2Service', () => {
       expect(tokenSerialization.serializeTokenData).toHaveBeenCalledWith('refresh-tok', 'cid')
 
       expect(prisma.oAuth2Data.updateMany).toHaveBeenCalledWith({
-        where: {
-          id: 'auth-req-id',
-          authorizationCode: null,
-          OR: [{ userSub: null }, { userSub: USER_SUB }],
-        },
+        where: { id: 'auth-req-id', userSub: null },
         data: expectObjectContaining<Prisma.OAuth2DataUpdateManyMutationInput>({
           accessTokenEnc: `enc:${JSON.stringify({ token: FRESH_ACCESS_TOKEN, clientId: 'cid' })}`,
           idTokenEnc: `enc:${JSON.stringify({ token: 'fresh-id', clientId: 'cid' })}`,
@@ -251,7 +247,7 @@ describe('OAuth2Service', () => {
       })
     })
 
-    it('should throw ACCESS_DENIED when the request already belongs to another user or has a code', async () => {
+    it('should throw ACCESS_DENIED when tokens are already stored for the request', async () => {
       vi.mocked(cognitoSubservice.refreshTokens).mockResolvedValue({
         accessToken: FRESH_ACCESS_TOKEN,
         idToken: undefined,
@@ -263,9 +259,9 @@ describe('OAuth2Service', () => {
       ).rejects.toThrow(OAuth2Exception)
       expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
         OAuth2AuthorizationErrorCode.ACCESS_DENIED,
-        'Authorization request belongs to a different user or is already completed',
+        'Tokens already stored for this authorization request',
         undefined,
-        'Token store refused: request owned by another user or code already issued',
+        'Token store refused: tokens already stored for this authorization request',
         { authRequestId: 'auth-req-id' }
       )
     })
@@ -541,7 +537,7 @@ describe('OAuth2Service', () => {
       ).rejects.toThrow(OAuth2Exception)
       expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
         OAuth2AuthorizationErrorCode.ACCESS_DENIED,
-        'Authorization request belongs to a different user',
+        'Authorization request cannot be completed',
         undefined,
         'Authenticated user does not match the user whose tokens were stored',
         { authRequestId: 'auth-req-id' }
@@ -553,14 +549,14 @@ describe('OAuth2Service', () => {
       ['no row exists', null],
       ['/store never succeeded (no user, no tokens)', oauth2DataFactory({ id: 'auth-req-id' })],
       ['tokens are incomplete', { ...tokensStoredRow, accessTokenExpiresAt: null }],
-    ])('should throw SERVER_ERROR and issue no code when %s', async (_, row) => {
+    ])('should throw ACCESS_DENIED and issue no code when %s', async (_, row) => {
       vi.mocked(prisma.oAuth2Data.findUnique).mockResolvedValue(row)
       await expect(
         service.continueAuthorization('auth-req-id', authRequest, USER_SUB)
       ).rejects.toThrow(OAuth2Exception)
       expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
-        OAuth2AuthorizationErrorCode.SERVER_ERROR,
-        'Authorization server error: unable to provide tokens for this authorization request',
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Authorization request cannot be completed',
         undefined,
         'Tokens not stored for authorization request',
         { authRequestId: 'auth-req-id' }

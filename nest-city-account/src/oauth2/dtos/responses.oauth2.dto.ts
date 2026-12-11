@@ -80,3 +80,15 @@ export class ClientInfoResponseDto {
   })
   clientName!: string
 }
+
+/**
+ * Response DTO for OAuth2 Continue Endpoint
+ */
+export class ContinueResponseDto {
+  @ApiProperty({
+    description:
+      'Client redirect_uri with the authorization code and state (RFC 6749 Section 4.1.2), or with error parameters (Section 4.1.2.1) when the request fails',
+    example: 'https://example.com/callback?code=SplxlOBeZQQYbYS6WxSbIA&state=xK8F2j9pL3mN7qR',
+  })
+  redirectUrl!: string
+}

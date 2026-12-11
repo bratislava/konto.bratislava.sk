@@ -17,5 +17,6 @@ export const oauth2DataFactory = (overrides: Partial<OAuth2Data> = {}): OAuth2Da
   accessTokenExpiresAt: null,
   idTokenEnc: null,
   refreshTokenEnc: null,
+  userSub: null,
   ...overrides,
 })

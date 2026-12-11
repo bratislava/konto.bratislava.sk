@@ -106,12 +106,15 @@ export class OAuth2Service {
 
   /**
    * Store tokens for an authorization request
-   * Called by POST /continue endpoint to store tokens before authorization grant generation
+   * Called by POST /oauth2/store endpoint to store tokens before authorization grant generation
+   *
+   * @param userSub - Cognito sub of the logged-in caller; the tokens must belong to this user
    */
   async storeTokensForAuthRequest(
     authRequestId: string,
     clientId: string,
-    refreshToken: string
+    refreshToken: string,
+    userSub: string
   ): Promise<void> {
     this.logger.debug('Storing tokens for authorization request', {
       authRequestId,
@@ -161,6 +164,17 @@ export class OAuth2Service {
       )
     }
 
+    const tokenSub = this.extractJwtSub(refreshed.accessToken)
+    if (tokenSub !== userSub) {
+      throw this.oAuth2ErrorThrower.authorizationException(
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Tokens do not belong to the logged-in user',
+        undefined,
+        'Refresh token subject does not match the authenticated user',
+        { authRequestId }
+      )
+    }
+
     // Extract expiration from JWT access token; if not present, assume 1 hour
     const accessTokenExpiresAt =
       this.extractJwtExpiration(refreshed.accessToken) ?? new Date(Date.now() + 60 * 60 * 1000)
@@ -185,16 +199,32 @@ export class OAuth2Service {
       )
     }
 
-    // Update tokens on the same OAuth2Data row
-    await this.prisma.oAuth2Data.update({
-      where: { id: authRequestId },
+    // Only once per request: otherwise anyone holding the authRequestId could replace the stored
+    // tokens, including after a code was issued for them
+    const updated = await this.prisma.oAuth2Data.updateMany({
+      where: { id: authRequestId, userSub: null },
       data: {
         accessTokenEnc,
         accessTokenExpiresAt,
         idTokenEnc,
         refreshTokenEnc,
+        userSub,
       },
     })
+    if (updated.count !== 1) {
+      throw this.oAuth2ErrorThrower.authorizationException(
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Tokens already stored for this authorization request',
+        undefined,
+        'Token store refused: tokens already stored for this authorization request',
+        { authRequestId }
+      )
+    }
+  }
+
+  private extractJwtSub(jwtToken: string): string | undefined {
+    const decoded = jwt.decode(jwtToken) as jwt.JwtPayload | null
+    return typeof decoded?.sub === 'string' ? decoded.sub : undefined
   }
 
   private extractJwtExpiration(jwtToken: string): Date | undefined {
@@ -227,37 +257,37 @@ export class OAuth2Service {
   }
 
   /**
-   * Check if tokens are stored for an authorization request
-   *
-   * @param authRequestId - ID of the authorization request
-   * @returns True if tokens are stored and ready
-   */
-  async areTokensStoredForAuthRequest(authRequestId: string): Promise<boolean> {
-    this.logger.debug('Checking if tokens are stored for authorization request', { authRequestId })
-
-    const row = await this.prisma.oAuth2Data.findUnique({
-      where: { id: authRequestId },
-      select: { accessTokenEnc: true, refreshTokenEnc: true, accessTokenExpiresAt: true },
-    })
-    return !!(row && row.accessTokenEnc && row.refreshTokenEnc && row.accessTokenExpiresAt)
-  }
-
-  /**
    * Continue authorization flow after tokens are stored
-   * Generates authorization code and returns authorization response
+   * Checks the tokens are stored and belong to the caller, then generates the authorization code
    *
    * @param authRequestId - ID of the authorization request
    * @param authorizationRequest - Authorization request parameters (already validated)
+   * @param userSub - Cognito sub of the logged-in caller; must match the user whose tokens were stored
    * @returns Authorization response DTO with code and state (if present)
    */
   async continueAuthorization(
     authRequestId: string,
-    authorizationRequest: AuthorizationRequestDto
+    authorizationRequest: AuthorizationRequestDto,
+    userSub: string
   ): Promise<AuthorizationResponseDto> {
     this.logger.debug('Continuing authorization flow', {
       client_id: authorizationRequest.client_id,
       authRequestId,
     })
+
+    // Tokens are missing or another user
+    const storedTokensUserSub = await this.getStoredTokensUserSub(authRequestId)
+    if (storedTokensUserSub !== userSub) {
+      throw this.oAuth2ErrorThrower.authorizationException(
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Authorization request cannot be completed',
+        undefined,
+        storedTokensUserSub
+          ? 'Authenticated user does not match the user whose tokens were stored'
+          : 'Tokens not stored for authorization request',
+        { authRequestId }
+      )
+    }
 
     const authorizationCode = randomBytes(64).toString('base64url')
 
@@ -277,6 +307,29 @@ export class OAuth2Service {
     }
 
     return response
+  }
+
+  /**
+   * Cognito sub of the user whose tokens are stored for the authorization request
+   *
+   * @param authRequestId - ID of the authorization request
+   * @returns The user's sub, or null if the tokens are not (fully) stored
+   */
+  private async getStoredTokensUserSub(authRequestId: string): Promise<string | null> {
+    const row = await this.prisma.oAuth2Data.findUnique({
+      where: { id: authRequestId },
+      select: {
+        userSub: true,
+        accessTokenEnc: true,
+        refreshTokenEnc: true,
+        accessTokenExpiresAt: true,
+      },
+    })
+    if (!row?.userSub || !row.accessTokenEnc || !row.refreshTokenEnc || !row.accessTokenExpiresAt) {
+      return null
+    }
+
+    return row.userSub
   }
 
   /**

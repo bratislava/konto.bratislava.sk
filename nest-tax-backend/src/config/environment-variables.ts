@@ -1,23 +1,13 @@
 import {
+  ClusterEnv,
   EnvBoolean,
   EnvEnum,
   EnvInt,
   EnvPort,
   EnvString,
   EnvUrl,
+  NodeEnv,
 } from 'konto-shared/env'
-
-export enum NodeEnv {
-  Development = 'development',
-  Production = 'production',
-  Test = 'test',
-}
-
-export enum ClusterEnv {
-  Dev = 'dev',
-  Staging = 'staging',
-  Production = 'production',
-}
 
 export default class EnvironmentVariables {
   @EnvEnum(NodeEnv)

@@ -25,9 +25,9 @@ import {
   FileIdInfoMap,
   renderSummaryEmail,
 } from 'forms-shared/summary-email/renderSummaryEmail'
+import { ClusterEnv } from 'konto-shared/env'
 
 import BaConfigService from '../../config/ba-config.service'
-import { ClusterEnv } from '../../config/environment-variables'
 import ConvertService from '../../convert/convert.service'
 import FormValidatorRegistryService from '../../form-validator-registry/form-validator-registry.service'
 import {

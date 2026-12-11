@@ -1,6 +1,6 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import { Injectable } from '@nestjs/common'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
 
 import { User } from '../../auth-v2/types/user'
 import {

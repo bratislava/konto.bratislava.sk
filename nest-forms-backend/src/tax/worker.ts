@@ -1,7 +1,7 @@
 import {
   generateTaxPdf,
   GenerateTaxPdfPayload,
-} from 'forms-shared/tax-form/generateTaxPdf'
+} from '@konto-shared/forms/tax-form/generateTaxPdf'
 
 export default async function worker(
   payload: GenerateTaxPdfPayload,

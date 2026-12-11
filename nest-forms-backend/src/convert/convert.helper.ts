@@ -1,4 +1,4 @@
-import { FormDefinitionSlovenskoSkTax } from 'forms-shared/definitions/formDefinitionTypes'
+import { FormDefinitionSlovenskoSkTax } from '@konto-shared/forms/definitions/formDefinitionTypes'
 
 /**
  * Tax form is a special case, as the only usage of ConvertService in its case is when user imports/exports the XML via

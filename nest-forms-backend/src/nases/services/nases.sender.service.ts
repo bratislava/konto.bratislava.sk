@@ -5,16 +5,16 @@ import {
   ErrorFactoryService,
   LineLoggerService,
 } from '@bratislava/log-nest'
-import { Injectable } from '@nestjs/common'
-import { AxiosResponse, isAxiosError } from 'axios'
 import {
   FormDefinitionSlovenskoSk,
   isSlovenskoSkFormDefinition,
   isSlovenskoSkTaxFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { extractFormSubjectTechnical } from 'forms-shared/form-utils/formDataExtractors'
-import { buildSlovenskoSkXml } from 'forms-shared/slovensko-sk/xmlBuilder'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { extractFormSubjectTechnical } from '@konto-shared/forms/form-utils/formDataExtractors'
+import { buildSlovenskoSkXml } from '@konto-shared/forms/slovensko-sk/xmlBuilder'
+import { Injectable } from '@nestjs/common'
+import { AxiosResponse, isAxiosError } from 'axios'
 import mime from 'mime-types'
 import { SktalkReceiveAndSaveToOutboxResult } from 'openapi-clients/slovensko-sk'
 import { v1 as uuidv1, v4 as uuidv4 } from 'uuid'

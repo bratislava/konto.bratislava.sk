@@ -1,5 +1,5 @@
 import { Typography } from '@bratislava/component-library'
-import { renderFormAdditionalInfo } from 'forms-shared/string-templates/renderTemplate'
+import { renderFormAdditionalInfo } from '@konto-shared/forms/string-templates/renderTemplate'
 import { useTranslation } from 'next-i18next/pages'
 import { useMemo } from 'react'
 

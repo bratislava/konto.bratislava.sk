@@ -1,18 +1,18 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { HttpStatus } from '@nestjs/common'
-import { Test, TestingModule } from '@nestjs/testing'
-import axios, { AxiosError } from 'axios'
-import Bull from 'bull'
 import {
   FormDefinition,
   FormDefinitionSlovenskoSkGeneric,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import * as getFormDefinitionBySlug from 'forms-shared/definitions/getFormDefinitionBySlug'
-import * as baOmitExtraData from 'forms-shared/form-utils/omitExtraData'
-import * as getValuesForSharepoint from 'forms-shared/sharepoint/getValuesForSharepoint'
-import { SharepointDataAllColumnMappingsToFields } from 'forms-shared/sharepoint/types'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import * as getFormDefinitionBySlug from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import * as baOmitExtraData from '@konto-shared/forms/form-utils/omitExtraData'
+import * as getValuesForSharepoint from '@konto-shared/forms/sharepoint/getValuesForSharepoint'
+import { SharepointDataAllColumnMappingsToFields } from '@konto-shared/forms/sharepoint/types'
+import { HttpStatus } from '@nestjs/common'
+import { Test, TestingModule } from '@nestjs/testing'
+import axios, { AxiosError } from 'axios'
+import Bull from 'bull'
 
 import prismaMock from '../../../test/singleton'
 import { createTestFormDefinitionSlovenskoSkGeneric } from '../../__tests__/factories/formDefinition.factory'
@@ -31,10 +31,10 @@ import {
 } from '../../utils/subservices/dtos/sharepoint.errors.enum'
 import SharepointService from './sharepoint.service'
 
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug')
-vi.mock('forms-shared/form-utils/omitExtraData')
-vi.mock('forms-shared/sharepoint/getValuesForSharepoint')
-vi.mock('forms-shared/form-utils/formDataExtractors', () => ({
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug')
+vi.mock('@konto-shared/forms/form-utils/omitExtraData')
+vi.mock('@konto-shared/forms/sharepoint/getValuesForSharepoint')
+vi.mock('@konto-shared/forms/form-utils/formDataExtractors', () => ({
   extractFormSubjectPlain: vi.fn(),
 }))
 describe('SharepointService', () => {

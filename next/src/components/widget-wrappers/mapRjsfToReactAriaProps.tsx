@@ -1,5 +1,5 @@
+import { WidgetUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { StrictRJSFSchema, WidgetProps } from '@rjsf/utils'
-import { WidgetUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 
 import { FieldBaseProps } from '@/src/components/fields/_shared/types'
 import FormMarkdown from '@/src/components/formatting/FormMarkdown/FormMarkdown'

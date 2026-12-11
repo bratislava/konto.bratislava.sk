@@ -3,12 +3,12 @@ import {
   ErrorFactoryService,
   ErrorResponseEnum,
 } from '@bratislava/log-nest'
+import { formDefinitions } from '@konto-shared/forms/definitions/formDefinitions'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { extractFormSubjectPlain } from '@konto-shared/forms/form-utils/formDataExtractors'
+import { baOmitExtraData } from '@konto-shared/forms/form-utils/omitExtraData'
+import { versionCompareRequiresBumpToContinue } from '@konto-shared/forms/versioning/version-compare'
 import { forwardRef, Inject, Injectable } from '@nestjs/common'
-import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { extractFormSubjectPlain } from 'forms-shared/form-utils/formDataExtractors'
-import { baOmitExtraData } from 'forms-shared/form-utils/omitExtraData'
-import { versionCompareRequiresBumpToContinue } from 'forms-shared/versioning/version-compare'
 
 import { AuthUser, User } from '../auth-v2/types/user'
 import { getUserIco } from '../auth-v2/utils/user-utils'

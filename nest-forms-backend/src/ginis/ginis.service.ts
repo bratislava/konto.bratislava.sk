@@ -8,22 +8,22 @@ import {
   LineLoggerService,
 } from '@bratislava/log-nest'
 import { Nack, RabbitRPC } from '@golevelup/nestjs-rabbitmq'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
+import {
+  FormDefinitionSlovenskoSkGeneric,
+  isSlovenskoSkGenericFormDefinition,
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import {
+  extractFormSubjectPlain,
+  extractFormSubjectTechnical,
+} from '@konto-shared/forms/form-utils/formDataExtractors'
+import { buildSlovenskoSkXml } from '@konto-shared/forms/slovensko-sk/xmlBuilder'
 import { InjectQueue } from '@nestjs/bull'
 import { Injectable } from '@nestjs/common'
 import { Channel, ConsumeMessage } from 'amqplib'
 import { isAxiosError } from 'axios'
 import { Queue } from 'bull'
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
-import {
-  FormDefinitionSlovenskoSkGeneric,
-  isSlovenskoSkGenericFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import {
-  extractFormSubjectPlain,
-  extractFormSubjectTechnical,
-} from 'forms-shared/form-utils/formDataExtractors'
-import { buildSlovenskoSkXml } from 'forms-shared/slovensko-sk/xmlBuilder'
 import { CognitoUserAccountTypesEnum } from 'openapi-clients/city-account'
 import {
   UpvsCorporateBody,

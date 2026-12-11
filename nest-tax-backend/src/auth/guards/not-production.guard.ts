@@ -1,5 +1,5 @@
+import { ClusterEnv } from '@konto-shared/utils/env'
 import { CanActivate, ForbiddenException, Injectable } from '@nestjs/common'
-import { ClusterEnv } from 'konto-shared/env'
 
 import BaConfigService from '../../config/ba-config.service'
 

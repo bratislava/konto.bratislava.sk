@@ -1,11 +1,11 @@
-import { Query, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ClientFileInfo,
   FileInfo,
   FileStatus,
   FileStatusType,
-} from 'forms-shared/form-files/fileStatus'
-import { mergeClientAndServerFiles } from 'forms-shared/form-files/mergeClientAndServerFiles'
+} from '@konto-shared/forms/form-files/fileStatus'
+import { mergeClientAndServerFiles } from '@konto-shared/forms/form-files/mergeClientAndServerFiles'
+import { Query, useQuery, useQueryClient } from '@tanstack/react-query'
 import { GetFileResponseReducedDto } from 'openapi-clients/forms'
 import React, {
   createContext,

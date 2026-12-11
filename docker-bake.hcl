@@ -69,30 +69,30 @@ target "_toolchain" {
 # args).
 target "_turbo-cache" {}
 
-# --- forms-shared -------------------------------------------------------------
-# Tests only; there is no deployable forms-shared image.
+# --- @konto-shared/forms ------------------------------------------------------
+# Tests only; there is no deployable @konto-shared/forms image.
 
-target "forms-shared-test" {
+target "konto-shared-forms-test" {
   inherits   = ["_toolchain"]
-  dockerfile = "forms-shared/Dockerfile.test"
+  dockerfile = "@konto-shared/forms/Dockerfile.test"
   target     = "test"
   args = {
     PLAYWRIGHT_VERSION = PLAYWRIGHT_VERSION
   }
 }
 
-# Run by `pnpm --filter forms-shared docker:test`. Tagged because, unlike the
+# Run by `pnpm --filter @konto-shared/forms docker:test`. Tagged because, unlike the
 # `test` target above, the image is started with `docker run` afterwards.
-target "forms-shared-test-local" {
-  inherits = ["forms-shared-test"]
+target "konto-shared-forms-test-local" {
+  inherits = ["konto-shared-forms-test"]
   target   = "test-local"
-  tags     = ["forms-shared-docker-runner:test-local"]
+  tags     = ["konto-shared-forms-docker-runner:test-local"]
 }
 
-target "forms-shared-test-local-update" {
-  inherits = ["forms-shared-test"]
+target "konto-shared-forms-test-local-update" {
+  inherits = ["konto-shared-forms-test"]
   target   = "test-local-update"
-  tags     = ["forms-shared-docker-runner:test-local-update"]
+  tags     = ["konto-shared-forms-docker-runner:test-local-update"]
 }
 
 # --- next ---------------------------------------------------------------------

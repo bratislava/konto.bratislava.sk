@@ -1,4 +1,4 @@
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
 
 import BaConfigService from '../config/ba-config.service'
 import {

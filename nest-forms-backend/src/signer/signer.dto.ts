@@ -22,7 +22,7 @@ export class SignerDataRequestDto {
 
 /**
  * Response DTO for signer data. The implementation and generation of these values can be found in:
- * - forms-shared/src/signer/signerData.ts
+ * - @konto-shared/forms/src/signer/signerData.ts
  */
 export class SignerDataResponseDto {
   @ApiProperty()

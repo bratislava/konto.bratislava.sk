@@ -1,15 +1,15 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { Nack } from '@golevelup/nestjs-rabbitmq'
 import { createMock } from '@golevelup/ts-vitest'
-import { Test, TestingModule } from '@nestjs/testing'
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
 import {
   FormDefinitionSlovenskoSk,
   FormDefinitionSlovenskoSkGeneric,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import * as formDataExtractors from 'forms-shared/form-utils/formDataExtractors'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import * as formDataExtractors from '@konto-shared/forms/form-utils/formDataExtractors'
+import { Test, TestingModule } from '@nestjs/testing'
 import type { Mock, MockInstance } from 'vitest'
 
 import { createTestForm } from '../../../__tests__/factories/form.factory'
@@ -28,8 +28,8 @@ import EmailFormsService from '../email-forms.service'
 import FormDeliveryConsumerService from '../form-delivery-consumer.service'
 import WebhookService from '../webhook.service'
 
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug')
-vi.mock('forms-shared/form-utils/formDataExtractors')
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug')
+vi.mock('@konto-shared/forms/form-utils/formDataExtractors')
 
 describe('FormDeliveryConsumerService', () => {
   let service: FormDeliveryConsumerService

@@ -1,5 +1,5 @@
+import { baAjvFormats } from '@konto-shared/forms/form-utils/ajvFormats'
 import { RJSFValidationError } from '@rjsf/utils'
-import { baAjvFormats } from 'forms-shared/form-utils/ajvFormats'
 import { useTranslation } from 'next-i18next/pages'
 
 /**

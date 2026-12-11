@@ -64,7 +64,7 @@ COPY --from=prod-deps --chown=node:node /app ./
 COPY --from=builder --chown=node:node /app/nest-clamav-scanner/nest-cli.json ./nest-clamav-scanner/nest-cli.json
 COPY --from=builder --chown=node:node /app/nest-clamav-scanner/prisma.config.ts ./nest-clamav-scanner/prisma.config.ts
 COPY --from=builder --chown=node:node /app/nest-clamav-scanner/prisma ./nest-clamav-scanner/prisma
-COPY --from=builder --chown=node:node /app/konto-shared/dist ./konto-shared/dist
+COPY --from=builder --chown=node:node /app/@konto-shared/utils/dist ./@konto-shared/utils/dist
 COPY --from=builder --chown=node:node /app/openapi-clients/dist ./openapi-clients/dist
 COPY --from=builder --chown=node:node /app/nest-clamav-scanner/dist ./nest-clamav-scanner/dist
 

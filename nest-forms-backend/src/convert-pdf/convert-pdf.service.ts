@@ -1,6 +1,6 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
+import { FormDefinitionSlovenskoSk } from '@konto-shared/forms/definitions/formDefinitionTypes'
 import { Injectable } from '@nestjs/common'
-import { FormDefinitionSlovenskoSk } from 'forms-shared/definitions/formDefinitionTypes'
 
 import ConvertService from '../convert/convert.service'
 import { FormInfo } from '../files/files.dto'

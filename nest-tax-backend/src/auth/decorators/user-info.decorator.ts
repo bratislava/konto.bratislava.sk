@@ -1,4 +1,5 @@
 import { ErrorEnum, ErrorFactoryService } from '@bratislava/log-nest'
+import { addSlashToBirthNumber } from '@konto-shared/utils/birth-number'
 import {
   createParamDecorator,
   ExecutionContext,
@@ -8,7 +9,6 @@ import {
 } from '@nestjs/common'
 import { isAxiosError } from 'axios'
 import express from 'express'
-import { addSlashToBirthNumber } from 'konto-shared/birth-number'
 
 import ClientsService from '../../clients/clients.service'
 import alertReporting from '../../utils/constants/error.alerts'

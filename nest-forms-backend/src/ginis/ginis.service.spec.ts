@@ -3,14 +3,14 @@ import { Readable } from 'node:stream'
 import { SslPridatSouborPridatSoubor } from '@bratislava/ginis-sdk'
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
+import { FormDefinitionType } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { extractFormSubjectTechnical } from '@konto-shared/forms/form-utils/formDataExtractors'
+import { buildSlovenskoSkXml } from '@konto-shared/forms/slovensko-sk/xmlBuilder'
+import { NodeEnv } from '@konto-shared/utils/env'
 import { getQueueToken } from '@nestjs/bull'
 import { HttpStatus } from '@nestjs/common'
 import { Test, TestingModule } from '@nestjs/testing'
-import { FormDefinitionType } from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { extractFormSubjectTechnical } from 'forms-shared/form-utils/formDataExtractors'
-import { buildSlovenskoSkXml } from 'forms-shared/slovensko-sk/xmlBuilder'
-import { NodeEnv } from 'konto-shared/env'
 import type { Mock } from 'vitest'
 
 import prismaMock from '../../test/singleton'
@@ -61,16 +61,16 @@ import GinisAPIService, {
   SslWflDocumentElectronicSourceExistence,
 } from './subservices/ginis-api.service'
 
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug', () => ({
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug', () => ({
   getFormDefinitionBySlug: vi.fn(),
 }))
 vi.mock('./subservices/ginis.helper')
 vi.mock('../rabbitmq-client/rabbitmq-client.service')
-vi.mock('forms-shared/form-utils/formDataExtractors', () => ({
+vi.mock('@konto-shared/forms/form-utils/formDataExtractors', () => ({
   extractFormSubjectPlain: vi.fn(),
   extractFormSubjectTechnical: vi.fn(),
 }))
-vi.mock('forms-shared/slovensko-sk/xmlBuilder', () => ({
+vi.mock('@konto-shared/forms/slovensko-sk/xmlBuilder', () => ({
   buildSlovenskoSkXml: vi.fn(),
 }))
 

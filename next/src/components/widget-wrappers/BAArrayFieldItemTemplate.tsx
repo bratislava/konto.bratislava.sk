@@ -1,4 +1,7 @@
 import { Button, Typography } from '@bratislava/component-library'
+import { getArrayItemTitle } from '@konto-shared/forms/form-utils/getArrayItemTitle'
+import { getObjectFieldInfo } from '@konto-shared/forms/form-utils/getObjectFieldInfo'
+import { ArrayFieldUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import {
   ArrayFieldItemTemplateProps,
   FormContextType,
@@ -6,9 +9,6 @@ import {
   RJSFSchema,
   StrictRJSFSchema,
 } from '@rjsf/utils'
-import { getArrayItemTitle } from 'forms-shared/form-utils/getArrayItemTitle'
-import { getObjectFieldInfo } from 'forms-shared/form-utils/getObjectFieldInfo'
-import { ArrayFieldUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 import { useTranslation } from 'next-i18next/pages'
 
 import Icon from '@/src/components/icon-components/Icon'

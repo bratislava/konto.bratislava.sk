@@ -9,7 +9,7 @@ import {
   EnvStringList,
   EnvUrl,
   NodeEnv,
-} from 'konto-shared/env'
+} from '@konto-shared/utils/env'
 
 import {
   OAuth2ClientEnvConfig,

@@ -1,3 +1,4 @@
+import { FileStatusType } from '@konto-shared/forms/form-files/fileStatus'
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 import { Type } from 'class-transformer'
 import {
@@ -9,7 +10,6 @@ import {
   IsString,
   ValidateNested,
 } from 'class-validator'
-import { FileStatusType } from 'forms-shared/form-files/fileStatus'
 
 import { JSON_FORM_EXAMPLE, XML_FORM_EXAMPLE } from '../../utils/constants'
 
@@ -66,7 +66,7 @@ class ClientFileInfoStatusDto {
 }
 
 /**
- * Simplified representation of `ClientFileInfo` from `forms-shared/src/form-files/fileStatus.ts`.
+ * Simplified representation of `ClientFileInfo` from `@konto-shared/forms/src/form-files/fileStatus.ts`.
  * Uses minimal typed shapes so that `ClientFileInfo` structurally extends this DTO,
  * allowing a single `as ClientFileInfo[]` cast without `as unknown as`.
  */

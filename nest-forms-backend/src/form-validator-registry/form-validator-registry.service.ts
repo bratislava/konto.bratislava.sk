@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common'
 import {
   BaRjsfValidatorRegistry,
   createSingleUseValidatorRegistry,
-} from 'forms-shared/form-utils/validatorRegistry'
+} from '@konto-shared/forms/form-utils/validatorRegistry'
+import { Injectable } from '@nestjs/common'
 
 @Injectable()
 export default class FormValidatorRegistryService {

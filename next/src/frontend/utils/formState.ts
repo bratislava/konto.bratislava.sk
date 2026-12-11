@@ -1,7 +1,7 @@
+import { BAJSONSchema7 } from '@konto-shared/forms/form-utils/ajvKeywords'
+import { BaRjsfValidatorRegistry } from '@konto-shared/forms/form-utils/validatorRegistry'
+import { StepUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { GenericObjectType, getUiOptions, retrieveSchema, RJSFSchema } from '@rjsf/utils'
-import { BAJSONSchema7 } from 'forms-shared/form-utils/ajvKeywords'
-import { BaRjsfValidatorRegistry } from 'forms-shared/form-utils/validatorRegistry'
-import { StepUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 import pick from 'lodash/pick'
 
 import { FormStepperStep } from '@/src/components/forms/steps/types/Steps'

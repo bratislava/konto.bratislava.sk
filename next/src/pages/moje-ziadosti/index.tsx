@@ -1,6 +1,6 @@
+import { formDefinitions } from '@konto-shared/forms/definitions/formDefinitions'
+import { isSlovenskoSkTaxFormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
 import { dehydrate, DehydratedState, HydrationBoundary, QueryClient } from '@tanstack/react-query'
-import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
-import { isSlovenskoSkTaxFormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
 import { useTranslation } from 'next-i18next/pages'
 
 import { strapiClient } from '@/src/clients/graphql-strapi'

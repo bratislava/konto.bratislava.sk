@@ -1,5 +1,5 @@
 import { Typography } from '@bratislava/component-library'
-import { VersionCompareContinueAction } from 'forms-shared/versioning/version-compare'
+import { VersionCompareContinueAction } from '@konto-shared/forms/versioning/version-compare'
 import { PropsWithChildren } from 'react'
 
 import FormVersionCompareAction from '@/src/components/forms/FormVersionCompareAction'

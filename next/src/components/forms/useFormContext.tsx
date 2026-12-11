@@ -1,8 +1,11 @@
+import {
+  evaluateFormSendPolicy,
+  SendPolicyAccountType,
+} from '@konto-shared/forms/send-policy/sendPolicy'
+import { FormSignature } from '@konto-shared/forms/signer/signature'
+import { SummaryJsonForm } from '@konto-shared/forms/summary-json/summaryJsonTypes'
+import { VersionCompareContinueAction } from '@konto-shared/forms/versioning/version-compare'
 import { GenericObjectType } from '@rjsf/utils'
-import { evaluateFormSendPolicy, SendPolicyAccountType } from 'forms-shared/send-policy/sendPolicy'
-import { FormSignature } from 'forms-shared/signer/signature'
-import { SummaryJsonForm } from 'forms-shared/summary-json/summaryJsonTypes'
-import { VersionCompareContinueAction } from 'forms-shared/versioning/version-compare'
 import { GetFileResponseReducedDto } from 'openapi-clients/forms'
 import { createContext, PropsWithChildren, useContext, useEffect, useState } from 'react'
 import { useIsSSR } from 'react-aria/SSRProvider'

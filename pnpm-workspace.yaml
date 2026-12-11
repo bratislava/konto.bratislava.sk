@@ -46,9 +46,8 @@ catalog:
   react-stately: 3.51.0
 
 packages:
+  - '@konto-shared/*'
   - e2e-tests
-  - forms-shared
-  - konto-shared
   - nest-city-account
   - nest-clamav-scanner
   - nest-forms-backend

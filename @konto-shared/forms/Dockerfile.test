@@ -13,7 +13,7 @@ COPY --from=pnpm-dist /opt/pnpm /opt/pnpm
 FROM base AS prepare
 COPY . .
 ARG TURBO_VERSION
-RUN pnpm dlx turbo@${TURBO_VERSION} prune forms-shared --docker
+RUN pnpm dlx turbo@${TURBO_VERSION} prune @konto-shared/forms --docker
 
 # Each download has its own stage so it stays cached independently of the
 # layers below, and is verified against a pinned SHA-256.
@@ -79,7 +79,7 @@ RUN pnpm install --frozen-lockfile
 
 COPY --from=prepare /app/out/full/ .
 
-WORKDIR /app/forms-shared
+WORKDIR /app/@konto-shared/forms
 
 FROM test-deps AS test-local
 CMD [ "pnpm", "run", "test:ci" ]

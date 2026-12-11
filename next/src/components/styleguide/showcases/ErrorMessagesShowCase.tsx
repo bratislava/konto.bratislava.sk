@@ -172,8 +172,8 @@ const rjsfExistingRows: ErrorMessageRow[] = [
     proposed: null,
     note: (
       <>
-        Generátor v <code>forms-shared</code> vyžaduje <code>title</code> pre každé pole, RJSF názov
-        poľa do chyby doplní, takže v praxi sa zobrazuje toto znenie a nie generické{' '}
+        Generátor v <code>@konto-shared/forms</code> vyžaduje <code>title</code> pre každé pole,
+        RJSF názov poľa do chyby doplní, takže v praxi sa zobrazuje toto znenie a nie generické{' '}
         <code>errors.required</code>. Znenie nerozlišuje typ poľa – „Vyplňte pole“ dostane aj výber
         možnosti alebo nahratie súboru.
       </>
@@ -843,9 +843,10 @@ const ErrorMessagesShowCase = () => {
           Formuláre mestských služieb nedokážu mať znenie chyby pre konkrétne pole – správa sa
           vyberá len podľa názvu AJV chyby a pri required a minItems sa do nej dopĺňa názov poľa.
           Znenie ako „Zadajte rodné číslo v tvare 123456/7890.“ preto v týchto formulároch nie je
-          možné použiť bez úpravy kódu: generátor polí v <code>forms-shared</code> by musel dostať
-          voliteľné znenia chýb, uložiť ich do schémy a <code>useFormErrorTranslations.ts</code> by
-          ich hľadal podľa cesty k poľu ešte pred záložným prekladom podľa názvu chyby.
+          možné použiť bez úpravy kódu: generátor polí v <code>@konto-shared/forms</code> by musel
+          dostať voliteľné znenia chýb, uložiť ich do schémy a{' '}
+          <code>useFormErrorTranslations.ts</code> by ich hľadal podľa cesty k poľu ešte pred
+          záložným prekladom podľa názvu chyby.
         </Typography>
       </Wrapper>
 

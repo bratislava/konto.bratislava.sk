@@ -1,19 +1,22 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { HttpStatus } from '@nestjs/common'
-import { Test, TestingModule } from '@nestjs/testing'
 import {
   FormDefinition,
   FormDefinitionSlovenskoSkGeneric,
   FormDefinitionSlovenskoSkTax,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import {
   evaluateFormSendPolicy,
   FormSendPolicy,
-} from 'forms-shared/send-policy/sendPolicy'
-import { FormSummary, getFormSummary } from 'forms-shared/summary/summary'
+} from '@konto-shared/forms/send-policy/sendPolicy'
+import {
+  FormSummary,
+  getFormSummary,
+} from '@konto-shared/forms/summary/summary'
+import { HttpStatus } from '@nestjs/common'
+import { Test, TestingModule } from '@nestjs/testing'
 import type { Mock } from 'vitest'
 
 import {
@@ -59,10 +62,10 @@ const nasesSendResult = {
   save_to_outbox_timeout: false,
 }
 
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug')
-vi.mock('forms-shared/form-utils/validators')
-vi.mock('forms-shared/summary/summary')
-vi.mock('forms-shared/send-policy/sendPolicy')
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug')
+vi.mock('@konto-shared/forms/form-utils/validators')
+vi.mock('@konto-shared/forms/summary/summary')
+vi.mock('@konto-shared/forms/send-policy/sendPolicy')
 
 describe('FormSenderService', () => {
   let service: FormSenderService

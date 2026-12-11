@@ -1,6 +1,6 @@
-import { FormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
-import { baGetDefaultFormStateStable } from 'forms-shared/form-utils/defaultFormState'
-import { createSingleUseValidatorRegistry } from 'forms-shared/form-utils/validatorRegistry'
+import { FormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { baGetDefaultFormStateStable } from '@konto-shared/forms/form-utils/defaultFormState'
+import { createSingleUseValidatorRegistry } from '@konto-shared/forms/form-utils/validatorRegistry'
 import memoize from 'lodash/memoize'
 
 const validatorRegistry = createSingleUseValidatorRegistry()

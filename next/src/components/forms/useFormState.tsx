@@ -1,8 +1,8 @@
+import { mergeClientAndServerFilesSummary } from '@konto-shared/forms/form-files/mergeClientAndServerFiles'
+import { getFileUuidsNaive } from '@konto-shared/forms/form-utils/fileUtils'
+import { baOmitExtraData } from '@konto-shared/forms/form-utils/omitExtraData'
+import { validateSummary } from '@konto-shared/forms/summary-renderer/validateSummary'
 import { GenericObjectType } from '@rjsf/utils'
-import { mergeClientAndServerFilesSummary } from 'forms-shared/form-files/mergeClientAndServerFiles'
-import { getFileUuidsNaive } from 'forms-shared/form-utils/fileUtils'
-import { baOmitExtraData } from 'forms-shared/form-utils/omitExtraData'
-import { validateSummary } from 'forms-shared/summary-renderer/validateSummary'
 import React, {
   createContext,
   PropsWithChildren,

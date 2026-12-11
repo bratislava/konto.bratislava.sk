@@ -1,6 +1,6 @@
+import { timingSafeStringEqual } from '@konto-shared/utils/crypto'
 import { Injectable } from '@nestjs/common'
 import { Request } from 'express'
-import { timingSafeStringEqual } from 'konto-shared/crypto'
 
 import { OAuth2AuthorizationErrorCode, OAuth2TokenErrorCode } from '../oauth2.error.enum'
 import { OAuth2ErrorThrower } from '../oauth2-error.thrower'

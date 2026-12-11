@@ -1,7 +1,7 @@
 import { LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
+import * as sharedCrypto from '@konto-shared/utils/crypto'
 import { Test, TestingModule } from '@nestjs/testing'
-import * as sharedCrypto from 'konto-shared/crypto'
 import type { Mock } from 'vitest'
 
 import { oauth2DataFactory } from '../__tests__/factories/oauth2Data.factory'
@@ -27,7 +27,7 @@ vi.mock('../utils/crypto', () => ({
   decryptData: vi.fn((data: string) => data.replace('enc:', '')),
 }))
 
-vi.mock('konto-shared/crypto', () => ({
+vi.mock('@konto-shared/utils/crypto', () => ({
   timingSafeStringEqual: vi.fn(),
 }))
 
@@ -52,8 +52,11 @@ describe('OAuth2Service', () => {
     ;(crypto.encryptData as Mock).mockImplementation((data: string) => `enc:${data}`)
     ;(crypto.decryptData as Mock).mockImplementation((data: string) => data.replace('enc:', ''))
     ;(sharedCrypto.timingSafeStringEqual as Mock).mockImplementation(
-      (await vi.importActual<typeof import('konto-shared/crypto')>('konto-shared/crypto'))
-        .timingSafeStringEqual
+      (
+        await vi.importActual<typeof import('@konto-shared/utils/crypto')>(
+          '@konto-shared/utils/crypto'
+        )
+      ).timingSafeStringEqual
     )
     ;(tokenSerialization.serializeTokenData as Mock).mockImplementation(
       (token: string, clientId: string) => JSON.stringify({ token, clientId })

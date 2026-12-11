@@ -1,4 +1,4 @@
-import { createCachedValidatorRegistry } from 'forms-shared/form-utils/validatorRegistry'
+import { createCachedValidatorRegistry } from '@konto-shared/forms/form-utils/validatorRegistry'
 import { createContext, PropsWithChildren, useContext, useState } from 'react'
 
 const useGetContext = () => {

@@ -1,22 +1,25 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
-import { Injectable } from '@nestjs/common'
-import { ValidatorType } from '@rjsf/utils'
 import {
   FormDefinition,
   isSlovenskoSkFormDefinition,
   isSlovenskoSkGenericFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { evaluateFormSendPolicy } from 'forms-shared/send-policy/sendPolicy'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { evaluateFormSendPolicy } from '@konto-shared/forms/send-policy/sendPolicy'
 import {
   verifyFormSignature,
   VerifyFormSignatureError,
-} from 'forms-shared/signer/signature'
-import { FormSummary, getFormSummary } from 'forms-shared/summary/summary'
+} from '@konto-shared/forms/signer/signature'
+import {
+  FormSummary,
+  getFormSummary,
+} from '@konto-shared/forms/summary/summary'
 import {
   versionCompareBumpDuringSend,
   versionCompareCanSendForm,
-} from 'forms-shared/versioning/version-compare'
+} from '@konto-shared/forms/versioning/version-compare'
+import { Injectable } from '@nestjs/common'
+import { ValidatorType } from '@rjsf/utils'
 import { SktalkReceiveAndSaveToOutboxResult } from 'openapi-clients/slovensko-sk'
 
 import ApiJwtTokensService from '../api-jwt-tokens/api-jwt-tokens.service'

@@ -1,5 +1,5 @@
-import { getFormDefinitionBySlugDev } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { VersionCompareContinueAction } from 'forms-shared/versioning/version-compare'
+import { getFormDefinitionBySlugDev } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { VersionCompareContinueAction } from '@konto-shared/forms/versioning/version-compare'
 
 import { makeClientFormDefinition } from '@/src/components/forms/clientFormDefinitions'
 import FormPage, { FormPageProps } from '@/src/components/forms/FormPage'
@@ -17,7 +17,7 @@ type Params = {
 }
 
 /**
- * A route to preview forms in `forms-shared` folder. Backend functionality doesn't work. Works only in development.
+ * A route to preview forms in the `@konto-shared/forms` folder. Backend functionality doesn't work. Works only in development.
  */
 export const getServerSideProps = amplifyGetServerSideProps<FormPageProps & GlobalAppProps, Params>(
   async ({ context }) => {

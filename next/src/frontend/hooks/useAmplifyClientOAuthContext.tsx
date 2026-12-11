@@ -40,8 +40,9 @@ export const useOAuthGetContext = (clientInfo: ClientInfoResponseDto | null) => 
     }
   }
 
-  // XHR rather than navigation so the request carries the user's bearer token. The response holds
-  // the client redirect URL, with the code or an OAuth2 error.
+  // Uses XMLHttpRequest (XHR) rather than a page navigation, so the request
+  // carries the user's bearer token. The response holds the client redirect URL,
+  // with the code or an OAuth2 error.
   const continueToClient = async () => {
     if (!authRequestId) {
       logger.error(`[AUTH] Missing authRequestId in continueToClient`)

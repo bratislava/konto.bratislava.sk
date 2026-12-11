@@ -48,6 +48,13 @@ export enum Enum_Componentblocksmunicipalservicecard_Pictogram {
   Zoo = 'zoo',
 }
 
+export enum Enum_Componentblockspinnedmunicipalservice_Highlightvariant {
+  Default = 'default',
+  Error = 'error',
+  Success = 'success',
+  Warning = 'warning',
+}
+
 export enum Enum_Componentsectionscontacts_Titlelevel {
   H2 = 'h2',
   H3 = 'h3',
@@ -742,10 +749,76 @@ export type MunicipalServiceCardEntityFragment = {
   > | null
 }
 
+export type MunicipalServiceListItemEntityFragment = {
+  searchKeywords: string | null
+  description: string
+  buttonText: string
+  color: Enum_Municipalservice_Color
+  icon: Enum_Municipalservice_Icon
+  documentId: string
+  title: string
+  slug: string
+  href: string | null
+  categories: Array<{ documentId: string; title: string; slug: string } | null>
+  tags: Array<{ documentId: string; title: string; slug: string } | null>
+  form: {
+    documentId: string
+    isTemporarilyDisabled: boolean | null
+    temporarilyDisabledUntil: string | null
+    temporarilyDisabledReason: string | null
+  } | null
+  sections: Array<
+    | { __typename: 'ComponentSectionsContacts' }
+    | { __typename: 'ComponentSectionsDocuments' }
+    | { __typename: 'ComponentSectionsFaq' }
+    | { __typename: 'ComponentSectionsRichtext' }
+    | { __typename: 'ComponentSectionsStepper' }
+    | { __typename: 'ComponentSectionsTowing' }
+    | { __typename: 'Error' }
+    | null
+  > | null
+}
+
+export type PinnedMunicipalServiceFragment = {
+  id: string
+  highlightText: string | null
+  highlightVariant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
+  service: {
+    searchKeywords: string | null
+    description: string
+    buttonText: string
+    color: Enum_Municipalservice_Color
+    icon: Enum_Municipalservice_Icon
+    documentId: string
+    title: string
+    slug: string
+    href: string | null
+    categories: Array<{ documentId: string; title: string; slug: string } | null>
+    tags: Array<{ documentId: string; title: string; slug: string } | null>
+    form: {
+      documentId: string
+      isTemporarilyDisabled: boolean | null
+      temporarilyDisabledUntil: string | null
+      temporarilyDisabledReason: string | null
+    } | null
+    sections: Array<
+      | { __typename: 'ComponentSectionsContacts' }
+      | { __typename: 'ComponentSectionsDocuments' }
+      | { __typename: 'ComponentSectionsFaq' }
+      | { __typename: 'ComponentSectionsRichtext' }
+      | { __typename: 'ComponentSectionsStepper' }
+      | { __typename: 'ComponentSectionsTowing' }
+      | { __typename: 'Error' }
+      | null
+    > | null
+  } | null
+}
+
 export type MunicipalServiceEntityFragment = {
   pageHeaderText: string | null
   moreInformationUrl: string | null
   formButtonLabel: string | null
+  searchKeywords: string | null
   description: string
   buttonText: string
   color: Enum_Municipalservice_Color
@@ -779,7 +852,6 @@ export type MunicipalServiceEntityFragment = {
       } | null
     } | null
   } | null
-  categories: Array<{ documentId: string; title: string; slug: string } | null>
   links: Array<{ id: string; label: string | null; url: string | null } | null> | null
   sections: Array<
     | {
@@ -838,6 +910,7 @@ export type MunicipalServiceEntityFragment = {
     | { __typename: 'Error' }
     | null
   > | null
+  categories: Array<{ documentId: string; title: string; slug: string } | null>
   tags: Array<{ documentId: string; title: string; slug: string } | null>
 }
 
@@ -850,6 +923,7 @@ export type MunicipalServiceBySlugQuery = {
     pageHeaderText: string | null
     moreInformationUrl: string | null
     formButtonLabel: string | null
+    searchKeywords: string | null
     description: string
     buttonText: string
     color: Enum_Municipalservice_Color
@@ -883,7 +957,6 @@ export type MunicipalServiceBySlugQuery = {
         } | null
       } | null
     } | null
-    categories: Array<{ documentId: string; title: string; slug: string } | null>
     links: Array<{ id: string; label: string | null; url: string | null } | null> | null
     sections: Array<
       | {
@@ -948,6 +1021,7 @@ export type MunicipalServiceBySlugQuery = {
       | { __typename: 'Error' }
       | null
     > | null
+    categories: Array<{ documentId: string; title: string; slug: string } | null>
     tags: Array<{ documentId: string; title: string; slug: string } | null>
   } | null>
 }
@@ -965,9 +1039,7 @@ export type MunicipalServicesPageQueryVariables = Exact<{ [key: string]: never }
 export type MunicipalServicesPageQuery = {
   municipalServicesPage: {
     services: Array<{
-      pageHeaderText: string | null
-      moreInformationUrl: string | null
-      formButtonLabel: string | null
+      searchKeywords: string | null
       description: string
       buttonText: string
       color: Enum_Municipalservice_Color
@@ -976,108 +1048,27 @@ export type MunicipalServicesPageQuery = {
       title: string
       slug: string
       href: string | null
+      categories: Array<{ documentId: string; title: string; slug: string } | null>
+      tags: Array<{ documentId: string; title: string; slug: string } | null>
       form: {
         documentId: string
         isTemporarilyDisabled: boolean | null
         temporarilyDisabledUntil: string | null
         temporarilyDisabledReason: string | null
-        slug: string
-        moreInformationUrl: string | null
-        landingPage: {
-          text: string | null
-          linkCtas: Array<{
-            __typename: 'ComponentBlocksFormLandingPageLinkCta'
-            id: string
-            title: string
-            text: string | null
-            buttonLabel: string
-            url: string
-          } | null> | null
-          formCta: {
-            __typename: 'ComponentBlocksFormLandingPageFormCta'
-            title: string
-            text: string | null
-            buttonLabel: string
-          } | null
-        } | null
       } | null
-      categories: Array<{ documentId: string; title: string; slug: string } | null>
-      links: Array<{ id: string; label: string | null; url: string | null } | null> | null
       sections: Array<
-        | {
-            __typename: 'ComponentSectionsContacts'
-            id: string
-            title: string | null
-            description: string | null
-            titleLevelContacts: Enum_Componentsectionscontacts_Titlelevel | null
-            addressContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            openingHoursContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            emailContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            phoneContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            webContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            postalAddressContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            billingInfoContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            bankConnectionContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            personContacts: Array<{
-              title: string
-              subtext: string | null
-              email: string | null
-              phone: string | null
-            } | null> | null
-            directionsContact: {
-              overrideLabel: string | null
-              address: string
-              parkingInfo: string | null
-              publicTransportInfo: string | null
-              barrierFreeInfo: string | null
-              iframeUrl: string | null
-            } | null
-          }
-        | {
-            __typename: 'ComponentSectionsDocuments'
-            allowCollapsingDocuments: boolean | null
-            title: string | null
-            text: string | null
-            externalDocuments: Array<{ title: string | null; url: string } | null> | null
-          }
-        | {
-            __typename: 'ComponentSectionsFaq'
-            title: string | null
-            questions: Array<{ title: string; content: string } | null>
-          }
-        | { __typename: 'ComponentSectionsRichtext'; content: string | null }
-        | {
-            __typename: 'ComponentSectionsStepper'
-            title: string | null
-            description: string | null
-            checklists: Array<{
-              title: string | null
-              description: string | null
-              checklistItems: Array<{ title: string | null; content: string | null } | null> | null
-            } | null> | null
-          }
-        | { __typename: 'ComponentSectionsTowing'; title: string | null; text: string | null }
+        | { __typename: 'ComponentSectionsContacts' }
+        | { __typename: 'ComponentSectionsDocuments' }
+        | { __typename: 'ComponentSectionsFaq' }
+        | { __typename: 'ComponentSectionsRichtext' }
+        | { __typename: 'ComponentSectionsStepper' }
+        | { __typename: 'ComponentSectionsTowing' }
         | { __typename: 'Error' }
         | null
       > | null
-      tags: Array<{ documentId: string; title: string; slug: string } | null>
     } | null>
     servicesLegalPerson: Array<{
-      pageHeaderText: string | null
-      moreInformationUrl: string | null
-      formButtonLabel: string | null
+      searchKeywords: string | null
       description: string
       buttonText: string
       color: Enum_Municipalservice_Color
@@ -1086,104 +1077,93 @@ export type MunicipalServicesPageQuery = {
       title: string
       slug: string
       href: string | null
+      categories: Array<{ documentId: string; title: string; slug: string } | null>
+      tags: Array<{ documentId: string; title: string; slug: string } | null>
       form: {
         documentId: string
         isTemporarilyDisabled: boolean | null
         temporarilyDisabledUntil: string | null
         temporarilyDisabledReason: string | null
-        slug: string
-        moreInformationUrl: string | null
-        landingPage: {
-          text: string | null
-          linkCtas: Array<{
-            __typename: 'ComponentBlocksFormLandingPageLinkCta'
-            id: string
-            title: string
-            text: string | null
-            buttonLabel: string
-            url: string
-          } | null> | null
-          formCta: {
-            __typename: 'ComponentBlocksFormLandingPageFormCta'
-            title: string
-            text: string | null
-            buttonLabel: string
-          } | null
-        } | null
       } | null
-      categories: Array<{ documentId: string; title: string; slug: string } | null>
-      links: Array<{ id: string; label: string | null; url: string | null } | null> | null
       sections: Array<
-        | {
-            __typename: 'ComponentSectionsContacts'
-            id: string
-            title: string | null
-            description: string | null
-            titleLevelContacts: Enum_Componentsectionscontacts_Titlelevel | null
-            addressContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            openingHoursContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            emailContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            phoneContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            webContacts: Array<{ overrideLabel: string | null; value: string } | null> | null
-            postalAddressContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            billingInfoContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            bankConnectionContacts: Array<{
-              overrideLabel: string | null
-              value: string
-            } | null> | null
-            personContacts: Array<{
-              title: string
-              subtext: string | null
-              email: string | null
-              phone: string | null
-            } | null> | null
-            directionsContact: {
-              overrideLabel: string | null
-              address: string
-              parkingInfo: string | null
-              publicTransportInfo: string | null
-              barrierFreeInfo: string | null
-              iframeUrl: string | null
-            } | null
-          }
-        | {
-            __typename: 'ComponentSectionsDocuments'
-            allowCollapsingDocuments: boolean | null
-            title: string | null
-            text: string | null
-            externalDocuments: Array<{ title: string | null; url: string } | null> | null
-          }
-        | {
-            __typename: 'ComponentSectionsFaq'
-            title: string | null
-            questions: Array<{ title: string; content: string } | null>
-          }
-        | { __typename: 'ComponentSectionsRichtext'; content: string | null }
-        | {
-            __typename: 'ComponentSectionsStepper'
-            title: string | null
-            description: string | null
-            checklists: Array<{
-              title: string | null
-              description: string | null
-              checklistItems: Array<{ title: string | null; content: string | null } | null> | null
-            } | null> | null
-          }
-        | { __typename: 'ComponentSectionsTowing'; title: string | null; text: string | null }
+        | { __typename: 'ComponentSectionsContacts' }
+        | { __typename: 'ComponentSectionsDocuments' }
+        | { __typename: 'ComponentSectionsFaq' }
+        | { __typename: 'ComponentSectionsRichtext' }
+        | { __typename: 'ComponentSectionsStepper' }
+        | { __typename: 'ComponentSectionsTowing' }
         | { __typename: 'Error' }
         | null
       > | null
-      tags: Array<{ documentId: string; title: string; slug: string } | null>
     } | null>
+    pinnedServices: Array<{
+      id: string
+      highlightText: string | null
+      highlightVariant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
+      service: {
+        searchKeywords: string | null
+        description: string
+        buttonText: string
+        color: Enum_Municipalservice_Color
+        icon: Enum_Municipalservice_Icon
+        documentId: string
+        title: string
+        slug: string
+        href: string | null
+        categories: Array<{ documentId: string; title: string; slug: string } | null>
+        tags: Array<{ documentId: string; title: string; slug: string } | null>
+        form: {
+          documentId: string
+          isTemporarilyDisabled: boolean | null
+          temporarilyDisabledUntil: string | null
+          temporarilyDisabledReason: string | null
+        } | null
+        sections: Array<
+          | { __typename: 'ComponentSectionsContacts' }
+          | { __typename: 'ComponentSectionsDocuments' }
+          | { __typename: 'ComponentSectionsFaq' }
+          | { __typename: 'ComponentSectionsRichtext' }
+          | { __typename: 'ComponentSectionsStepper' }
+          | { __typename: 'ComponentSectionsTowing' }
+          | { __typename: 'Error' }
+          | null
+        > | null
+      } | null
+    } | null> | null
+    pinnedServicesLegalPerson: Array<{
+      id: string
+      highlightText: string | null
+      highlightVariant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
+      service: {
+        searchKeywords: string | null
+        description: string
+        buttonText: string
+        color: Enum_Municipalservice_Color
+        icon: Enum_Municipalservice_Icon
+        documentId: string
+        title: string
+        slug: string
+        href: string | null
+        categories: Array<{ documentId: string; title: string; slug: string } | null>
+        tags: Array<{ documentId: string; title: string; slug: string } | null>
+        form: {
+          documentId: string
+          isTemporarilyDisabled: boolean | null
+          temporarilyDisabledUntil: string | null
+          temporarilyDisabledReason: string | null
+        } | null
+        sections: Array<
+          | { __typename: 'ComponentSectionsContacts' }
+          | { __typename: 'ComponentSectionsDocuments' }
+          | { __typename: 'ComponentSectionsFaq' }
+          | { __typename: 'ComponentSectionsRichtext' }
+          | { __typename: 'ComponentSectionsStepper' }
+          | { __typename: 'ComponentSectionsTowing' }
+          | { __typename: 'Error' }
+          | null
+        > | null
+      } | null
+    } | null> | null
   } | null
 }
 
@@ -1545,6 +1525,32 @@ export const MunicipalServiceCardEntityFragmentDoc = gql`
     }
   }
 `
+export const MunicipalServiceCategoryEntityFragmentDoc = gql`
+  fragment MunicipalServiceCategoryEntity on MunicipalServiceCategory {
+    documentId
+    title
+    slug
+  }
+`
+export const MunicipalServiceListItemEntityFragmentDoc = gql`
+  fragment MunicipalServiceListItemEntity on MunicipalService {
+    ...MunicipalServiceCardEntity
+    searchKeywords
+    categories {
+      ...MunicipalServiceCategoryEntity
+    }
+  }
+`
+export const PinnedMunicipalServiceFragmentDoc = gql`
+  fragment PinnedMunicipalService on ComponentBlocksPinnedMunicipalService {
+    id
+    highlightText
+    highlightVariant
+    service {
+      ...MunicipalServiceListItemEntity
+    }
+  }
+`
 export const FormLandingPageLinkCtaFragmentDoc = gql`
   fragment FormLandingPageLinkCta on ComponentBlocksFormLandingPageLinkCta {
     __typename
@@ -1580,13 +1586,6 @@ export const FormWithLandingPageFragmentDoc = gql`
     landingPage {
       ...FormLandingPage
     }
-  }
-`
-export const MunicipalServiceCategoryEntityFragmentDoc = gql`
-  fragment MunicipalServiceCategoryEntity on MunicipalServiceCategory {
-    documentId
-    title
-    slug
   }
 `
 export const MunicipalServiceLinkFragmentDoc = gql`
@@ -1748,15 +1747,12 @@ export const MunicipalServiceSectionsFragmentDoc = gql`
 `
 export const MunicipalServiceEntityFragmentDoc = gql`
   fragment MunicipalServiceEntity on MunicipalService {
-    ...MunicipalServiceCardEntity
+    ...MunicipalServiceListItemEntity
     pageHeaderText
     moreInformationUrl
     formButtonLabel
     form {
       ...FormWithLandingPage
-    }
-    categories {
-      ...MunicipalServiceCategoryEntity
     }
     links {
       ...MunicipalServiceLink
@@ -1866,17 +1862,18 @@ export const MunicipalServiceBySlugDocument = gql`
     }
   }
   ${MunicipalServiceEntityFragmentDoc}
+  ${MunicipalServiceListItemEntityFragmentDoc}
   ${MunicipalServiceCardEntityFragmentDoc}
   ${MunicipalServiceSlugEntityFragmentDoc}
   ${MunicipalServiceRedirectFragmentDoc}
   ${FormTemporarilyDisabledFragmentDoc}
   ${MunicipalServiceTagEntityFragmentDoc}
+  ${MunicipalServiceCategoryEntityFragmentDoc}
   ${FormWithLandingPageFragmentDoc}
   ${FormBaseFragmentDoc}
   ${FormLandingPageFragmentDoc}
   ${FormLandingPageLinkCtaFragmentDoc}
   ${FormLandingPageFormCtaFragmentDoc}
-  ${MunicipalServiceCategoryEntityFragmentDoc}
   ${MunicipalServiceLinkFragmentDoc}
   ${MunicipalServiceSectionsFragmentDoc}
   ${RichtextSectionFragmentDoc}
@@ -1906,40 +1903,27 @@ export const MunicipalServicesPageDocument = gql`
   query MunicipalServicesPage {
     municipalServicesPage {
       services {
-        ...MunicipalServiceEntity
+        ...MunicipalServiceListItemEntity
       }
       servicesLegalPerson {
-        ...MunicipalServiceEntity
+        ...MunicipalServiceListItemEntity
+      }
+      pinnedServices {
+        ...PinnedMunicipalService
+      }
+      pinnedServicesLegalPerson {
+        ...PinnedMunicipalService
       }
     }
   }
-  ${MunicipalServiceEntityFragmentDoc}
+  ${MunicipalServiceListItemEntityFragmentDoc}
   ${MunicipalServiceCardEntityFragmentDoc}
   ${MunicipalServiceSlugEntityFragmentDoc}
   ${MunicipalServiceRedirectFragmentDoc}
   ${FormTemporarilyDisabledFragmentDoc}
   ${MunicipalServiceTagEntityFragmentDoc}
-  ${FormWithLandingPageFragmentDoc}
-  ${FormBaseFragmentDoc}
-  ${FormLandingPageFragmentDoc}
-  ${FormLandingPageLinkCtaFragmentDoc}
-  ${FormLandingPageFormCtaFragmentDoc}
   ${MunicipalServiceCategoryEntityFragmentDoc}
-  ${MunicipalServiceLinkFragmentDoc}
-  ${MunicipalServiceSectionsFragmentDoc}
-  ${RichtextSectionFragmentDoc}
-  ${StepperSectionFragmentDoc}
-  ${ChecklistFragmentDoc}
-  ${ChecklistItemFragmentDoc}
-  ${ContactsSectionFragmentDoc}
-  ${ContactCardBlockFragmentDoc}
-  ${ContactPersonCardBlockFragmentDoc}
-  ${ContactDirectionsCardBlockFragmentDoc}
-  ${FaqSectionFragmentDoc}
-  ${QuestionFragmentDoc}
-  ${DocumentsSectionFragmentDoc}
-  ${ExternalDocumentBlockFragmentDoc}
-  ${TowingSectionFragmentDoc}
+  ${PinnedMunicipalServiceFragmentDoc}
 `
 
 export type SdkFunctionWrapper = <T>(

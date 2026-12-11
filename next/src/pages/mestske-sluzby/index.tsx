@@ -2,7 +2,11 @@ import { uniqBy } from 'lodash'
 import { useTranslation } from 'next-i18next/pages'
 
 import { strapiClient } from '@/src/clients/graphql-strapi'
-import { GeneralQuery, MunicipalServiceEntityFragment } from '@/src/clients/graphql-strapi/api'
+import {
+  GeneralQuery,
+  MunicipalServiceListItemEntityFragment,
+  PinnedMunicipalServiceFragment,
+} from '@/src/clients/graphql-strapi/api'
 import PageLayout from '@/src/components/layouts/PageLayout'
 import { GeneralContextProvider } from '@/src/components/logic/GeneralContextProvider'
 import { SsrAuthProviderHOC } from '@/src/components/logic/SsrAuthContext'
@@ -18,8 +22,16 @@ type AccountMunicipalServicesPageProps = MunicipalServicesPageContentProps & {
   general: GeneralQuery
 }
 
-const extractAndSortCategories = (services: MunicipalServiceEntityFragment[]) => {
-  const collator = new Intl.Collator('sk')
+const collator = new Intl.Collator('sk')
+
+const sortServicesByTitle = (services: MunicipalServiceListItemEntityFragment[]) =>
+  services.toSorted((a, b) => collator.compare(a.title, b.title))
+
+// Pins whose service was deleted have no service
+const filterPinsWithService = (pins: (PinnedMunicipalServiceFragment | null)[]) =>
+  pins.filter(isDefined).filter((pin) => isDefined(pin.service))
+
+const extractAndSortCategories = (services: MunicipalServiceListItemEntityFragment[]) => {
   const categoriesWithDuplicates = services
     .flatMap((service) => service.categories)
     .filter(isDefined)
@@ -42,18 +54,26 @@ export const getServerSideProps = amplifyGetServerSideProps<AccountMunicipalServ
       }
     }
 
-    const services = municipalServicesPage.services.filter(isDefined)
+    const services = sortServicesByTitle(municipalServicesPage.services.filter(isDefined))
     const categories = extractAndSortCategories(services)
-    const servicesLegalPerson = municipalServicesPage.servicesLegalPerson.filter(isDefined)
+    const pinnedServices = filterPinsWithService(municipalServicesPage.pinnedServices ?? [])
+    const servicesLegalPerson = sortServicesByTitle(
+      municipalServicesPage.servicesLegalPerson.filter(isDefined),
+    )
     const categoriesLegalPerson = extractAndSortCategories(servicesLegalPerson)
+    const pinnedServicesLegalPerson = filterPinsWithService(
+      municipalServicesPage.pinnedServicesLegalPerson ?? [],
+    )
 
     return {
       props: {
         general,
         services,
         categories,
+        pinnedServices,
         servicesLegalPerson,
         categoriesLegalPerson,
+        pinnedServicesLegalPerson,
         ...(await slovakServerSideTranslations()),
       },
     }
@@ -64,8 +84,10 @@ const AccountMunicipalServicesPage = ({
   general,
   services,
   categories,
+  pinnedServices,
   servicesLegalPerson,
   categoriesLegalPerson,
+  pinnedServicesLegalPerson,
 }: AccountMunicipalServicesPageProps) => {
   const { t } = useTranslation()
 
@@ -78,8 +100,10 @@ const AccountMunicipalServicesPage = ({
           <MunicipalServicesPageContent
             services={services}
             categories={categories}
+            pinnedServices={pinnedServices}
             servicesLegalPerson={servicesLegalPerson}
             categoriesLegalPerson={categoriesLegalPerson}
+            pinnedServicesLegalPerson={pinnedServicesLegalPerson}
           />
         </PageLayout>
       </>

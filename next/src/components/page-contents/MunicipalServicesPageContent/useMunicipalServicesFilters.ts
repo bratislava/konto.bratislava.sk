@@ -1,24 +1,59 @@
-import { parseAsString, useQueryState } from 'nuqs'
+import { debounce, parseAsArrayOf, parseAsString, useQueryState } from 'nuqs'
 import { useState } from 'react'
 
-export const ALL_CATEGORIES_VALUE = 'vsetky-kategorie'
+const SEARCH_URL_UPDATE_DEBOUNCE_MS = 300
 
+/**
+ * Selected categories (`?categories=a,b`) and search (`?search=...`) are kept in the URL, so links
+ * and reloads restore them. A single category link (`?categories=a`) parses as one category.
+ * The current page is local state and resets whenever the filters change.
+ */
 export const useMunicipalServicesFilters = () => {
-  const [categorySlug, setCategorySlugQueryParam] = useQueryState(
-    'kategoria',
-    parseAsString.withDefault(ALL_CATEGORIES_VALUE).withOptions({ history: 'replace' }),
+  const [categorySlugs, setCategorySlugsQueryParam] = useQueryState(
+    'categories',
+    parseAsArrayOf(parseAsString).withDefault([]).withOptions({ history: 'replace' }),
+  )
+  const [search, setSearchQueryParam] = useQueryState(
+    'search',
+    parseAsString.withDefault('').withOptions({ history: 'replace' }),
   )
   const [currentPage, setCurrentPage] = useState<number>(1)
 
-  const setCategorySlug = (newCategorySlug: string) => {
-    if (newCategorySlug === categorySlug) {
-      return
-    }
-
+  const setCategorySlugs = (newCategorySlugs: string[]) => {
     setCurrentPage(1)
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    setCategorySlugQueryParam(newCategorySlug)
+    setCategorySlugsQueryParam(newCategorySlugs.length > 0 ? newCategorySlugs : null)
   }
 
-  return { categorySlug, setCategorySlug, currentPage, setCurrentPage } as const
+  const toggleCategory = (slug: string) => {
+    setCategorySlugs(
+      categorySlugs.includes(slug)
+        ? categorySlugs.filter((categorySlug) => categorySlug !== slug)
+        : [...categorySlugs, slug],
+    )
+  }
+
+  const setSearch = (newSearch: string) => {
+    setCurrentPage(1)
+    // The state updates immediately, only the URL update is debounced.
+    // eslint-disable-next-line @typescript-eslint/no-floating-promises
+    setSearchQueryParam(newSearch || null, {
+      limitUrlUpdates: newSearch ? debounce(SEARCH_URL_UPDATE_DEBOUNCE_MS) : undefined,
+    })
+  }
+
+  const clearAll = () => {
+    setCategorySlugs([])
+    setSearch('')
+  }
+
+  return {
+    categorySlugs,
+    setCategorySlugs,
+    toggleCategory,
+    search,
+    setSearch,
+    clearAll,
+    currentPage,
+    setCurrentPage,
+  } as const
 }

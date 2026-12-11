@@ -4,7 +4,8 @@ import cn from '@/src/utils/cn'
 
 type Props = {
   variant?: 'default' | 'warning' | 'success' | 'error'
-  size?: 'small' | 'large'
+  /** `tiny` uses the smaller medium text, e.g. for tags in service list rows */
+  size?: 'tiny' | 'small' | 'large'
   text: string
 }
 
@@ -27,7 +28,12 @@ const Tag = ({ variant = 'default', text, size = 'small' }: Props) => {
         },
       )}
     >
-      <Typography variant="p-small" className="inline-block cursor-default select-none">
+      <Typography
+        variant={size === 'tiny' ? 'p-tiny' : 'p-small'}
+        className={cn('inline-block cursor-default select-none', {
+          'font-medium': size === 'tiny',
+        })}
+      >
         {text}
       </Typography>
     </div>

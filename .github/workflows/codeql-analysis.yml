@@ -22,17 +22,17 @@ on:
   workflow_dispatch:
 
 jobs:
-  dependabot-approval:
-    if: github.event_name == 'pull_request' && github.actor == 'dependabot[bot]'
+  renovate-approval:
+    if: github.event_name == 'pull_request' && github.actor == 'bratislava-renovates[bot]'
     runs-on: ubuntu-latest
-    environment: dependabot
+    environment: renovate
     steps:
       - name: Wait for approval
-        run: echo "Approved to run CodeQL analysis for Dependabot PR"
+        run: echo "Approved to run CodeQL analysis for Renovate PR"
 
   analyze:
-    needs: [dependabot-approval]
-    if: always() && (needs.dependabot-approval.result == 'success' || needs.dependabot-approval.result == 'skipped')
+    needs: [renovate-approval]
+    if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     name: Analyze
     runs-on: ubuntu-latest
     permissions:

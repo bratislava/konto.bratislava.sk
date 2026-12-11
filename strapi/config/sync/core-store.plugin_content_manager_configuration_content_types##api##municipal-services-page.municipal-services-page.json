@@ -50,6 +50,34 @@
           "sortable": false
         }
       },
+      "pinnedServices": {
+        "edit": {
+          "label": "Vybrané služby (fyzická osoba)",
+          "description": "Max. 3. Zobrazujú sa nad zoznamom, keď nie je použitý filter ani vyhľadávanie.",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "pinnedServices",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "pinnedServicesLegalPerson": {
+        "edit": {
+          "label": "Vybrané služby (právnická osoba)",
+          "description": "Max. 3. Zobrazujú sa nad zoznamom, keď nie je použitý filter ani vyhľadávanie.",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "pinnedServicesLegalPerson",
+          "searchable": false,
+          "sortable": false
+        }
+      },
       "createdAt": {
         "edit": {
           "label": "createdAt",
@@ -126,6 +154,18 @@
           },
           {
             "name": "servicesLegalPerson",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "pinnedServices",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "pinnedServicesLegalPerson",
             "size": 12
           }
         ]

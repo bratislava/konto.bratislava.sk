@@ -924,6 +924,7 @@
           "card.pictogram",
           "card.color",
           "description",
+          "searchKeywords",
           "buttonText",
           "form",
           "formButtonLabel",
@@ -975,6 +976,7 @@
           "card.pictogram",
           "card.color",
           "description",
+          "searchKeywords",
           "buttonText",
           "form",
           "formButtonLabel",
@@ -1008,6 +1010,7 @@
           "card.pictogram",
           "card.color",
           "description",
+          "searchKeywords",
           "buttonText",
           "form",
           "formButtonLabel",
@@ -1032,7 +1035,13 @@
       "properties": {
         "fields": [
           "services",
-          "servicesLegalPerson"
+          "servicesLegalPerson",
+          "pinnedServices.service",
+          "pinnedServices.highlightText",
+          "pinnedServices.highlightVariant",
+          "pinnedServicesLegalPerson.service",
+          "pinnedServicesLegalPerson.highlightText",
+          "pinnedServicesLegalPerson.highlightVariant"
         ]
       },
       "conditions": [],
@@ -1064,7 +1073,13 @@
       "properties": {
         "fields": [
           "services",
-          "servicesLegalPerson"
+          "servicesLegalPerson",
+          "pinnedServices.service",
+          "pinnedServices.highlightText",
+          "pinnedServices.highlightVariant",
+          "pinnedServicesLegalPerson.service",
+          "pinnedServicesLegalPerson.highlightText",
+          "pinnedServicesLegalPerson.highlightVariant"
         ]
       },
       "conditions": [],
@@ -1078,7 +1093,13 @@
       "properties": {
         "fields": [
           "services",
-          "servicesLegalPerson"
+          "servicesLegalPerson",
+          "pinnedServices.service",
+          "pinnedServices.highlightText",
+          "pinnedServices.highlightVariant",
+          "pinnedServicesLegalPerson.service",
+          "pinnedServicesLegalPerson.highlightText",
+          "pinnedServicesLegalPerson.highlightVariant"
         ]
       },
       "conditions": [],

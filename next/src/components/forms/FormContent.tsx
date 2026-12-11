@@ -1,4 +1,4 @@
-import { defaultUiSchema, getBaFormDefaults } from 'forms-shared/form-utils/formDefaults'
+import { defaultUiSchema, getBaFormDefaults } from '@konto-shared/forms/form-utils/formDefaults'
 import { useIsomorphicLayoutEffect } from 'usehooks-ts'
 
 import FormControls from '@/src/components/forms/FormControls'

@@ -4,7 +4,7 @@ import {
   isErrorFileStatusType,
   isScanFileStatusType,
   isUploadFileStatusType,
-} from 'forms-shared/form-files/fileStatus'
+} from '@konto-shared/forms/form-files/fileStatus'
 import React, { useMemo } from 'react'
 
 import Icon from '@/src/components/icon-components/Icon'

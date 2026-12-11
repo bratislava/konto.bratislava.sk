@@ -3,29 +3,29 @@ import {
   ErrorFactoryService,
   LineLoggerService,
 } from '@bratislava/log-nest'
-import { Injectable } from '@nestjs/common'
-import type { GenericObjectType } from '@rjsf/utils' with {
-  'resolution-mode': 'import',
-}
 import {
   FormDefinitionEmail,
   FormDefinitionType,
   isFormDefinitionWithReplyToAndExtractEmail,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import {
   extractEmailFormAddress,
   extractEmailFormEmail,
   extractEmailFormName,
   extractFormSubjectPlain,
   extractFormSubjectTechnical,
-} from 'forms-shared/form-utils/formDataExtractors'
-import { baOmitExtraData } from 'forms-shared/form-utils/omitExtraData'
+} from '@konto-shared/forms/form-utils/formDataExtractors'
+import { baOmitExtraData } from '@konto-shared/forms/form-utils/omitExtraData'
 import {
   FileIdInfoMap,
   renderSummaryEmail,
-} from 'forms-shared/summary-email/renderSummaryEmail'
-import { ClusterEnv } from 'konto-shared/env'
+} from '@konto-shared/forms/summary-email/renderSummaryEmail'
+import { ClusterEnv } from '@konto-shared/utils/env'
+import { Injectable } from '@nestjs/common'
+import type { GenericObjectType } from '@rjsf/utils' with {
+  'resolution-mode': 'import',
+}
 
 import BaConfigService from '../../config/ba-config.service'
 import ConvertService from '../../convert/convert.service'

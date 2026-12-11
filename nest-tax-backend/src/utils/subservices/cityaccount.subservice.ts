@@ -1,7 +1,7 @@
 import { ErrorEnum, ErrorFactoryService } from '@bratislava/log-nest'
+import { addSlashToBirthNumber } from '@konto-shared/utils/birth-number'
 import { HttpStatus, Injectable, Logger } from '@nestjs/common'
 import { isAxiosError } from 'axios'
-import { addSlashToBirthNumber } from 'konto-shared/birth-number'
 import { ResponseUserByBirthNumberDto } from 'openapi-clients/city-account'
 
 import ClientsService from '../../clients/clients.service'

@@ -3,8 +3,8 @@ import {
   ErrorFactoryService,
   LineLoggerService,
 } from '@bratislava/log-nest'
+import { addSlashToBirthNumber } from '@konto-shared/utils/birth-number'
 import { Injectable } from '@nestjs/common'
-import { addSlashToBirthNumber } from 'konto-shared/birth-number'
 
 import { BloomreachService } from '../bloomreach/bloomreach.service'
 import { TaxType } from '../generated/prisma/client'

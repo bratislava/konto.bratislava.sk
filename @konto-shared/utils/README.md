@@ -1,11 +1,11 @@
-# konto-shared
+# @konto-shared/utils
 
 Utils shared by the konto services, so that each lives in one place instead of a copy per
-service. Each file in `src` is a module: import it by its path, e.g. `konto-shared/env`, so a
-service only loads what it uses.
+service. Each file in `src` is a module: import it by its path, e.g. `@konto-shared/utils/env`,
+so a service only loads what it uses.
 
 Run `pnpm run build` after a change: the services use the built `dist`. Their Docker images copy
-it, see `COPY ... /app/konto-shared/dist` in their Dockerfiles.
+it, see `COPY ... /app/@konto-shared/utils/dist` in their Dockerfiles.
 
 ## Dependencies
 

@@ -1,4 +1,4 @@
-import { InputWidthFraction, InputWidthType } from 'forms-shared/generator/uiOptionsTypes'
+import { InputWidthFraction, InputWidthType } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { CSSProperties } from 'react'
 
 /**

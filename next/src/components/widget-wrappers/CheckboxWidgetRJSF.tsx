@@ -1,4 +1,4 @@
-import { CheckboxUiOptions } from 'forms-shared/generator/uiOptionsTypes'
+import { CheckboxUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 
 import Checkbox from '@/src/components/fields/Checkbox'
 import CheckboxGroup from '@/src/components/fields/CheckboxGroup'

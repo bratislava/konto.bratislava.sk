@@ -1,7 +1,7 @@
 import path from 'node:path'
 
+import { GenerateTaxPdfPayload } from '@konto-shared/forms/tax-form/generateTaxPdf'
 import { Injectable, OnModuleDestroy } from '@nestjs/common'
-import { GenerateTaxPdfPayload } from 'forms-shared/tax-form/generateTaxPdf'
 import Piscina from 'piscina'
 
 @Injectable()

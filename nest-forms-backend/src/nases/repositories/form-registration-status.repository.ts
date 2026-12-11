@@ -1,5 +1,5 @@
+import { FormDefinitionSlovenskoSk } from '@konto-shared/forms/definitions/formDefinitionTypes'
 import { Injectable } from '@nestjs/common'
-import { FormDefinitionSlovenskoSk } from 'forms-shared/definitions/formDefinitionTypes'
 
 import PrismaService from '../../prisma/prisma.service'
 

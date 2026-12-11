@@ -1,4 +1,4 @@
-import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
+import { formDefinitions } from '@konto-shared/forms/definitions/formDefinitions'
 
 import FormsIframeTestPage, {
   FormsIframeTestPageProps,

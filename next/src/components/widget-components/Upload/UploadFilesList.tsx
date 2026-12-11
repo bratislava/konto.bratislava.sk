@@ -1,5 +1,5 @@
 import { Typography } from '@bratislava/component-library'
-import { FileInfo } from 'forms-shared/form-files/fileStatus'
+import { FileInfo } from '@konto-shared/forms/form-files/fileStatus'
 import { useTranslation } from 'next-i18next/pages'
 
 import UploadFileCard from '@/src/components/widget-components/Upload/UploadFileCard'

@@ -7,7 +7,7 @@ import {
   EnvString,
   EnvUrl,
   NodeEnv,
-} from 'konto-shared/env'
+} from '@konto-shared/utils/env'
 
 /**
  * Verification of signed forms by the Slovensko.sk CEP service (`POST /api/cep/verify`).

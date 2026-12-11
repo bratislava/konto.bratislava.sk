@@ -1,5 +1,5 @@
 import { Typography } from '@bratislava/component-library'
-import { getSummaryJsonBrowser } from 'forms-shared/summary-json/getSummaryJsonBrowser'
+import { getSummaryJsonBrowser } from '@konto-shared/forms/summary-json/getSummaryJsonBrowser'
 import {
   SummaryArrayComponentProps,
   SummaryArrayItemComponentProps,
@@ -9,7 +9,7 @@ import {
   SummaryRenderer,
   SummaryStepComponentProps,
   SummaryStringValueComponentProps,
-} from 'forms-shared/summary-renderer/SummaryRenderer'
+} from '@konto-shared/forms/summary-renderer/SummaryRenderer'
 import { useTranslation } from 'next-i18next/pages'
 import { useMemo } from 'react'
 import { useIsSSR } from 'react-aria/SSRProvider'

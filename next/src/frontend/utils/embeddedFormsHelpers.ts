@@ -1,4 +1,4 @@
-import { FormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
+import { FormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
 import { GetServerSidePropsContext } from 'next/types'
 
 import { environment } from '@/src/environment'

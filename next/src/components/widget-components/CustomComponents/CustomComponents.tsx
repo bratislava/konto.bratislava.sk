@@ -1,5 +1,5 @@
 import { Button, Typography } from '@bratislava/component-library'
-import { CustomComponentType } from 'forms-shared/generator/uiOptionsTypes'
+import { CustomComponentType } from '@konto-shared/forms/generator/uiOptionsTypes'
 
 import Markdown from '@/src/components/formatting/Markdown'
 import FormCalculator from '@/src/components/segments/FormCalculator/FormCalculator'

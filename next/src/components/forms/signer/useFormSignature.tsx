@@ -1,11 +1,11 @@
-import { GenericObjectType } from '@rjsf/utils'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { isAxiosError } from 'axios'
 import {
   createFormSignature,
   FormSignature,
   verifyFormSignature,
-} from 'forms-shared/signer/signature'
+} from '@konto-shared/forms/signer/signature'
+import { GenericObjectType } from '@rjsf/utils'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { isAxiosError } from 'axios'
 import isEqual from 'lodash/isEqual'
 import { useTranslation } from 'next-i18next/pages'
 import {

@@ -1,5 +1,5 @@
 {
-  "name": "forms-shared",
+  "name": "@konto-shared/forms",
   "version": "1.0.0",
   "license": "EUPL-1.2",
   "type": "module",
@@ -111,6 +111,6 @@
     "playwright": "catalog:"
   },
   "volta": {
-    "extends": "../package.json"
+    "extends": "../../package.json"
   }
 }

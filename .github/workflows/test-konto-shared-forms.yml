@@ -55,7 +55,7 @@ jobs:
         with:
           source: .
           files: ${{ env.BAKE_FILES }}
-          targets: forms-shared-test
+          targets: konto-shared-forms-test
         env:
           CACHE_FROM: ${{ fromJSON(steps.config.outputs.cache).main.from }}
           CACHE_TO: ${{ fromJSON(steps.config.outputs.cache).main.to }}

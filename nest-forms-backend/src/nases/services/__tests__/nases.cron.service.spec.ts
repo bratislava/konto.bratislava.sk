@@ -1,12 +1,12 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { Test, TestingModule } from '@nestjs/testing'
-import { AxiosError } from 'axios'
 import {
   FormDefinition,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { ClusterEnv } from 'konto-shared/env'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { ClusterEnv } from '@konto-shared/utils/env'
+import { Test, TestingModule } from '@nestjs/testing'
+import { AxiosError } from 'axios'
 import type { Mocked } from 'vitest'
 
 import {
@@ -26,7 +26,7 @@ import {
 import FormRegistrationStatusRepository from '../../repositories/form-registration-status.repository'
 import NasesCronService from '../nases.cron.service'
 
-vi.mock('forms-shared/definitions/formDefinitions', () => ({
+vi.mock('@konto-shared/forms/definitions/formDefinitions', () => ({
   formDefinitions: [
     createTestFormDefinitionSlovenskoSkGeneric({
       pospID: 'test.form.definition.1',
@@ -119,7 +119,7 @@ describe('NasesCronService', () => {
 
       // Store original mock for restoration
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       originalFormDefinitions = [...formDefinitionsModule.formDefinitions]
@@ -128,7 +128,7 @@ describe('NasesCronService', () => {
     afterEach(async () => {
       // Restore original mock after each test
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       formDefinitionsModule.formDefinitions = originalFormDefinitions
@@ -280,7 +280,7 @@ describe('NasesCronService', () => {
       } as FormDefinition
 
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       const extendedMockFormDefinitions = [
@@ -323,7 +323,7 @@ describe('NasesCronService', () => {
       } as FormDefinition
 
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       const extendedMockFormDefinitions = [
@@ -391,7 +391,7 @@ describe('NasesCronService', () => {
       } as FormDefinition
 
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       formDefinitionsModule.formDefinitions = [
@@ -427,7 +427,7 @@ describe('NasesCronService', () => {
       } as FormDefinition
 
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       formDefinitionsModule.formDefinitions = [disabledForm]
@@ -455,7 +455,7 @@ describe('NasesCronService', () => {
       } as FormDefinition
 
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       formDefinitionsModule.formDefinitions = [disabledForm]
@@ -491,7 +491,7 @@ describe('NasesCronService', () => {
       } as FormDefinition
 
       const formDefinitionsModule =
-        (await import('forms-shared/definitions/formDefinitions')) as {
+        (await import('@konto-shared/forms/definitions/formDefinitions')) as {
           formDefinitions: FormDefinition[]
         }
       formDefinitionsModule.formDefinitions = [disabledForm]

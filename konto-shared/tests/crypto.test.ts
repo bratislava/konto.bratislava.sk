@@ -1,4 +1,6 @@
-import { timingSafeStringEqual } from '../crypto'
+import { describe, expect, it } from 'vitest'
+
+import { timingSafeStringEqual } from '../src/crypto'
 
 /**
  * Timing-safe secret comparison (OWASP recommendation)

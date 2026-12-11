@@ -1,11 +1,11 @@
 import { ErrorEnum, ErrorFactoryService } from '@bratislava/log-nest'
 import { HttpStatus, Injectable, Logger } from '@nestjs/common'
 import { isAxiosError } from 'axios'
+import { addSlashToBirthNumber } from 'konto-shared/birth-number'
 import { ResponseUserByBirthNumberDto } from 'openapi-clients/city-account'
 
 import ClientsService from '../../clients/clients.service'
 import BaConfigService from '../../config/ba-config.service'
-import { addSlashToBirthNumber } from '../functions/birthNumber'
 
 @Injectable()
 export class CityAccountSubservice {
@@ -97,7 +97,9 @@ export class CityAccountSubservice {
 
       return Object.fromEntries(
         Object.entries(userDataResult.data.users).map(([birthNumber, user]) => [
-          addSlashToBirthNumber(birthNumber, { externalId: user.externalId }),
+          addSlashToBirthNumber(birthNumber, this.errorFactoryService, {
+            externalId: user.externalId,
+          }),
           user,
         ]),
       )
@@ -156,7 +158,10 @@ export class CityAccountSubservice {
           },
         )
       const birthNumbers = requestResult.data.birthNumbers.map((bn, index) =>
-        addSlashToBirthNumber(bn, { since: since.toISOString(), index }),
+        addSlashToBirthNumber(bn, this.errorFactoryService, {
+          since: since.toISOString(),
+          index,
+        }),
       )
       return { birthNumbers, nextSince: new Date(requestResult.data.nextSince) }
     } catch (error) {

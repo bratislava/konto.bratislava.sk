@@ -2,8 +2,9 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { parse } from 'dotenv'
+import { validateEnvironmentVariables } from 'konto-shared/env'
 
-import validateEnvironmentVariables from '../environment-variables.validate'
+import EnvironmentVariables from '../environment-variables'
 
 // Loaded from the repo's .env.spec fixture, so this test doubles as a check that the
 // fixture itself (used by e2e tests) stays in sync with EnvironmentVariables.
@@ -11,20 +12,24 @@ const VALID_ENV = parse(readFileSync(resolve(__dirname, '../../../.env.spec')))
 
 describe('validateEnvironmentVariables', () => {
   it('validates the .env.spec fixture without throwing', () => {
-    expect(() => validateEnvironmentVariables(VALID_ENV)).not.toThrow()
+    expect(() => validateEnvironmentVariables(EnvironmentVariables, VALID_ENV)).not.toThrow()
   })
 
   it('throws when a required field is missing', () => {
     const withoutDatabaseUrl = { ...VALID_ENV, DATABASE_URL: undefined }
-    expect(() => validateEnvironmentVariables(withoutDatabaseUrl)).toThrow()
+    expect(() => validateEnvironmentVariables(EnvironmentVariables, withoutDatabaseUrl)).toThrow()
   })
 
   it('still rejects an empty string for a required numeric field', () => {
-    expect(() => validateEnvironmentVariables({ ...VALID_ENV, DB_CONCURRENCY: '' })).toThrow()
+    expect(() =>
+      validateEnvironmentVariables(EnvironmentVariables, { ...VALID_ENV, DB_CONCURRENCY: '' })
+    ).toThrow()
   })
 
   it('still rejects an unparseable value for a required boolean field', () => {
-    expect(() => validateEnvironmentVariables({ ...VALID_ENV, REQUIRE_HTTPS: '1' })).toThrow()
+    expect(() =>
+      validateEnvironmentVariables(EnvironmentVariables, { ...VALID_ENV, REQUIRE_HTTPS: '1' })
+    ).toThrow()
   })
 
   /**
@@ -35,7 +40,7 @@ describe('validateEnvironmentVariables', () => {
    */
   describe('OAUTH2_CLIENTS', () => {
     it('parses OAUTH2_CLIENT_LIST into a trimmed string array', () => {
-      const config = validateEnvironmentVariables({
+      const config = validateEnvironmentVariables(EnvironmentVariables, {
         ...VALID_ENV,
         OAUTH2_CLIENT_LIST: 'DPB, PAAS_MPA',
       })
@@ -43,11 +48,13 @@ describe('validateEnvironmentVariables', () => {
     })
 
     it('rejects an empty OAUTH2_CLIENT_LIST', () => {
-      expect(() => validateEnvironmentVariables({ ...VALID_ENV, OAUTH2_CLIENT_LIST: '' })).toThrow()
+      expect(() =>
+        validateEnvironmentVariables(EnvironmentVariables, { ...VALID_ENV, OAUTH2_CLIENT_LIST: '' })
+      ).toThrow()
     })
 
     it('parses a valid client configuration for every well-known and listed client', () => {
-      const config = validateEnvironmentVariables(VALID_ENV)
+      const config = validateEnvironmentVariables(EnvironmentVariables, VALID_ENV)
       expect(config.OAUTH2_CLIENTS).toEqual(
         expect.arrayContaining([
           expect.objectContaining({ id: 'dpb-client-id', name: 'DPB' }),
@@ -58,16 +65,16 @@ describe('validateEnvironmentVariables', () => {
 
     it('throws when a well-known client is missing CLIENT_ID', () => {
       const withoutClientId = { ...VALID_ENV, OAUTH2_DPB_CLIENT_ID: undefined }
-      expect(() => validateEnvironmentVariables(withoutClientId)).toThrow()
+      expect(() => validateEnvironmentVariables(EnvironmentVariables, withoutClientId)).toThrow()
     })
 
     it('throws when a client is missing ALLOWED_URIS', () => {
       const withoutUris = { ...VALID_ENV, OAUTH2_PAAS_MPA_ALLOWED_URIS: undefined }
-      expect(() => validateEnvironmentVariables(withoutUris)).toThrow()
+      expect(() => validateEnvironmentVariables(EnvironmentVariables, withoutUris)).toThrow()
     })
 
     it('allows a public client with no configured secret', () => {
-      const config = validateEnvironmentVariables(VALID_ENV)
+      const config = validateEnvironmentVariables(EnvironmentVariables, VALID_ENV)
       const paasMpa = config.OAUTH2_CLIENTS.find((client) => client.name === 'PAAS_MPA')
       expect(paasMpa?.secret).toBeUndefined()
     })
@@ -79,7 +86,7 @@ describe('validateEnvironmentVariables', () => {
         OAUTH2_CUSTOM_CLIENT_ID: 'custom-id',
         OAUTH2_CUSTOM_ALLOWED_URIS: 'https://custom.example.com/cb',
       }
-      const config = validateEnvironmentVariables(withExtraClient)
+      const config = validateEnvironmentVariables(EnvironmentVariables, withExtraClient)
       expect(config.OAUTH2_CLIENTS).toEqual(
         expect.arrayContaining([expect.objectContaining({ id: 'custom-id', name: 'CUSTOM' })])
       )

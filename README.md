@@ -45,6 +45,8 @@ Each sub-project contains a README which should get you up and running. More doc
 
 📟 `/forms-shared` Shared components and utils for frontend and backend
 
+📦 `/konto-shared` Utils shared by the services (env validation, secret comparison, birth numbers), imported per module, e.g. `konto-shared/env`
+
 🗄️ `/nest-city-account` Service which is handling user related logic for konto
 
 🗄️ `/nest-clamav-scanner` This service is responsible for handling files which were sent to the clamav scanner.

@@ -5,7 +5,7 @@ import {
   EnvPort,
   EnvString,
   EnvUrl,
-} from './environment-decorators'
+} from 'konto-shared/env'
 
 export enum NodeEnv {
   Development = 'development',

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { Request } from 'express'
+import { timingSafeStringEqual } from 'konto-shared/crypto'
 
-import { timingSafeStringEqual } from '../../utils/crypto'
 import { OAuth2AuthorizationErrorCode, OAuth2TokenErrorCode } from '../oauth2.error.enum'
 import { OAuth2ErrorThrower } from '../oauth2-error.thrower'
 import { OAuth2Client, OAuth2ClientSubservice } from './oauth2-client.subservice'

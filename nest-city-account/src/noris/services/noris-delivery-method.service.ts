@@ -1,9 +1,9 @@
 import { ErrorEnum, ErrorFactoryService } from '@bratislava/log-nest'
 import { Injectable } from '@nestjs/common'
+import { addSlashToBirthNumber } from 'konto-shared/birth-number'
 import * as mssql from 'mssql'
 
 import { Prisma } from '../../generated/prisma/client'
-import { addSlashToBirthNumber } from '../../utils/functions/birthNumber'
 import { DeliveryMethod, IsInCityAccount, UpdateNorisDeliveryMethods } from '../types/noris.enums'
 import {
   NorisDeliveryMethodsUpdateResultSchema,
@@ -154,7 +154,7 @@ export class NorisDeliveryMethodService {
       }
 
       deliveryGroups[methodInfo.deliveryMethod].push({
-        birthNumber: addSlashToBirthNumber(birthNumber),
+        birthNumber: addSlashToBirthNumber(birthNumber, this.errorFactoryService),
         date: methodInfo.deliveryMethod === DeliveryMethod.CITY_ACCOUNT ? methodInfo.date : null,
       })
     })
@@ -197,7 +197,7 @@ export class NorisDeliveryMethodService {
   async removeDeliveryMethodsFromNoris(birthNumber: string): Promise<void> {
     await this.updateDeliveryMethodsInNoris([
       {
-        birthNumbers: [addSlashToBirthNumber(birthNumber)],
+        birthNumbers: [addSlashToBirthNumber(birthNumber, this.errorFactoryService)],
         inCityAccount: IsInCityAccount.NO,
         deliveryMethod: null,
         date: null,

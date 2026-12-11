@@ -4,6 +4,7 @@ import {
   LineLoggerService,
 } from '@bratislava/log-nest'
 import { Injectable } from '@nestjs/common'
+import { addSlashToBirthNumber } from 'konto-shared/birth-number'
 
 import { BloomreachService } from '../bloomreach/bloomreach.service'
 import { TaxType } from '../generated/prisma/client'
@@ -12,7 +13,6 @@ import { NorisService } from '../noris/noris.service'
 import { NorisTaxPayment } from '../noris/types/noris.types'
 import { PrismaService } from '../prisma/prisma.service'
 import { getTaxDefinitionByType } from '../tax-definitions/getTaxDefinitionByType'
-import { addSlashToBirthNumber } from '../utils/functions/birthNumber'
 import { CityAccountSubservice } from '../utils/subservices/cityaccount.subservice'
 import {
   DateRangeDto,
@@ -156,11 +156,15 @@ export class AdminService {
     taxType,
     order,
   }: RequestAdminDeleteTaxDto): Promise<void> {
-    const birthNumberWithSlash = addSlashToBirthNumber(birthNumber, {
-      year,
-      taxType,
-      order,
-    })
+    const birthNumberWithSlash = addSlashToBirthNumber(
+      birthNumber,
+      this.errorFactoryService,
+      {
+        year,
+        taxType,
+        order,
+      },
+    )
     const taxPayer = await this.prismaService.taxPayer.findUnique({
       where: {
         birthNumber: birthNumberWithSlash,

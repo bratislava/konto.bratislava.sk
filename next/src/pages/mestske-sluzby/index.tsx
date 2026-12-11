@@ -5,7 +5,7 @@ import { strapiClient } from '@/src/clients/graphql-strapi'
 import {
   GeneralQuery,
   MunicipalServiceListItemEntityFragment,
-  MunicipalServicePinFragment,
+  PinnedMunicipalServiceFragment,
 } from '@/src/clients/graphql-strapi/api'
 import PageLayout from '@/src/components/layouts/PageLayout'
 import { GeneralContextProvider } from '@/src/components/logic/GeneralContextProvider'
@@ -28,7 +28,7 @@ const sortServicesByTitle = (services: MunicipalServiceListItemEntityFragment[])
   services.toSorted((a, b) => collator.compare(a.title, b.title))
 
 // Pins whose service was deleted have no service
-const filterPinsWithService = (pins: (MunicipalServicePinFragment | null)[]) =>
+const filterPinsWithService = (pins: (PinnedMunicipalServiceFragment | null)[]) =>
   pins.filter(isDefined).filter((pin) => isDefined(pin.service))
 
 const extractAndSortCategories = (services: MunicipalServiceListItemEntityFragment[]) => {

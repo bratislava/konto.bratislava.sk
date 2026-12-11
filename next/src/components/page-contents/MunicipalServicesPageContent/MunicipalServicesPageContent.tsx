@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'next-i18next/pages'
 import {
   MunicipalServiceCategoryEntityFragment,
   MunicipalServiceListItemEntityFragment,
-  MunicipalServicePinFragment,
+  PinnedMunicipalServiceFragment,
 } from '@/src/clients/graphql-strapi/api'
 import SearchField from '@/src/components/fields/SearchField'
 import SectionContainer from '@/src/components/layouts/SectionContainer'
@@ -29,10 +29,10 @@ import { ROUTES } from '@/src/utils/routes'
 export type MunicipalServicesPageContentProps = {
   services: MunicipalServiceListItemEntityFragment[]
   categories: MunicipalServiceCategoryEntityFragment[]
-  pinnedServices: MunicipalServicePinFragment[]
+  pinnedServices: PinnedMunicipalServiceFragment[]
   servicesLegalPerson: MunicipalServiceListItemEntityFragment[]
   categoriesLegalPerson: MunicipalServiceCategoryEntityFragment[]
-  pinnedServicesLegalPerson: MunicipalServicePinFragment[]
+  pinnedServicesLegalPerson: PinnedMunicipalServiceFragment[]
 }
 
 const SERVICES_PER_PAGE = 10
@@ -89,8 +89,9 @@ const MunicipalServicesPageContent = ({
   const pins = pinsByPersonType.filter(
     (
       pin,
-    ): pin is MunicipalServicePinFragment & { service: MunicipalServiceListItemEntityFragment } =>
-      isDefined(pin.service),
+    ): pin is PinnedMunicipalServiceFragment & {
+      service: MunicipalServiceListItemEntityFragment
+    } => isDefined(pin.service),
   )
   const showPins = !isFiltering && pins.length > 0
 

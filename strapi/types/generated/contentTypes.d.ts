@@ -817,7 +817,6 @@ export interface ApiMunicipalServiceMunicipalService extends Struct.CollectionTy
     pageHeaderText: Schema.Attribute.Text
     publishedAt: Schema.Attribute.DateTime
     searchKeywords: Schema.Attribute.Text
-    searchKeywords: Schema.Attribute.Text
     sections: Schema.Attribute.DynamicZone<
       [
         'sections.richtext',

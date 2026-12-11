@@ -2,7 +2,7 @@ import { Typography } from '@bratislava/component-library'
 import { useTranslation } from 'next-i18next/pages'
 
 import {
-  Enum_Componentblocksmunicipalservicepin_Highlightvariant,
+  Enum_Componentblockspinnedmunicipalservice_Highlightvariant,
   MunicipalServiceListItemEntityFragment,
 } from '@/src/clients/graphql-strapi/api'
 import Icon from '@/src/components/icon-components/Icon'
@@ -15,7 +15,7 @@ import { ROUTES } from '@/src/utils/routes'
 
 export type MunicipalServiceListItemHighlight = {
   text: string
-  variant: Enum_Componentblocksmunicipalservicepin_Highlightvariant
+  variant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
 }
 
 type Props = {

@@ -48,7 +48,7 @@ export enum Enum_Componentblocksmunicipalservicecard_Pictogram {
   Zoo = 'zoo',
 }
 
-export enum Enum_Componentblocksmunicipalservicepin_Highlightvariant {
+export enum Enum_Componentblockspinnedmunicipalservice_Highlightvariant {
   Default = 'default',
   Error = 'error',
   Success = 'success',
@@ -779,10 +779,10 @@ export type MunicipalServiceListItemEntityFragment = {
   > | null
 }
 
-export type MunicipalServicePinFragment = {
+export type PinnedMunicipalServiceFragment = {
   id: string
   highlightText: string | null
-  highlightVariant: Enum_Componentblocksmunicipalservicepin_Highlightvariant
+  highlightVariant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
   service: {
     searchKeywords: string | null
     description: string
@@ -1099,7 +1099,7 @@ export type MunicipalServicesPageQuery = {
     pinnedServices: Array<{
       id: string
       highlightText: string | null
-      highlightVariant: Enum_Componentblocksmunicipalservicepin_Highlightvariant
+      highlightVariant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
       service: {
         searchKeywords: string | null
         description: string
@@ -1133,7 +1133,7 @@ export type MunicipalServicesPageQuery = {
     pinnedServicesLegalPerson: Array<{
       id: string
       highlightText: string | null
-      highlightVariant: Enum_Componentblocksmunicipalservicepin_Highlightvariant
+      highlightVariant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
       service: {
         searchKeywords: string | null
         description: string
@@ -1541,8 +1541,8 @@ export const MunicipalServiceListItemEntityFragmentDoc = gql`
     }
   }
 `
-export const MunicipalServicePinFragmentDoc = gql`
-  fragment MunicipalServicePin on ComponentBlocksMunicipalServicePin {
+export const PinnedMunicipalServiceFragmentDoc = gql`
+  fragment PinnedMunicipalService on ComponentBlocksPinnedMunicipalService {
     id
     highlightText
     highlightVariant
@@ -1909,10 +1909,10 @@ export const MunicipalServicesPageDocument = gql`
         ...MunicipalServiceListItemEntity
       }
       pinnedServices {
-        ...MunicipalServicePin
+        ...PinnedMunicipalService
       }
       pinnedServicesLegalPerson {
-        ...MunicipalServicePin
+        ...PinnedMunicipalService
       }
     }
   }
@@ -1923,7 +1923,7 @@ export const MunicipalServicesPageDocument = gql`
   ${FormTemporarilyDisabledFragmentDoc}
   ${MunicipalServiceTagEntityFragmentDoc}
   ${MunicipalServiceCategoryEntityFragmentDoc}
-  ${MunicipalServicePinFragmentDoc}
+  ${PinnedMunicipalServiceFragmentDoc}
 `
 
 export type SdkFunctionWrapper = <T>(

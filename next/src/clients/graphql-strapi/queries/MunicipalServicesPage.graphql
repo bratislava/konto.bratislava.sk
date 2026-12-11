@@ -7,10 +7,10 @@ query MunicipalServicesPage {
       ...MunicipalServiceListItemEntity
     }
     pinnedServices {
-      ...MunicipalServicePin
+      ...PinnedMunicipalService
     }
     pinnedServicesLegalPerson {
-      ...MunicipalServicePin
+      ...PinnedMunicipalService
     }
   }
 }

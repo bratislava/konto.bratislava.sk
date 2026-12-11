@@ -1,7 +1,7 @@
 import { CanActivate, ForbiddenException, Injectable } from '@nestjs/common'
+import { ClusterEnv } from 'konto-shared/env'
 
 import BaConfigService from '../../config/ba-config.service'
-import { ClusterEnv } from '../../config/environment-variables'
 
 @Injectable()
 export class NotProductionGuard implements CanActivate {

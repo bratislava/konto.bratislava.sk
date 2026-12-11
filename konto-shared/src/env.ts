@@ -15,6 +15,18 @@ import {
   validateSync,
 } from 'class-validator'
 
+export enum NodeEnv {
+  Development = 'development',
+  Production = 'production',
+  Test = 'test',
+}
+
+export enum ClusterEnv {
+  Dev = 'dev',
+  Staging = 'staging',
+  Production = 'production',
+}
+
 /**
  * `process.env` cannot distinguish "unset" from "set to nothing": `FOO=` and a
  * missing `FOO` mean the same thing to whoever wrote the env file, but arrive

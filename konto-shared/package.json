@@ -24,17 +24,17 @@
   },
   "sideEffects": false,
   "dependencies": {
+    "@bratislava/log-nest": "catalog:",
+    "@nestjs/common": "catalog:",
     "class-transformer": "catalog:",
     "class-validator": "catalog:"
   },
   "devDependencies": {
-    "@bratislava/log-nest": "2.2.0",
-    "@nestjs/common": "12.3.2",
     "@types/node": "catalog:",
     "prettier": "3.10.1",
     "tsdown": "0.23.7",
     "typescript": "7.0.2",
-    "vitest": "5.1.1"
+    "vitest": "5.0.5"
   },
   "volta": {
     "extends": "../package.json"

@@ -1,6 +1,7 @@
 import { LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
 import { Test, TestingModule } from '@nestjs/testing'
+import * as sharedCrypto from 'konto-shared/crypto'
 import type { Mock } from 'vitest'
 
 import { oauth2DataFactory } from '../__tests__/factories/oauth2Data.factory'
@@ -24,6 +25,9 @@ import { OAuth2ValidationSubservice } from './subservices/oauth2-validation.subs
 vi.mock('../utils/crypto', () => ({
   encryptData: vi.fn((data: string) => `enc:${data}`),
   decryptData: vi.fn((data: string) => data.replace('enc:', '')),
+}))
+
+vi.mock('konto-shared/crypto', () => ({
   timingSafeStringEqual: vi.fn(),
 }))
 
@@ -47,8 +51,8 @@ describe('OAuth2Service', () => {
     // default behaviour so a `mockImplementation` override in one test cannot leak into the next.
     ;(crypto.encryptData as Mock).mockImplementation((data: string) => `enc:${data}`)
     ;(crypto.decryptData as Mock).mockImplementation((data: string) => data.replace('enc:', ''))
-    ;(crypto.timingSafeStringEqual as Mock).mockImplementation(
-      (await vi.importActual<typeof import('../utils/crypto')>('../utils/crypto'))
+    ;(sharedCrypto.timingSafeStringEqual as Mock).mockImplementation(
+      (await vi.importActual<typeof import('konto-shared/crypto')>('konto-shared/crypto'))
         .timingSafeStringEqual
     )
     ;(tokenSerialization.serializeTokenData as Mock).mockImplementation(
@@ -784,7 +788,7 @@ describe('OAuth2Service', () => {
       //   SHA256("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk") base64url = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
       const verifier = 'dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'
       const expectedChallenge = 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM' // = SHA256(verifier)
-      ;(crypto.timingSafeStringEqual as Mock).mockReturnValue(true)
+      ;(sharedCrypto.timingSafeStringEqual as Mock).mockReturnValue(true)
 
       await service.token({
         grant_type: 'authorization_code',
@@ -794,14 +798,14 @@ describe('OAuth2Service', () => {
       })
 
       // The stored challenge and the freshly computed hash are identical for the test vector.
-      expect(crypto.timingSafeStringEqual).toHaveBeenCalledWith(
+      expect(sharedCrypto.timingSafeStringEqual).toHaveBeenCalledWith(
         expectedChallenge,
         expectedChallenge
       )
     })
 
     it('should throw INVALID_REQUEST when S256 code_verifier does not match challenge', async () => {
-      ;(crypto.timingSafeStringEqual as Mock).mockReturnValue(false)
+      ;(sharedCrypto.timingSafeStringEqual as Mock).mockReturnValue(false)
 
       await expect(
         service.token({
@@ -827,7 +831,7 @@ describe('OAuth2Service', () => {
         codeChallengeMethod: 'plain',
       }
       vi.mocked(prisma.oAuth2Data.findUnique).mockResolvedValue(plainData)
-      ;(crypto.timingSafeStringEqual as Mock).mockReturnValue(true)
+      ;(sharedCrypto.timingSafeStringEqual as Mock).mockReturnValue(true)
 
       await service.token({
         grant_type: 'authorization_code',
@@ -836,7 +840,7 @@ describe('OAuth2Service', () => {
         code_verifier: 'plain-challenge-value',
       })
 
-      expect(crypto.timingSafeStringEqual).toHaveBeenCalledWith(
+      expect(sharedCrypto.timingSafeStringEqual).toHaveBeenCalledWith(
         'plain-challenge-value',
         'plain-challenge-value'
       )

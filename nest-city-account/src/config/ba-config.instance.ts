@@ -1,11 +1,13 @@
+import { validateEnvironmentVariables } from 'konto-shared/env'
+
 import BaConfig from './ba-config'
-import validateEnvironmentVariables from './environment-variables.validate'
+import EnvironmentVariables from './environment-variables'
 
 let instance: BaConfig | null = null
 
 export default function getBaConfigInstance(): BaConfig {
   if (!instance) {
-    const validatedEnvVariables = validateEnvironmentVariables(process.env)
+    const validatedEnvVariables = validateEnvironmentVariables(EnvironmentVariables, process.env)
     instance = new BaConfig(validatedEnvVariables)
   }
 

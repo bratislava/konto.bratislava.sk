@@ -1,8 +1,4 @@
 import {
-  OAuth2ClientEnvConfig,
-  parseOAuth2ClientsFromEnv,
-} from '../oauth2/oauth2-client-env.parser'
-import {
   EnvBoolean,
   EnvCustom,
   EnvEnum,
@@ -11,7 +7,12 @@ import {
   EnvString,
   EnvStringList,
   EnvUrl,
-} from './environment-decorators'
+} from 'konto-shared/env'
+
+import {
+  OAuth2ClientEnvConfig,
+  parseOAuth2ClientsFromEnv,
+} from '../oauth2/oauth2-client-env.parser'
 
 export enum NodeEnv {
   Development = 'development',

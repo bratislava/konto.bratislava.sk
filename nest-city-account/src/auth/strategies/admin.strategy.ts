@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import { PassportStrategy } from '@nestjs/passport'
+import { timingSafeStringEqual } from 'konto-shared/crypto'
 import { HeaderAPIKeyStrategy } from 'passport-headerapikey'
 
 import BaConfigService from '../../config/ba-config.service'
-import { timingSafeStringEqual } from '../../utils/crypto'
 
 @Injectable()
 export class AdminStrategy extends PassportStrategy(HeaderAPIKeyStrategy, 'admin-strategy') {

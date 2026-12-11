@@ -1,98 +1,242 @@
 import { Typography } from '@bratislava/component-library'
-import { useTranslation } from 'next-i18next/pages'
+import { Trans, useTranslation } from 'next-i18next/pages'
 
 import {
   MunicipalServiceCategoryEntityFragment,
-  MunicipalServiceEntityFragment,
+  MunicipalServiceListItemEntityFragment,
+  MunicipalServicePinFragment,
 } from '@/src/clients/graphql-strapi/api'
+import SearchField from '@/src/components/fields/SearchField'
 import SectionContainer from '@/src/components/layouts/SectionContainer'
 import {
-  ALL_CATEGORIES_VALUE,
-  useMunicipalServicesFilters,
-} from '@/src/components/page-contents/MunicipalServicesPageContent/useMunicipalServicesFilters'
-import MunicipalServiceCard from '@/src/components/segments/MunicipalServiceCard/MunicipalServiceCard'
-import MunicipalServicesPageHeader from '@/src/components/segments/PageHeader/MunicipalServicesPageHeader'
+  filterMunicipalServices,
+  getCategoryCounts,
+} from '@/src/components/page-contents/MunicipalServicesPageContent/filterMunicipalServices'
+import { useMunicipalServicesFilters } from '@/src/components/page-contents/MunicipalServicesPageContent/useMunicipalServicesFilters'
+import MunicipalServiceListItem from '@/src/components/segments/MunicipalServicesList/MunicipalServiceListItem'
+import MunicipalServicesActiveFilters from '@/src/components/segments/MunicipalServicesList/MunicipalServicesActiveFilters'
+import MunicipalServicesCategoryFacet from '@/src/components/segments/MunicipalServicesList/MunicipalServicesCategoryFacet'
+import MunicipalServicesEmptyState from '@/src/components/segments/MunicipalServicesList/MunicipalServicesEmptyState'
+import MunicipalServicesFilterModal from '@/src/components/segments/MunicipalServicesList/MunicipalServicesFilterModal'
+import MunicipalServicesRowGroup from '@/src/components/segments/MunicipalServicesList/MunicipalServicesRowGroup'
+import PageHeader from '@/src/components/segments/PageHeader/PageHeader'
+import MLink from '@/src/components/simple-components/MLink'
 import Pagination from '@/src/components/simple-components/Pagination/Pagination'
-import { SelectOption } from '@/src/components/widget-components/SelectField/SelectField'
 import { useSsrAuth } from '@/src/frontend/hooks/useSsrAuth'
 import { isDefined } from '@/src/frontend/utils/general'
+import { ROUTES } from '@/src/utils/routes'
 
 export type MunicipalServicesPageContentProps = {
-  services: MunicipalServiceEntityFragment[]
+  services: MunicipalServiceListItemEntityFragment[]
   categories: MunicipalServiceCategoryEntityFragment[]
-  servicesLegalPerson: MunicipalServiceEntityFragment[]
+  pinnedServices: MunicipalServicePinFragment[]
+  servicesLegalPerson: MunicipalServiceListItemEntityFragment[]
   categoriesLegalPerson: MunicipalServiceCategoryEntityFragment[]
+  pinnedServicesLegalPerson: MunicipalServicePinFragment[]
 }
 
-const SERVICES_PER_PAGE = 12
+const SERVICES_PER_PAGE = 10
 
 /**
- * Figma: https://www.figma.com/design/0VrrvwWs7n3T8YFzoHe92X/BK--Dizajn--DEV-?node-id=10974-94617
+ * Figma: https://www.figma.com/design/0VrrvwWs7n3T8YFzoHe92X/BK--Dizajn--DEV-?node-id=19795-23556
  */
 
 const MunicipalServicesPageContent = ({
   services,
   categories,
+  pinnedServices,
   servicesLegalPerson,
   categoriesLegalPerson,
+  pinnedServicesLegalPerson,
 }: MunicipalServicesPageContentProps) => {
   const { t } = useTranslation()
-
-  const { categorySlug, setCategorySlug, currentPage, setCurrentPage } =
-    useMunicipalServicesFilters()
   const { isLegalEntity } = useSsrAuth()
+
+  const {
+    categorySlugs,
+    setCategorySlugs,
+    toggleCategory,
+    search,
+    setSearch,
+    clearAll,
+    currentPage,
+    setCurrentPage,
+  } = useMunicipalServicesFilters()
 
   const servicesByPersonType = isLegalEntity ? servicesLegalPerson : services
   const categoriesByPersonType = isLegalEntity ? categoriesLegalPerson : categories
+  const pinsByPersonType = isLegalEntity ? pinnedServicesLegalPerson : pinnedServices
 
-  const categorySelectOptions: SelectOption[] = [
-    { value: ALL_CATEGORIES_VALUE, label: t('MunicipalServicesPageContent.allCategories') },
-    ...categoriesByPersonType.map((category) => ({
-      value: category.slug,
-      label: category.title,
-    })),
-  ]
+  // Ignores categories from the URL that are not available for the current person type
+  const selectedCategories = categoriesByPersonType.filter((category) =>
+    categorySlugs.includes(category.slug),
+  )
+  const selectedCategorySlugs = selectedCategories.map((category) => category.slug)
 
-  // Falls back to "all categories" if the query param holds a category that is not available for the current person type
-  const selectorValue =
-    categorySelectOptions.find((option) => option.value === categorySlug) ??
-    categorySelectOptions[0]
+  const hasSearch = search.trim().length > 0
+  const isFiltering = hasSearch || selectedCategories.length > 0
 
-  const filteredServices = servicesByPersonType.filter(isDefined).filter((service) => {
-    if (selectorValue.value === ALL_CATEGORIES_VALUE) {
-      return true
-    }
-
-    return service.categories.some(
-      (category) => isDefined(category) && category.slug === selectorValue.value,
-    )
+  const filteredServices = filterMunicipalServices(servicesByPersonType, {
+    search,
+    categorySlugs: selectedCategorySlugs,
   })
+  const categoryCounts = getCategoryCounts(servicesByPersonType, search)
+
+  const pageCount = Math.ceil(filteredServices.length / SERVICES_PER_PAGE)
+  const pageStart = (currentPage - 1) * SERVICES_PER_PAGE
+  const servicesOnPage = filteredServices.slice(pageStart, pageStart + SERVICES_PER_PAGE)
+
+  const pins = pinsByPersonType.filter(
+    (
+      pin,
+    ): pin is MunicipalServicePinFragment & { service: MunicipalServiceListItemEntityFragment } =>
+      isDefined(pin.service),
+  )
+  const showPins = !isFiltering && pins.length > 0
+
+  const facet = (
+    <MunicipalServicesCategoryFacet
+      categories={categoriesByPersonType}
+      counts={categoryCounts}
+      selectedSlugs={selectedCategorySlugs}
+      onChange={setCategorySlugs}
+    />
+  )
 
   return (
     <>
-      <MunicipalServicesPageHeader
-        enumOptions={categorySelectOptions}
-        setSelectorValue={(newSelectorValue) => setCategorySlug(newSelectorValue.value)}
-        selectorValue={selectorValue}
-        title={t('MunicipalServicesPageContent.title')}
-      />
-      <SectionContainer className="w-full pt-4 lg:pt-8">
-        <Typography variant="h2" className="sr-only">
-          {t('MunicipalServicesPageContent.servicesList')}
-        </Typography>
-        <div className="grid grid-cols-1 gap-3 min-[615px]:grid-cols-2 min-[960px]:grid-cols-3 lg:grid-cols-4 lg:gap-8">
-          {filteredServices
-            .slice((currentPage - 1) * SERVICES_PER_PAGE, currentPage * SERVICES_PER_PAGE)
-            .map((service) => (
-              <MunicipalServiceCard key={service.documentId} service={service} />
-            ))}
-        </div>
-        <div className="my-4 lg:my-8">
-          <Pagination
-            totalCount={Math.ceil(filteredServices.length / SERVICES_PER_PAGE)}
-            currentPage={currentPage}
-            onPageChange={setCurrentPage}
-          />
+      <PageHeader title={t('MunicipalServicesPageContent.title')} />
+
+      <SectionContainer className="w-full py-6 lg:py-8">
+        <div className="flex flex-col gap-4 lg:gap-8">
+          <div className="flex flex-col gap-4">
+            <SearchField
+              label=""
+              displayOptionalLabel={false}
+              aria-label={t('MunicipalServicesPageContent.search.ariaLabel')}
+              placeholder={t('MunicipalServicesPageContent.search.placeholder')}
+              value={search}
+              onChange={setSearch}
+            />
+            <div className="lg:hidden">
+              <MunicipalServicesFilterModal resultsCount={filteredServices.length}>
+                {facet}
+              </MunicipalServicesFilterModal>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-8">
+            <aside className="hidden w-96 shrink-0 lg:block">{facet}</aside>
+
+            <div className="flex min-w-0 grow flex-col gap-10">
+              <div className="flex flex-col gap-8 lg:gap-10">
+                {showPins ? (
+                  <section className="flex flex-col gap-3">
+                    <Typography variant="h4" as="h2">
+                      {t('MunicipalServicesPageContent.pinnedServices')}
+                    </Typography>
+
+                    <MunicipalServicesRowGroup>
+                      {pins.map((pin, index) => (
+                        <MunicipalServiceListItem
+                          key={pin.id}
+                          service={pin.service}
+                          highlight={
+                            pin.highlightText
+                              ? { text: pin.highlightText, variant: pin.highlightVariant }
+                              : null
+                          }
+                          hasDivider={index < pins.length - 1}
+                        />
+                      ))}
+                    </MunicipalServicesRowGroup>
+                  </section>
+                ) : null}
+
+                <section className="flex flex-col gap-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <Typography variant="h4" as="h2">
+                      {isFiltering
+                        ? t('MunicipalServicesPageContent.foundServices')
+                        : t('MunicipalServicesPageContent.allServices')}
+                    </Typography>
+
+                    {isFiltering ? null : (
+                      <Typography variant="p-small" aria-live="polite">
+                        {t('MunicipalServicesPageContent.pageRange', {
+                          from: Math.min(pageStart + 1, filteredServices.length),
+                          to: pageStart + servicesOnPage.length,
+                          total: filteredServices.length,
+                        })}
+                      </Typography>
+                    )}
+                  </div>
+
+                  {isFiltering ? (
+                    <div className="flex flex-col gap-4">
+                      <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
+                        {selectedCategories.length > 0 ? (
+                          <Typography variant="p-small-bold" as="h3">
+                            {t('MunicipalServicesPageContent.activeFilters.title')}
+                          </Typography>
+                        ) : null}
+
+                        <Typography variant="p-small" aria-live="polite" className="ml-auto">
+                          {t('MunicipalServicesPageContent.resultsCount', {
+                            count: filteredServices.length,
+                            total: servicesByPersonType.length,
+                          })}
+                        </Typography>
+                      </div>
+
+                      {selectedCategories.length > 0 ? (
+                        <MunicipalServicesActiveFilters
+                          selectedCategories={selectedCategories}
+                          onRemoveCategory={toggleCategory}
+                          onClearAll={clearAll}
+                        />
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  {filteredServices.length > 0 ? (
+                    <MunicipalServicesRowGroup>
+                      {servicesOnPage.map((service, index) => (
+                        <MunicipalServiceListItem
+                          key={service.documentId}
+                          service={service}
+                          hasDivider={index < servicesOnPage.length - 1}
+                        />
+                      ))}
+                    </MunicipalServicesRowGroup>
+                  ) : (
+                    <MunicipalServicesEmptyState
+                      search={search}
+                      hasCategoryFilter={selectedCategories.length > 0}
+                      onClearAll={clearAll}
+                    />
+                  )}
+                </section>
+
+                {pageCount > 1 ? (
+                  <Pagination
+                    totalCount={pageCount}
+                    currentPage={currentPage}
+                    onPageChange={setCurrentPage}
+                  />
+                ) : null}
+              </div>
+
+              <Typography variant="p-small" className="text-center">
+                <Trans
+                  i18nKey="MunicipalServicesPageContent.notFound"
+                  components={{
+                    anchor: <MLink href={ROUTES.HELP} variant="underlined-medium" />,
+                  }}
+                />
+              </Typography>
+            </div>
+          </div>
         </div>
       </SectionContainer>
     </>

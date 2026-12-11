@@ -3,10 +3,11 @@ import { createHash, randomBytes } from 'node:crypto'
 import { LineLoggerService } from '@bratislava/log-nest'
 import { Injectable } from '@nestjs/common'
 import * as jwt from 'jsonwebtoken'
+import { timingSafeStringEqual } from 'konto-shared/crypto'
 
 import BaConfigService from '../config/ba-config.service'
 import { PrismaService } from '../prisma/prisma.service'
-import { decryptData, encryptData, timingSafeStringEqual } from '../utils/crypto'
+import { decryptData, encryptData } from '../utils/crypto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { deserializeTokenData, serializeTokenData, TokenData } from '../utils/tokenSerialization'
 import {

@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "lib": ["es2023"],
+    "module": "esnext",
+    "target": "es2022",
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "bundler",
+    "declaration": true,
+    "outDir": "./dist",
+    "types": ["node"]
+  },
+  "include": ["./src/**/*", "./tests/**/*", "./vitest.config.mts"]
+}

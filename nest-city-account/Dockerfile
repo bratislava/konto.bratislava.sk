@@ -70,6 +70,7 @@ COPY --from=prod-deps --chown=node:node /app ./
 COPY --from=builder --chown=node:node /app/nest-city-account/nest-cli.json ./nest-city-account/nest-cli.json
 COPY --from=builder --chown=node:node /app/nest-city-account/prisma.config.ts ./nest-city-account/prisma.config.ts
 COPY --from=builder --chown=node:node /app/nest-city-account/prisma ./nest-city-account/prisma
+COPY --from=builder --chown=node:node /app/konto-shared/dist ./konto-shared/dist
 COPY --from=builder --chown=node:node /app/openapi-clients/dist ./openapi-clients/dist
 COPY --from=builder --chown=node:node /app/nest-city-account/dist ./nest-city-account/dist
 

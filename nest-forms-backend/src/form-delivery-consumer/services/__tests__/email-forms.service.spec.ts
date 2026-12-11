@@ -16,6 +16,7 @@ import * as formDataExtractors from 'forms-shared/form-utils/formDataExtractors'
 import * as baOmitExtraData from 'forms-shared/form-utils/omitExtraData'
 import { FormSendPolicy } from 'forms-shared/send-policy/sendPolicy'
 import * as renderSummaryEmail from 'forms-shared/summary-email/renderSummaryEmail'
+import { ClusterEnv } from 'konto-shared/env'
 import type { Mocked, MockInstance } from 'vitest'
 
 import prismaMock from '../../../../test/singleton'
@@ -26,7 +27,6 @@ import {
   expectObjectContaining,
 } from '../../../__tests__/matchers'
 import BaConfigService from '../../../config/ba-config.service'
-import { ClusterEnv } from '../../../config/environment-variables'
 import ConvertService from '../../../convert/convert.service'
 import FormValidatorRegistryService from '../../../form-validator-registry/form-validator-registry.service'
 import {

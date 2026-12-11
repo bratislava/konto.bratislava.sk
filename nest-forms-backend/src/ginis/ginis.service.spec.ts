@@ -10,6 +10,7 @@ import { FormDefinitionType } from 'forms-shared/definitions/formDefinitionTypes
 import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
 import { extractFormSubjectTechnical } from 'forms-shared/form-utils/formDataExtractors'
 import { buildSlovenskoSkXml } from 'forms-shared/slovensko-sk/xmlBuilder'
+import { NodeEnv } from 'konto-shared/env'
 import type { Mock } from 'vitest'
 
 import prismaMock from '../../test/singleton'
@@ -32,7 +33,6 @@ import {
 import ApiJwtTokensService from '../api-jwt-tokens/api-jwt-tokens.service'
 import ClientsService from '../clients/clients.service'
 import BaConfigService from '../config/ba-config.service'
-import { NodeEnv } from '../config/environment-variables'
 import ConvertService from '../convert/convert.service'
 import {
   FormsErrorsEnum,

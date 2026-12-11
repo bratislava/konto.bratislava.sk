@@ -4,6 +4,7 @@ updates:
     directories:
       - '/'
       - '/forms-shared'
+      - '/konto-shared'
       - '/nest-city-account'
       - '/nest-clamav-scanner'
       - '/nest-forms-backend'

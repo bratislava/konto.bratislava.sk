@@ -18,6 +18,7 @@ export const getSchemaXsd = (
         <xs:element name="Json" type="xs:string"/>
         <xs:element name="Summary" type="SummaryType"/>
         <xs:element name="TermsAndConditions" type="xs:string"/>
+        <xs:element name="SolemnDeclaration" type="xs:string" minOccurs="0"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>

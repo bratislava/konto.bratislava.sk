@@ -121,6 +121,14 @@ export const getHtmlSbXslt = (
           <h1><xsl:value-of select="//e:eform/e:Summary/e:Form/@title" /></h1>
           <xsl:apply-templates select="//e:eform/e:Summary/e:Form/*" />
         </div>
+        <xsl:if test="normalize-space(//e:eform/e:SolemnDeclaration)">
+          <div class="container">
+            <h2>Čestné vyhlásenie</h2>
+            <div class="box">
+              <p class="box-text"><xsl:value-of select="//e:eform/e:SolemnDeclaration" /></p>
+            </div>
+          </div>
+        </xsl:if>
         <div class="container">
           <h2>Ochrana osobných údajov</h2>
           <div class="box">

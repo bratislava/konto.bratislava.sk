@@ -188,10 +188,13 @@ function ElementRenderer({
   }
 
   if (element.type === SummaryJsonType.Form) {
+    // Hide steps without fields (e.g. only a calculator), they would render as an empty heading
+    const stepsWithFields = element.steps.filter((step) => step.children.length > 0)
+
     return (
       <FormComponent form={element} {...base}>
         <ChildrenRenderer
-          childrenElements={element.steps}
+          childrenElements={stepsWithFields}
           components={components}
           fileInfos={fileInfos}
           validationData={validationData}

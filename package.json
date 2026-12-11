@@ -13,20 +13,20 @@
   "devDependencies": {
     "turbo": "2.11.10"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.28.0",
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.13.1",
+      "version": "26.15.0",
       "onFail": "error"
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "12.16.1",
+      "version": "12.28.0",
       "onFail": "error"
     }
   },
   "volta": {
-    "node": "26.13.1"
+    "node": "26.15.0"
   }
 }

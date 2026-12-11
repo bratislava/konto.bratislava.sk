@@ -6,9 +6,9 @@ import {
   ErrorResponseEnum,
   LineLoggerService,
 } from '@bratislava/log-nest'
+import { isSlovenskoSkFormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import { Injectable } from '@nestjs/common'
-import { isSlovenskoSkFormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
 import { BucketItemStat } from 'minio'
 import type {
   ScanFileResponseDto,

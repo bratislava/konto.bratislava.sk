@@ -1,14 +1,14 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { HttpStatus } from '@nestjs/common'
-import { Test, TestingModule } from '@nestjs/testing'
-import axios from 'axios'
 import {
   FormDefinition,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import * as getFormDefinitionBySlug from 'forms-shared/definitions/getFormDefinitionBySlug'
-import * as baOmitExtraData from 'forms-shared/form-utils/omitExtraData'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import * as getFormDefinitionBySlug from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import * as baOmitExtraData from '@konto-shared/forms/form-utils/omitExtraData'
+import { HttpStatus } from '@nestjs/common'
+import { Test, TestingModule } from '@nestjs/testing'
+import axios from 'axios'
 import type { Mock } from 'vitest'
 
 import prismaMock from '../../../../test/singleton'
@@ -29,8 +29,8 @@ import {
 import WebhookService from '../webhook.service'
 
 vi.mock('axios')
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug')
-vi.mock('forms-shared/form-utils/omitExtraData')
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug')
+vi.mock('@konto-shared/forms/form-utils/omitExtraData')
 
 describe('WebhookService', () => {
   let service: WebhookService

@@ -1,10 +1,10 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { Test, TestingModule } from '@nestjs/testing'
 import {
   FormDefinitionSlovenskoSk,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { Test, TestingModule } from '@nestjs/testing'
 
 import prismaMock from '../../test/singleton'
 import { testJsonData } from '../__tests__/constants'

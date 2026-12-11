@@ -1,4 +1,4 @@
-import { validateEnvironmentVariables } from 'konto-shared/env'
+import { validateEnvironmentVariables } from '@konto-shared/utils/env'
 
 import BaConfig from './ba-config'
 import EnvironmentVariables from './environment-variables'

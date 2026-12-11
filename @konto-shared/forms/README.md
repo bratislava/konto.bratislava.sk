@@ -1,8 +1,8 @@
-# Forms shared
+# @konto-shared/forms
 
 This package contains all forms-related code that may or may not be shared between FE and BE. The code primarily consists of pure, testable functions that create an interconnected suite for working with forms. Because of that, some of the code might be used only in one place, but for easier testability (compared to testing a React/Nest.js app) or higher code visibility (related things are in the same place) it might belong here (especially if it's a pure utility function).
 
-Core components of forms shared package are _form generator_, _form summary_, and _form definitions_.
+Core components of the package are _form generator_, _form summary_, and _form definitions_.
 
 ## Form generator
 

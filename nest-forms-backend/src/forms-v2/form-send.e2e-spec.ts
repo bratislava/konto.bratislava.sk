@@ -1,9 +1,9 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
+import { FormDefinitionSlovenskoSk } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import { Controller, Get, Param, UseGuards } from '@nestjs/common'
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger'
 import { Test } from '@nestjs/testing'
-import { FormDefinitionSlovenskoSk } from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
 
 import {
   AuthFixtureUser,

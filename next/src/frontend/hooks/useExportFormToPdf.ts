@@ -1,5 +1,5 @@
+import { ClientFileInfo } from '@konto-shared/forms/form-files/fileStatus'
 import { GenericObjectType } from '@rjsf/utils'
-import { ClientFileInfo } from 'forms-shared/form-files/fileStatus'
 import { useTranslation } from 'next-i18next/pages'
 import { usePlausible } from 'next-plausible'
 

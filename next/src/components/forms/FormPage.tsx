@@ -1,4 +1,4 @@
-import { VersionCompareContinueAction } from 'forms-shared/versioning/version-compare'
+import { VersionCompareContinueAction } from '@konto-shared/forms/versioning/version-compare'
 
 import FormContent from '@/src/components/forms/FormContent'
 import FormProviders from '@/src/components/forms/FormProviders'

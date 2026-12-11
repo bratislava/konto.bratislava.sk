@@ -303,41 +303,7 @@ importers:
         specifier: 2.11.10
         version: 2.11.10
 
-  e2e-tests:
-    dependencies:
-      forms-shared:
-        specifier: workspace:*
-        version: link:../forms-shared
-    devDependencies:
-      '@eslint/js':
-        specifier: 10.0.1
-        version: 10.0.1(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))
-      '@playwright/test':
-        specifier: 'catalog:'
-        version: 1.65.1
-      '@rjsf/utils':
-        specifier: 'catalog:'
-        version: 6.11.1(react@19.3.1)
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.6
-      eslint:
-        specifier: 10.13.0
-        version: 10.13.0(jiti@2.7.0)(supports-color@10.2.2)
-      eslint-plugin-playwright:
-        specifier: 2.12.1
-        version: 2.12.1(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))
-      prettier:
-        specifier: 3.9.10
-        version: 3.9.10
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      typescript-eslint:
-        specifier: 8.72.1
-        version: 8.72.1(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
-
-  forms-shared:
+  '@konto-shared/forms':
     dependencies:
       '@internationalized/date':
         specifier: 'catalog:'
@@ -548,7 +514,7 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
-  konto-shared:
+  '@konto-shared/utils':
     dependencies:
       '@bratislava/log-nest':
         specifier: 'catalog:'
@@ -579,6 +545,40 @@ importers:
         specifier: 5.0.5
         version: 5.0.5(@opentelemetry/api@1.9.1)(@types/node@26.6.6)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
 
+  e2e-tests:
+    dependencies:
+      '@konto-shared/forms':
+        specifier: workspace:*
+        version: link:../@konto-shared/forms
+    devDependencies:
+      '@eslint/js':
+        specifier: 10.0.1
+        version: 10.0.1(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))
+      '@playwright/test':
+        specifier: 'catalog:'
+        version: 1.65.1
+      '@rjsf/utils':
+        specifier: 'catalog:'
+        version: 6.11.1(react@19.3.1)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      eslint:
+        specifier: 10.13.0
+        version: 10.13.0(jiti@2.7.0)(supports-color@10.2.2)
+      eslint-plugin-playwright:
+        specifier: 2.12.1
+        version: 2.12.1(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))
+      prettier:
+        specifier: 3.9.10
+        version: 3.9.10
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      typescript-eslint:
+        specifier: 8.72.1
+        version: 8.72.1(eslint@10.13.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
+
   nest-city-account:
     dependencies:
       '@aws-sdk/client-cognito-identity-provider':
@@ -593,6 +593,9 @@ importers:
       '@keyv/redis':
         specifier: 5.1.6
         version: 5.1.6(@opentelemetry/api@1.9.1)(keyv@5.6.0)
+      '@konto-shared/utils':
+        specifier: workspace:*
+        version: link:../@konto-shared/utils
       '@nestjs/cache-manager':
         specifier: 12.0.2
         version: 12.0.2(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(cache-manager@7.2.9)(keyv@5.6.0)(rxjs@7.8.2)
@@ -656,9 +659,6 @@ importers:
       jwks-rsa:
         specifier: 4.1.0
         version: 4.1.0(supports-color@10.2.2)
-      konto-shared:
-        specifier: workspace:*
-        version: link:../konto-shared
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -780,6 +780,9 @@ importers:
 
   nest-clamav-scanner:
     dependencies:
+      '@konto-shared/utils':
+        specifier: workspace:*
+        version: link:../@konto-shared/utils
       '@nestjs/common':
         specifier: 'catalog:'
         version: 12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2)
@@ -831,9 +834,6 @@ importers:
       express:
         specifier: 5.3.0
         version: 5.3.0(supports-color@10.2.2)
-      konto-shared:
-        specifier: workspace:*
-        version: link:../konto-shared
       mime-types:
         specifier: 3.0.2
         version: 3.0.2
@@ -934,6 +934,12 @@ importers:
       '@golevelup/nestjs-rabbitmq':
         specifier: 9.1.1
         version: 9.1.1(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@konto-shared/forms':
+        specifier: workspace:*
+        version: link:../@konto-shared/forms
+      '@konto-shared/utils':
+        specifier: workspace:*
+        version: link:../@konto-shared/utils
       '@nestjs/bull':
         specifier: 12.0.0
         version: 12.0.0(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(bull@4.16.5(supports-color@10.2.2))
@@ -997,18 +1003,12 @@ importers:
       form-data:
         specifier: 4.0.6
         version: 4.0.6
-      forms-shared:
-        specifier: workspace:*
-        version: link:../forms-shared
       handlebars:
         specifier: 4.7.10
         version: 4.7.10
       jsonwebtoken:
         specifier: 9.0.3
         version: 9.0.3
-      konto-shared:
-        specifier: workspace:*
-        version: link:../konto-shared
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -1172,6 +1172,9 @@ importers:
       '@bratislava/log-nest':
         specifier: 'catalog:'
         version: 2.2.0(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(express@5.3.0(supports-color@10.2.2))(reflect-metadata@0.2.2)(vitest@5.0.5)
+      '@konto-shared/utils':
+        specifier: workspace:*
+        version: link:../@konto-shared/utils
       '@nestjs-cognito/auth':
         specifier: 4.1.0
         version: 4.1.0(@aws-sdk/client-cognito-identity-provider@3.1159.0)(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(rxjs@7.8.2)
@@ -1232,9 +1235,6 @@ importers:
       form-urlencoded:
         specifier: 6.1.8
         version: 6.1.8
-      konto-shared:
-        specifier: workspace:*
-        version: link:../konto-shared
       lodash:
         specifier: 4.18.1
         version: 4.18.1
@@ -1377,6 +1377,9 @@ importers:
       '@internationalized/date':
         specifier: 'catalog:'
         version: 3.12.4
+      '@konto-shared/forms':
+        specifier: workspace:*
+        version: link:../@konto-shared/forms
       '@monaco-editor/react':
         specifier: 4.7.0
         version: 4.7.0(monaco-editor@0.55.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1431,9 +1434,6 @@ importers:
       focus-trap-react:
         specifier: 12.0.4
         version: 12.0.4(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      forms-shared:
-        specifier: workspace:*
-        version: link:../forms-shared
       graphql:
         specifier: 16.14.2
         version: 16.14.2

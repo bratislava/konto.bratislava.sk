@@ -3,15 +3,15 @@ import {
   HandleErrors,
   LineLoggerService,
 } from '@bratislava/log-nest'
-import { Injectable } from '@nestjs/common'
-import { Cron, CronExpression } from '@nestjs/schedule'
-import { isAxiosError } from 'axios'
-import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
+import { formDefinitions } from '@konto-shared/forms/definitions/formDefinitions'
 import {
   FormDefinitionSlovenskoSk,
   isSlovenskoSkFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { ClusterEnv } from 'konto-shared/env'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { ClusterEnv } from '@konto-shared/utils/env'
+import { Injectable } from '@nestjs/common'
+import { Cron, CronExpression } from '@nestjs/schedule'
+import { isAxiosError } from 'axios'
 
 import ApiJwtTokensService from '../../api-jwt-tokens/api-jwt-tokens.service'
 import ClientsService from '../../clients/clients.service'

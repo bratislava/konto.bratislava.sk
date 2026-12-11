@@ -1,4 +1,5 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import {
   CallHandler,
   ExecutionContext,
@@ -7,7 +8,6 @@ import {
   PayloadTooLargeException,
 } from '@nestjs/common'
 import { Request, Response } from 'express'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
 import multer from 'multer'
 
 import BaConfigService from '../config/ba-config.service'

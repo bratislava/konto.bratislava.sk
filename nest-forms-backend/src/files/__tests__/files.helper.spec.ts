@@ -1,12 +1,12 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { HttpStatus } from '@nestjs/common'
-import { Test } from '@nestjs/testing'
 import {
   FormDefinition,
   isSlovenskoSkFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { HttpStatus } from '@nestjs/common'
+import { Test } from '@nestjs/testing'
 
 import prismaMock from '../../../test/singleton'
 import { createTestFormDefinitionSlovenskoSkGeneric } from '../../__tests__/factories/formDefinition.factory'
@@ -23,8 +23,8 @@ import alertReporting from '../../utils/constants/error.alerts'
 import { FilesErrorsEnum } from '../files.errors.enum'
 import FilesHelper from '../files.helper'
 
-vi.mock('forms-shared/definitions/formDefinitionTypes')
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug')
+vi.mock('@konto-shared/forms/definitions/formDefinitionTypes')
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug')
 
 describe('FilesHelper', () => {
   let service: FilesHelper

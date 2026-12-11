@@ -1,6 +1,6 @@
-import { WithEnumOptions } from 'forms-shared/form-utils/WithEnumOptions'
-import { mergeEnumOptionsMetadata } from 'forms-shared/generator/optionItems'
-import { CheckboxGroupUiOptions } from 'forms-shared/generator/uiOptionsTypes'
+import { WithEnumOptions } from '@konto-shared/forms/form-utils/WithEnumOptions'
+import { mergeEnumOptionsMetadata } from '@konto-shared/forms/generator/optionItems'
+import { CheckboxGroupUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 
 import Checkbox from '@/src/components/fields/Checkbox'
 import CheckboxGroup from '@/src/components/fields/CheckboxGroup'

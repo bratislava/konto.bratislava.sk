@@ -1,5 +1,5 @@
 import { test } from '@playwright/test'
-import example from 'forms-shared/example-forms/examples/zavazneStanoviskoKInvesticnejCinnostiExample'
+import example from '@konto-shared/forms/example-forms/examples/zavazneStanoviskoKInvesticnejCinnostiExample'
 
 import { openForm } from '../../pages/FormPage'
 import {

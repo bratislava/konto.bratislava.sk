@@ -6,16 +6,16 @@ import {
   LineLoggerService,
 } from '@bratislava/log-nest'
 import { Nack, RabbitRPC } from '@golevelup/nestjs-rabbitmq'
-import { Injectable } from '@nestjs/common'
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
 import {
   FormDefinitionSlovenskoSk,
   FormDefinitionSlovenskoSkGeneric,
   FormDefinitionType,
   isSlovenskoSkGenericFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { extractFormSubjectPlain } from 'forms-shared/form-utils/formDataExtractors'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { extractFormSubjectPlain } from '@konto-shared/forms/form-utils/formDataExtractors'
+import { Injectable } from '@nestjs/common'
 
 import ConvertPdfService from '../../convert-pdf/convert-pdf.service'
 import {

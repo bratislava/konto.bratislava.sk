@@ -3,11 +3,11 @@ import {
   ErrorFactoryService,
   LineLoggerService,
 } from '@bratislava/log-nest'
+import { isWebhookFormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { baOmitExtraData } from '@konto-shared/forms/form-utils/omitExtraData'
 import { Injectable } from '@nestjs/common'
 import axios, { isAxiosError } from 'axios'
-import { isWebhookFormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { baOmitExtraData } from 'forms-shared/form-utils/omitExtraData'
 
 import BaConfigService from '../../config/ba-config.service'
 import FormValidatorRegistryService from '../../form-validator-registry/form-validator-registry.service'

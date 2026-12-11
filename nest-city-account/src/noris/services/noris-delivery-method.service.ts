@@ -1,6 +1,6 @@
 import { ErrorEnum, ErrorFactoryService } from '@bratislava/log-nest'
+import { addSlashToBirthNumber } from '@konto-shared/utils/birth-number'
 import { Injectable } from '@nestjs/common'
-import { addSlashToBirthNumber } from 'konto-shared/birth-number'
 import * as mssql from 'mssql'
 
 import { Prisma } from '../../generated/prisma/client'

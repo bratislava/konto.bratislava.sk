@@ -1,4 +1,4 @@
-import { SendAllowedForUserResult } from 'forms-shared/send-policy/sendPolicy'
+import { SendAllowedForUserResult } from '@konto-shared/forms/send-policy/sendPolicy'
 import { useRouter } from 'next/router'
 import React, { createContext, PropsWithChildren, useContext, useState } from 'react'
 

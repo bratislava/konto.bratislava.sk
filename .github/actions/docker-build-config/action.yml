@@ -88,7 +88,7 @@ inputs:
       is the target `<component>-<key>`. Keys may only contain
       `A-Z a-z 0-9 . _ -` and become keys in the `cache` output. `main` is
       reserved for the image's primary build, the unmarked one -- which is not
-      always a deployable image: forms-shared's primary build is its tests.
+      always a deployable image: @konto-shared/forms's primary build is its tests.
     required: false
     default: ""
   push:

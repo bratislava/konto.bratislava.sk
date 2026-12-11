@@ -4,23 +4,23 @@ import {
   ErrorResponseEnum,
   LineLoggerService,
 } from '@bratislava/log-nest'
+import { FormDefinitionType } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import {
+  SharepointData,
+  SharepointRelationData,
+} from '@konto-shared/forms/definitions/sharepointTypes'
+import { extractFormSubjectPlain } from '@konto-shared/forms/form-utils/formDataExtractors'
+import { baOmitExtraData } from '@konto-shared/forms/form-utils/omitExtraData'
+import {
+  getArrayForOneToMany,
+  getValuesForFields,
+} from '@konto-shared/forms/sharepoint/getValuesForSharepoint'
+import { SharepointDataAllColumnMappingsToFields } from '@konto-shared/forms/sharepoint/types'
 import { OnQueueFailed, Process, Processor } from '@nestjs/bull'
 import { Injectable } from '@nestjs/common'
 import axios, { AxiosResponse, isAxiosError } from 'axios'
 import { Job } from 'bull'
-import { FormDefinitionType } from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import {
-  SharepointData,
-  SharepointRelationData,
-} from 'forms-shared/definitions/sharepointTypes'
-import { extractFormSubjectPlain } from 'forms-shared/form-utils/formDataExtractors'
-import { baOmitExtraData } from 'forms-shared/form-utils/omitExtraData'
-import {
-  getArrayForOneToMany,
-  getValuesForFields,
-} from 'forms-shared/sharepoint/getValuesForSharepoint'
-import { SharepointDataAllColumnMappingsToFields } from 'forms-shared/sharepoint/types'
 import lodashGet from 'lodash/get'
 
 import BaConfigService from '../../config/ba-config.service'

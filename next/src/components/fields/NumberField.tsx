@@ -1,4 +1,4 @@
-import { InputWidthType } from 'forms-shared/generator/uiOptionsTypes'
+import { InputWidthType } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { forwardRef, Ref, useId } from 'react'
 import { ButtonContext } from 'react-aria-components/Button'
 import { Group as RACGroup } from 'react-aria-components/Group'

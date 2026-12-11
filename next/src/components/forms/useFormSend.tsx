@@ -1,6 +1,6 @@
+import { SendAllowedForUserResult } from '@konto-shared/forms/send-policy/sendPolicy'
 import { useMutation } from '@tanstack/react-query'
 import { AxiosResponse, isAxiosError } from 'axios'
-import { SendAllowedForUserResult } from 'forms-shared/send-policy/sendPolicy'
 import { useRouter } from 'next/router'
 import { useTranslation } from 'next-i18next/pages'
 import { SendFormResponseDto } from 'openapi-clients/forms'

@@ -1,5 +1,5 @@
-import { getFormDefinitionBySlugDev } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { VersionCompareContinueAction } from 'forms-shared/versioning/version-compare'
+import { getFormDefinitionBySlugDev } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { VersionCompareContinueAction } from '@konto-shared/forms/versioning/version-compare'
 
 import { makeClientFormDefinition } from '@/src/components/forms/clientFormDefinitions'
 import type { FormServerContext } from '@/src/components/forms/useFormContext'

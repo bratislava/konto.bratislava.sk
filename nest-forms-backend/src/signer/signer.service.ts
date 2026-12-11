@@ -1,12 +1,12 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
-import { Injectable, Logger } from '@nestjs/common'
-import { isSlovenskoSkFormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { getSignerData } from 'forms-shared/signer/signerData'
+import { isSlovenskoSkFormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { getSignerData } from '@konto-shared/forms/signer/signerData'
 import {
   validateXml,
   ValidateXmlResultError,
-} from 'forms-shared/slovensko-sk/validateXml'
+} from '@konto-shared/forms/slovensko-sk/validateXml'
+import { Injectable, Logger } from '@nestjs/common'
 
 import FormValidatorRegistryService from '../form-validator-registry/form-validator-registry.service'
 import {

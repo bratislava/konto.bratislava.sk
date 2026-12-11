@@ -1,5 +1,5 @@
 import { Button, Typography } from '@bratislava/component-library'
-import { SendAllowedForUserResult } from 'forms-shared/send-policy/sendPolicy'
+import { SendAllowedForUserResult } from '@konto-shared/forms/send-policy/sendPolicy'
 import { useTranslation } from 'next-i18next/pages'
 
 import Markdown from '@/src/components/formatting/Markdown'

@@ -1,4 +1,4 @@
-import { TimePickerUiOptions } from 'forms-shared/generator/uiOptionsTypes'
+import { TimePickerUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { TimeValue } from 'react-aria-components/TimeField'
 
 import TimeField from '@/src/components/fields/TimeField'

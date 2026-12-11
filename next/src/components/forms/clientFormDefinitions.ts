@@ -5,7 +5,7 @@ import {
   FormDefinitionSlovenskoSkTax,
   FormDefinitionType,
   FormDefinitionWebhook,
-} from 'forms-shared/definitions/formDefinitionTypes'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
 import pick from 'lodash/pick'
 
 /**

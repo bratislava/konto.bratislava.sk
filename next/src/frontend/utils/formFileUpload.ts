@@ -1,10 +1,10 @@
-import { AxiosError, AxiosProgressEvent, AxiosResponse } from 'axios'
 import {
   ClientFileInfo,
   FileStatus,
   FileStatusType,
   UploadClientErrorReasonType,
-} from 'forms-shared/form-files/fileStatus'
+} from '@konto-shared/forms/form-files/fileStatus'
+import { AxiosError, AxiosProgressEvent, AxiosResponse } from 'axios'
 import { extensions } from 'mime-types'
 import {
   GetFileResponseReducedDto,

@@ -1,4 +1,4 @@
-import { resolveFeedbackLink } from 'forms-shared/form-utils/resolveFeedbackLink'
+import { resolveFeedbackLink } from '@konto-shared/forms/form-utils/resolveFeedbackLink'
 import { useTranslation } from 'next-i18next/pages'
 
 import Markdown from '@/src/components/formatting/Markdown'

@@ -1,11 +1,11 @@
 import { expect, type Page, test } from '@playwright/test'
-import example1 from 'forms-shared/example-forms/examples/priznanieKDaniZNehnutelnostiExample1'
-import example2 from 'forms-shared/example-forms/examples/priznanieKDaniZNehnutelnostiExample2'
-import example3 from 'forms-shared/example-forms/examples/priznanieKDaniZNehnutelnostiExample3'
-import example4 from 'forms-shared/example-forms/examples/priznanieKDaniZNehnutelnostiExample4'
-import example5 from 'forms-shared/example-forms/examples/priznanieKDaniZNehnutelnostiExample5'
-import example5NoCalculators from 'forms-shared/example-forms/examples/priznanieKDaniZNehnutelnostiExample5NoCalculators'
-import type { TaxFormData } from 'forms-shared/tax-form/types'
+import example1 from '@konto-shared/forms/example-forms/examples/priznanieKDaniZNehnutelnostiExample1'
+import example2 from '@konto-shared/forms/example-forms/examples/priznanieKDaniZNehnutelnostiExample2'
+import example3 from '@konto-shared/forms/example-forms/examples/priznanieKDaniZNehnutelnostiExample3'
+import example4 from '@konto-shared/forms/example-forms/examples/priznanieKDaniZNehnutelnostiExample4'
+import example5 from '@konto-shared/forms/example-forms/examples/priznanieKDaniZNehnutelnostiExample5'
+import example5NoCalculators from '@konto-shared/forms/example-forms/examples/priznanieKDaniZNehnutelnostiExample5NoCalculators'
+import type { TaxFormData } from '@konto-shared/forms/tax-form/types'
 
 import { openForm } from '../../pages/FormPage'
 import {
@@ -23,7 +23,7 @@ import {
 } from '../../helpers'
 
 /**
- * `priznanie k dani z nehnutelnosti`, one test per `forms-shared` example, filled step by step with
+ * `priznanie k dani z nehnutelnosti`, one test per `@konto-shared/forms` example, filled step by step with
  * per-step validation checks.
  *
  * Hand-written on purpose: explicit ids, explicit step order, explicit `if`s for the branches. All

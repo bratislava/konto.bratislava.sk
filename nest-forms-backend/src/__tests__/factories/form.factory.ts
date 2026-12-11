@@ -1,5 +1,5 @@
-import { FormSummary } from 'forms-shared/summary/summary'
-import { SummaryJsonType } from 'forms-shared/summary-json/summaryJsonTypes'
+import { FormSummary } from '@konto-shared/forms/summary/summary'
+import { SummaryJsonType } from '@konto-shared/forms/summary-json/summaryJsonTypes'
 
 import {
   FormError,

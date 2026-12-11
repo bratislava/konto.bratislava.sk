@@ -3,8 +3,8 @@ updates:
   - package-ecosystem: 'npm'
     directories:
       - '/'
-      - '/forms-shared'
-      - '/konto-shared'
+      - '/@konto-shared/forms'
+      - '/@konto-shared/utils'
       - '/nest-city-account'
       - '/nest-clamav-scanner'
       - '/nest-forms-backend'

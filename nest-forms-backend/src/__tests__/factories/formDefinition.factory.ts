@@ -1,12 +1,12 @@
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
 import {
   FormDefinitionEmail,
   FormDefinitionSlovenskoSkGeneric,
   FormDefinitionSlovenskoSkTax,
   FormDefinitionType,
   FormDefinitionWebhook,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { FormSendPolicy } from 'forms-shared/send-policy/sendPolicy'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { FormSendPolicy } from '@konto-shared/forms/send-policy/sendPolicy'
 
 const baseDefaults = {
   slug: 'test-form',

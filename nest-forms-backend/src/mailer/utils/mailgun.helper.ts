@@ -1,7 +1,7 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
 import { Injectable } from '@nestjs/common'
 import FormData from 'form-data'
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
 import Handlebars from 'handlebars'
 import Mailgun from 'mailgun.js'
 import { Enums, Interfaces } from 'mailgun.js/definitions'

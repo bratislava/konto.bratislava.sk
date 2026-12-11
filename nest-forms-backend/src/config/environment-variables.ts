@@ -7,7 +7,7 @@ import {
   EnvString,
   EnvUrl,
   NodeEnv,
-} from 'konto-shared/env'
+} from '@konto-shared/utils/env'
 
 export default class EnvironmentVariables {
   @EnvEnum(NodeEnv)

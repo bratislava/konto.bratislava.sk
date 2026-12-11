@@ -1,5 +1,5 @@
 import { Button, Typography } from '@bratislava/component-library'
-import { resolveFeedbackLink } from 'forms-shared/form-utils/resolveFeedbackLink'
+import { resolveFeedbackLink } from '@konto-shared/forms/form-utils/resolveFeedbackLink'
 import { Trans, useTranslation } from 'next-i18next/pages'
 import { mergeProps } from 'react-aria/mergeProps'
 import { Heading } from 'react-aria-components/Heading'

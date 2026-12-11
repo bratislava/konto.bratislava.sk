@@ -1,9 +1,9 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { baOmitExtraData } from '@konto-shared/forms/form-utils/omitExtraData'
 import { HttpStatus } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { baOmitExtraData } from 'forms-shared/form-utils/omitExtraData'
 import type { Mock } from 'vitest'
 
 import {
@@ -26,11 +26,11 @@ import { GetFormsRequestDto } from './dtos/requests.dto'
 import { FormsErrorsEnum, FormsErrorsResponseEnum } from './forms.errors.enum'
 import FormsService from './forms.service'
 
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug', () => ({
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug', () => ({
   getFormDefinitionBySlug: vi.fn(),
 }))
 let mockFormDefinitions: { slug: string; isDisabled?: boolean }[] = []
-vi.mock('forms-shared/definitions/formDefinitions', () => ({
+vi.mock('@konto-shared/forms/definitions/formDefinitions', () => ({
   get formDefinitions() {
     return mockFormDefinitions
   },
@@ -39,7 +39,7 @@ vi.mock('../files/files.helper')
 vi.mock('../files/files.service')
 vi.mock('../minio-storage/minio-storage.service')
 vi.mock('../scanner-client/scanner-client.service')
-vi.mock('forms-shared/form-utils/omitExtraData', () => ({
+vi.mock('@konto-shared/forms/form-utils/omitExtraData', () => ({
   baOmitExtraData: vi.fn(),
 }))
 vi.mock('../form-validator-registry/form-validator-registry.service')

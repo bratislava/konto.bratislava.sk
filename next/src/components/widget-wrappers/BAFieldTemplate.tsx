@@ -1,6 +1,6 @@
+import { WidgetUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { getDefaultRegistry } from '@rjsf/core'
 import { FieldTemplateProps, getUiOptions } from '@rjsf/utils'
-import { WidgetUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 
 import { isDefined } from '@/src/frontend/utils/general'
 

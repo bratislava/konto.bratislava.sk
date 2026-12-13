@@ -590,8 +590,8 @@ importers:
         specifier: 4.18.1
         version: 4.18.1
       mailgun.js:
-        specifier: 14.1.0
-        version: 14.1.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: 14.1.2
+        version: 14.1.2(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       mssql:
         specifier: 12.7.13
         version: 12.7.13(supports-color@10.2.2)
@@ -934,8 +934,8 @@ importers:
         specifier: 4.18.1
         version: 4.18.1
       mailgun.js:
-        specifier: 14.1.0
-        version: 14.1.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: 14.1.2
+        version: 14.1.2(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       mime-types:
         specifier: 3.0.2
         version: 3.0.2
@@ -10573,6 +10573,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -13007,8 +13008,8 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  mailgun.js@14.1.0:
-    resolution: {integrity: sha512-sVrc6RbyYYZt6EccHIBBWxsnywIfSMlywmeu6lZ5hBabJqXr8/csifibt/ygOEQ7SncULWoKU9lTEC2v/sOpUA==}
+  mailgun.js@14.1.2:
+    resolution: {integrity: sha512-AqYQcBlVN5hOG3gOJNVQixSTlF+Lmc1D5IsmVkwpXGCMAco/TW9Fzhu218Wfl6UWLF+1jBTaRA9bXU9p/OeDKw==}
     engines: {node: '>=18.0.0'}
 
   make-dir@2.1.0:
@@ -30996,7 +30997,7 @@ snapshots:
       '@babel/types': 7.29.7
       source-map-js: 1.2.2
 
-  mailgun.js@14.1.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
+  mailgun.js@14.1.2(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       axios: 1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       base-64: 1.0.0

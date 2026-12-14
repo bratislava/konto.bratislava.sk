@@ -38,6 +38,7 @@ export function getEmptySlovenskoSkXmlObject(formDefinition: FormDefinitionSlove
       },
     },
     TermsAndConditions: '',
+    SolemnDeclaration: '',
   })
 }
 
@@ -70,5 +71,6 @@ export async function generateSlovenskoSkXmlObject({
       serverFiles,
     }),
     TermsAndConditions: removeMarkdown(formSummary.termsAndConditions),
+    ...(formSummary.solemnDeclaration ? { SolemnDeclaration: formSummary.solemnDeclaration } : {}),
   })
 }

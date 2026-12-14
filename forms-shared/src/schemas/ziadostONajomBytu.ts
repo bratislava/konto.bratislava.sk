@@ -1,7 +1,6 @@
 import { match } from 'ts-pattern'
 
 import { arrayField } from '../generator/functions/arrayField'
-import { checkbox } from '../generator/functions/checkbox'
 import { checkboxGroup } from '../generator/functions/checkboxGroup'
 import { conditionalFields } from '../generator/functions/conditionalFields'
 import { conditionalStep } from '../generator/functions/conditionalStep'
@@ -1528,7 +1527,7 @@ export default schema(
         { size: 'medium', helptext: 'Zadajte sumu v €' },
       ),
     ]),
-    step('sucetPrijmovCestneVyhlasenie', { title: 'Súčet príjmov a čestné vyhlásenie' }, [
+    step('sucetPrijmovCestneVyhlasenie', { title: 'Súčet príjmov' }, [
       customComponentsField(
         'sucetPrijmovKalkulacka',
         {
@@ -1597,19 +1596,6 @@ ziadatelPrijem + manzelManzelkaPrijem + druhDruzkaPrijem + detiPrijmy + inyCleno
           },
         },
         {},
-      ),
-      checkbox(
-        'cestneVyhlasenie',
-        {
-          title: 'Čestné vyhlásenie',
-          required: true,
-          constValue: true,
-        },
-        {
-          checkboxLabel:
-            'Čestne vyhlasujem, že všetky údaje uvedené v žiadosti a dokumentoch na nahliadnutie sú pravdivé a úplné. Zároveň som si vedomý/á toho, že poskytnutie nepravdivých a/alebo neúplných informácií môže mať za následok nezaradenie žiadosti do evidencie žiadateľov.',
-          variant: 'boxed',
-        },
       ),
     ]),
   ],

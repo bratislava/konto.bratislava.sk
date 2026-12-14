@@ -89684,23 +89684,10 @@ zamestnaniePrijemSum + samostatnaZarobkovaCinnostPrijemSum + dochodokSum + vyziv
           "baOrder": 1,
           "baUiSchema": {
             "ui:options": {
-              "stepQueryParam": "sucet-prijmov-a-cestne-vyhlasenie",
+              "stepQueryParam": "sucet-prijmov",
             },
           },
           "properties": {
-            "cestneVyhlasenie": {
-              "baOrder": 4,
-              "baUiSchema": {
-                "ui:options": {
-                  "checkboxLabel": "Čestne vyhlasujem, že všetky údaje uvedené v žiadosti a dokumentoch na nahliadnutie sú pravdivé a úplné. Zároveň som si vedomý/á toho, že poskytnutie nepravdivých a/alebo neúplných informácií môže mať za následok nezaradenie žiadosti do evidencie žiadateľov.",
-                  "variant": "boxed",
-                },
-                "ui:widget": "Checkbox",
-              },
-              "const": true,
-              "title": "Čestné vyhlásenie",
-              "type": "boolean",
-            },
             "overitPrijemLink": {
               "anyOf": [
                 {},
@@ -89799,10 +89786,8 @@ ziadatelPrijem + manzelManzelkaPrijem + druhDruzkaPrijem + detiPrijmy + inyCleno
               },
             },
           },
-          "required": [
-            "cestneVyhlasenie",
-          ],
-          "title": "Súčet príjmov a čestné vyhlásenie",
+          "required": [],
+          "title": "Súčet príjmov",
           "type": "object",
         },
       },

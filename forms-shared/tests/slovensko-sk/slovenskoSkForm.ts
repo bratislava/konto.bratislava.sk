@@ -111,6 +111,89 @@ describe('slovenskoSkForm', () => {
           screenshotTestTimeout,
         )
 
+        describe('summary stored before the solemn declaration was introduced', () => {
+          let xmlStringWithoutDeclaration: string
+
+          beforeAll(async () => {
+            const formSummary = {
+              ...getFormSummary({
+                formDefinition,
+                formDataJson: exampleForm.formData,
+                validatorRegistry: testValidatorRegistry,
+              }),
+              solemnDeclaration: undefined,
+            }
+            const xmlObject = await generateSlovenskoSkXmlObject({
+              formDefinition,
+              formId: mockFormId,
+              formSummary,
+              jsonVersion: formDefinition.jsonVersion,
+              formData: exampleForm.formData,
+              serverFiles: exampleForm.serverFiles,
+            })
+            xmlStringWithoutDeclaration = buildSlovenskoSkXml(xmlObject, {
+              headless: false,
+              pretty: true,
+            })
+          })
+
+          test('XML should match snapshot', async () => {
+            expect(xmlStringWithoutDeclaration).toMatchSnapshot()
+          })
+
+          test('XML should be valid', async () => {
+            const xsdString = getSchemaXsd(formDefinition)
+            const validationResult = await validateXml(xmlStringWithoutDeclaration, xsdString)
+
+            expect(validationResult.success).toBe(true)
+          })
+
+          test('extractJsonFromSlovenskoSkXml should extract the same JSON from XML', async () => {
+            const extractedJson = await extractJsonFromSlovenskoSkXml(
+              formDefinition,
+              xmlStringWithoutDeclaration,
+            )
+
+            expect(extractedJson).toEqual({
+              jsonVersion: formDefinition.jsonVersion,
+              formDataJson: exampleForm.formData,
+            })
+          })
+
+          test('PDF should not show the solemn declaration', async () => {
+            const foString = await transformXmlWithXslt(
+              xmlStringWithoutDeclaration,
+              getFoXslt(formDefinition, true),
+            )
+
+            expect(foString).not.toContain('Čestné vyhlásenie')
+          })
+
+          describe('HTML', () => {
+            let htmlString: string
+
+            beforeAll(async () => {
+              htmlString = await transformXmlWithXslt(
+                xmlStringWithoutDeclaration,
+                getHtmlSbXslt(formDefinition),
+              )
+            })
+
+            test('should not show the solemn declaration', () => {
+              expect(htmlString).not.toContain('Čestné vyhlásenie')
+            })
+
+            test(
+              'should match desktop screenshot snapshot',
+              async () => {
+                const screenshot = await generatePageScreenshot(htmlString, 'desktop')
+                expect(screenshot).toMatchImageSnapshot()
+              },
+              screenshotTestTimeout,
+            )
+          })
+        })
+
         describe(`HTML`, () => {
           let htmlString: string
 

@@ -146,9 +146,7 @@ const ziadostONajomBytuExample: ExampleForm = {
       preferovanaLokalita: ['ruzinov', 'noveMesto'],
       preferovanaVelkost: '3izbovy',
     },
-    sucetPrijmovCestneVyhlasenie: {
-      cestneVyhlasenie: true,
-    },
+    sucetPrijmovCestneVyhlasenie: {},
   },
   sharepointFieldMap: {
     fieldMap: {

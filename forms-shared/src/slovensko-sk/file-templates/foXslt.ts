@@ -33,6 +33,14 @@ export const getFoXslt = (
             <xsl:value-of select="//e:eform/e:Summary/e:Form/@title" />
           </fo:block>
           <xsl:apply-templates select="//e:eform/e:Summary/e:Form/*" />
+          <xsl:if test="normalize-space(//e:eform/e:SolemnDeclaration)">
+            <fo:block font-size="16pt" font-weight="bold" space-before="20pt" space-after="10pt">
+              Čestné vyhlásenie
+            </fo:block>
+            <fo:block>
+              <xsl:value-of select="//e:eform/e:SolemnDeclaration" />
+            </fo:block>
+          </xsl:if>
           <fo:block font-size="16pt" font-weight="bold" space-before="20pt" space-after="10pt">
             Ochrana osobných údajov
           </fo:block>

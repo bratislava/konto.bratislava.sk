@@ -111,6 +111,12 @@
 
 - Various complex changes, see PR.
 
+### 2.0.5 (30-11-2026 - https://github.com/bratislava/konto.bratislava.sk/pull/4787)
+
+- Removed "Čestné vyhlásenie" checkbox (`cestneVyhlasenie`), it is replaced by the shared solemn declaration in the
+  summary step
+- Renamed step "Súčet príjmov a čestné vyhlásenie" to "Súčet príjmov"
+
 ## Objednávka informatívneho zákresu sietí (tsb-objednavka-informativneho-zakresu-sieti)
 
 ### 1.0.1 (17-05-2024 - https://github.com/bratislava/konto.bratislava.sk/pull/2838)

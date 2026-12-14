@@ -154,6 +154,19 @@ const AdditionalInfo = ({ additionalInfo }: { additionalInfo: string | null }) =
   )
 }
 
+const SolemnDeclaration = ({ solemnDeclaration }: { solemnDeclaration?: string }) => {
+  if (!solemnDeclaration) {
+    return null
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="text-xl font-semibold">Čestné vyhlásenie</h2>
+      <SummaryMarkdown className="rounded-xl bg-gray-50 p-6">{solemnDeclaration}</SummaryMarkdown>
+    </div>
+  )
+}
+
 const TermsAndConditions = ({ termsAndConditions }: { termsAndConditions: string }) => {
   return (
     <div className="flex flex-col gap-4">
@@ -164,7 +177,7 @@ const TermsAndConditions = ({ termsAndConditions }: { termsAndConditions: string
 }
 
 export const SummaryPdf = ({
-  formSummary: { summaryJson, additionalInfo, termsAndConditions },
+  formSummary: { summaryJson, additionalInfo, termsAndConditions, solemnDeclaration },
   cssToInject,
   fileInfos,
   validationData,
@@ -194,6 +207,7 @@ export const SummaryPdf = ({
             }}
           />
           <AdditionalInfo additionalInfo={additionalInfo} />
+          <SolemnDeclaration solemnDeclaration={solemnDeclaration} />
           <TermsAndConditions termsAndConditions={termsAndConditions} />
         </div>
       </body>

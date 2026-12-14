@@ -13345,22 +13345,9 @@ exports[`getSummaryJson > ziadostONajomBytuExample summary JSON should match sna
       "type": "Step",
     },
     {
-      "children": [
-        {
-          "displayValues": [
-            {
-              "type": "String",
-              "value": "Čestne vyhlasujem, že všetky údaje uvedené v žiadosti a dokumentoch na nahliadnutie sú pravdivé a úplné. Zároveň som si vedomý/á toho, že poskytnutie nepravdivých a/alebo neúplných informácií môže mať za následok nezaradenie žiadosti do evidencie žiadateľov.",
-            },
-          ],
-          "id": "root_sucetPrijmovCestneVyhlasenie_cestneVyhlasenie",
-          "label": "Čestné vyhlásenie",
-          "type": "Field",
-          "value": true,
-        },
-      ],
+      "children": [],
       "id": "root_sucetPrijmovCestneVyhlasenie",
-      "title": "Súčet príjmov a čestné vyhlásenie",
+      "title": "Súčet príjmov",
       "type": "Step",
     },
   ],

@@ -12,3 +12,5 @@ export const taxTermsAndConditions = `Stiahnutím, uložením a/alebo odoslaním
 export const oloTermsAndConditions = `Vaše osobné údaje používame na vybavenie vašej požiadavky. Viac informácií nájdete na stránke [Ochrana osobných údajov](https://olo.sk/ochrana-osobnych-udajov).`
 
 export const oloKoloTaxiTermsAndConditions = `Vaše osobné údaje používame na vybavenie vašej požiadavky. Viac informácií nájdete na stránke [KOLO - informácie o spracúvaní osobných údajov](https://www.olo.sk/o-nas/dokumenty/kolo-informacie-o-spracuvani-osobnych-udajov).`
+
+export const solemnDeclaration = `Odoslaním potvrdzujem, že všetky údaje uvedené v žiadosti a priložených dokumentoch sú pravdivé a úplné. Zároveň som si vedomý/á toho, že poskytnutie nepravdivých a/alebo neúplných informácií môže mať za následok odmietnutie žiadosti.`

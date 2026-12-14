@@ -151,7 +151,7 @@ export type CognitoUserAccountTypesEnum =
   (typeof CognitoUserAccountTypesEnum)[keyof typeof CognitoUserAccountTypesEnum]
 
 /**
- * Current cognito tier, marks the status of verifying.
+ * Verification tier from the database. Authorize by this, not by Cognito `custom:tier`, which is only a cache.
  */
 
 export const CognitoUserAttributesTierEnum = {
@@ -608,7 +608,16 @@ export interface ResponseLegalPersonDataDto {
    * Current consent state for the legal person, one entry per consent type.
    */
   consents: Array<ResponseConsentDto>
+  /**
+   * Account type from the database. Authorize by this, not by Cognito `custom:account_type`, which users can change.
+   */
+  accountType: CognitoUserAccountTypesEnum
+  /**
+   * Verification tier from the database. Authorize by this, not by Cognito `custom:tier`, which is only a cache.
+   */
+  tier: CognitoUserAttributesTierEnum
 }
+
 export interface ResponseLegalPersonDataSimpleDto {
   /**
    * Local ID of user
@@ -765,6 +774,14 @@ export interface ResponseUserDataDto {
    * Current consent state for the user, one entry per consent type.
    */
   consents: Array<ResponseConsentDto>
+  /**
+   * Account type from the database. Authorize by this, not by Cognito `custom:account_type`, which users can change.
+   */
+  accountType: CognitoUserAccountTypesEnum
+  /**
+   * Verification tier from the database. Authorize by this, not by Cognito `custom:tier`, which is only a cache.
+   */
+  tier: CognitoUserAttributesTierEnum
 }
 
 export interface ResponseVerificationDto {

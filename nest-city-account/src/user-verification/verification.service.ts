@@ -1,5 +1,6 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { AmqpConnection, Nack, RabbitRPC } from '@golevelup/nestjs-rabbitmq'
+import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 import { Channel, ConsumeMessage } from 'amqplib'
 
@@ -13,12 +14,17 @@ import { getBloomreachContactDatabase } from '../bloomreach/contact-database/blo
 import { BloomreachContactDatabaseService } from '../bloomreach/contact-database/bloomreach-contact-database.service'
 import getBaConfigInstance from '../config/ba-config.instance'
 import BaConfigService from '../config/ba-config.service'
-import { CognitoUserAttributesTierEnum, LegalPerson, User } from '../generated/prisma/client'
+import {
+  CognitoUserAttributesTierEnum,
+  IdentityVerificationMethodEnum,
+  LegalPerson,
+  User,
+} from '../generated/prisma/client'
 import { MailgunService } from '../mailgun/mailgun.service'
 import { NasesService } from '../nases/nases.service'
 import { ACTIVE_USER_FILTER, PrismaService } from '../prisma/prisma.service'
+import { IdentityVerificationService } from '../user/identity-verification.service'
 import { UserErrorsEnum, UserErrorsResponseEnum } from '../user/user.error.enum'
-import { UserTierService } from '../user/user-tier.service'
 import alertReporting from '../utils/constants/error.alerts'
 import { decryptData, encryptData } from '../utils/crypto'
 import {
@@ -66,7 +72,7 @@ export class VerificationService {
     private readonly prisma: PrismaService,
     private readonly bloomreachOutboxService: BloomreachOutboxService,
     private readonly apiJwtTokensService: ApiJwtTokensService,
-    private readonly userTierService: UserTierService,
+    private readonly identityVerificationService: IdentityVerificationService,
     private readonly baConfigService: BaConfigService,
     private readonly logger: LineLoggerService
   ) {}
@@ -86,8 +92,10 @@ export class VerificationService {
     }
 
     if (
-      user[CognitoUserAttributesEnum.TIER] === CognitoUserAttributesTierEnum.EID ||
-      user[CognitoUserAttributesEnum.TIER] === CognitoUserAttributesTierEnum.IDENTITY_CARD
+      hasMinimumTier(
+        user[CognitoUserAttributesEnum.TIER],
+        CognitoUserAttributesTierEnum.IDENTITY_CARD
+      )
     ) {
       return {
         statusCode: 200,
@@ -96,10 +104,9 @@ export class VerificationService {
       }
     }
     try {
-      await this.userTierService.changeTier(
+      await this.identityVerificationService.setUnverifiedTier(
         user.idUser,
-        CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+        CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD
       )
       await this.bloomreachOutboxService.trackCustomer(user.idUser)
     } catch (error) {
@@ -154,11 +161,14 @@ export class VerificationService {
           new LineLoggerService(PrismaService.name)
         )
         const cognitoSubservice = new CognitoSubservice(errorFactoryService, getBaConfigInstance())
-        const userTierService = new UserTierService(cognitoSubservice, prismaService)
-        await userTierService.changeTier(
+        const identityVerificationService = new IdentityVerificationService(
+          prismaService,
+          cognitoSubservice,
+          errorFactoryService
+        )
+        await identityVerificationService.setUnverifiedTier(
           data.msg.user.idUser,
-          CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD,
-          CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+          CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
         )
 
         const bloomreachContactDatabaseService = new BloomreachContactDatabaseService(
@@ -220,10 +230,9 @@ export class VerificationService {
   }
 
   private async handleVerificationSuccess(data: IdentityCardVerificationQueueMessage) {
-    await this.userTierService.changeTier(
+    await this.identityVerificationService.recordVerification(
       data.msg.user.idUser,
-      CognitoUserAttributesTierEnum.IDENTITY_CARD,
-      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+      IdentityVerificationMethodEnum.IDENTITY_CARD
     )
     await this.bloomreachOutboxService.trackCustomer(data.msg.user.idUser)
     const newUserData = await this.cognitoSubservice.getDataFromCognito(data.msg.user.idUser)
@@ -289,11 +298,19 @@ export class VerificationService {
     data: IdentityCardVerificationQueueMessage,
     verification: { success: false; reason: CustomErrorEnums }
   ) {
-    await this.userTierService.changeTier(
+    const tier = await this.identityVerificationService.setUnverifiedTier(
       data.msg.user.idUser,
-      CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD,
-      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+      CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
     )
+    if (hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
+      // Verified another way (eID, manually) while the message waited.
+      this.logger.log('Ignoring failed ID card verification of a verified user', {
+        userSub: data.msg.user.sub,
+        tier,
+        reason: verification.reason,
+      })
+      return new Nack()
+    }
     await this.bloomreachOutboxService.trackCustomer(data.msg.user.idUser)
     const newUserData = await this.cognitoSubservice.getDataFromCognito(data.msg.user.idUser)
     if (
@@ -396,9 +413,10 @@ export class VerificationService {
       oboToken,
       this.baConfigService.nases.apiTokenPrivate
     )
+    const accountType = user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     const eidLogContext = {
       userSub: user.sub,
-      accountType: user[CognitoUserAttributesEnum.ACCOUNT_TYPE],
+      accountType,
       tier: user[CognitoUserAttributesEnum.TIER],
     }
     try {
@@ -431,11 +449,7 @@ export class VerificationService {
       })
     }
 
-    if (
-      user[CognitoUserAttributesEnum.ACCOUNT_TYPE] ===
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY &&
-      type !== 'rc'
-    ) {
+    if (accountType === CognitoUserAccountTypesEnum.PHYSICAL_ENTITY && type !== 'rc') {
       throw this.errorFactoryService.UnprocessableEntityException({
         errorEnum: VerificationErrorsEnum.VERIFY_EID_ERROR,
         message: VerificationErrorsResponseEnum.BIRTH_NUMBER_NOT_PROVIDED,
@@ -443,9 +457,8 @@ export class VerificationService {
       })
     }
     if (
-      (user[CognitoUserAttributesEnum.ACCOUNT_TYPE] === CognitoUserAccountTypesEnum.LEGAL_ENTITY ||
-        user[CognitoUserAttributesEnum.ACCOUNT_TYPE] ===
-          CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY) &&
+      (accountType === CognitoUserAccountTypesEnum.LEGAL_ENTITY ||
+        accountType === CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY) &&
       type !== 'ico'
     ) {
       throw this.errorFactoryService.UnprocessableEntityException({
@@ -503,15 +516,19 @@ export class VerificationService {
       }
     }
 
-    await this.userTierService.changeTier(
+    await this.identityVerificationService.recordVerification(
       user.idUser,
-      CognitoUserAttributesTierEnum.EID,
-      user['custom:account_type']
+      IdentityVerificationMethodEnum.EID
     )
     await this.bloomreachOutboxService.trackCustomer(user.idUser)
 
     const newUserData = await this.cognitoSubservice.getDataFromCognito(user.idUser)
-    if (newUserData[CognitoUserAttributesEnum.TIER] !== CognitoUserAttributesTierEnum.EID) {
+    if (
+      !hasMinimumTier(
+        newUserData[CognitoUserAttributesEnum.TIER],
+        CognitoUserAttributesTierEnum.EID
+      )
+    ) {
       throw this.errorFactoryService.UnprocessableEntityException({
         errorEnum: SendToQueueErrorsEnum.COGNITO_CHANGE_TIER_ERROR,
         message: SendToQueueErrorsResponseEnum.COGNITO_CHANGE_TIER_ERROR,
@@ -599,14 +616,15 @@ export class VerificationService {
           const cognitoUser = await this.cognitoSubservice.getDataFromCognito(user.externalId)
           result.isInCognito = true
           result.cognitoTier = cognitoUser['custom:tier']
-          result.type = cognitoUser['custom:account_type']
-
-          if (
-            result.cognitoTier === CognitoUserAttributesTierEnum.EID ||
-            result.cognitoTier === CognitoUserAttributesTierEnum.IDENTITY_CARD
-          ) {
-            result.isVerified = true
-          }
+          const identity = await this.identityVerificationService.getIdentity(
+            cognitoUser.idUser,
+            cognitoUser['custom:account_type']
+          )
+          result.type = identity.accountType
+          result.isVerified = hasMinimumTier(
+            identity.tier,
+            CognitoUserAttributesTierEnum.IDENTITY_CARD
+          )
         } catch {
           result.isInCognito = false
         }
@@ -645,14 +663,15 @@ export class VerificationService {
           )
           result.isInCognito = true
           result.cognitoTier = cognitoUser['custom:tier']
-          result.type = cognitoUser['custom:account_type']
-
-          if (
-            result.cognitoTier === CognitoUserAttributesTierEnum.EID ||
-            result.cognitoTier === CognitoUserAttributesTierEnum.IDENTITY_CARD
-          ) {
-            result.isVerified = true
-          }
+          const identity = await this.identityVerificationService.getIdentity(
+            cognitoUser.idUser,
+            cognitoUser['custom:account_type']
+          )
+          result.type = identity.accountType
+          result.isVerified = hasMinimumTier(
+            identity.tier,
+            CognitoUserAttributesTierEnum.IDENTITY_CARD
+          )
         } catch {
           result.isInCognito = false
         }
@@ -776,12 +795,9 @@ export class VerificationService {
       })
     }
 
-    // Update cognito
-    const cognitoUser = await this.cognitoSubservice.getDataFromCognito(user.externalId)
-    await this.userTierService.changeTier(
+    await this.identityVerificationService.recordVerification(
       user.externalId,
-      CognitoUserAttributesTierEnum.IDENTITY_CARD,
-      cognitoUser['custom:account_type']
+      IdentityVerificationMethodEnum.MANUAL
     )
     await this.bloomreachOutboxService.trackCustomer(user.externalId)
 

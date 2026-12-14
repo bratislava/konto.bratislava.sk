@@ -44,8 +44,9 @@ import {
   DeactivateAccountResponseDto,
   MarkDeceasedAccountResponseDto,
 } from './dtos/user-modification-response.dto'
+import { IdentityVerificationService } from './identity-verification.service'
+import { IdentityVerificationRevokeReasonEnum } from './identity-verification.types'
 import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
-import { UserTierService } from './user-tier.service'
 import { UserDataSubservice } from './utils/subservice/user-data.subservice'
 
 const USER_REQUEST_LIMIT = 100
@@ -58,7 +59,7 @@ export class UserService {
     private errorFactoryService: ErrorFactoryService,
     private bloomreachOutboxService: BloomreachOutboxService,
     private cognitoSubservice: CognitoSubservice,
-    private userTierService: UserTierService,
+    private identityVerificationService: IdentityVerificationService,
     private norisDeliveryMethodService: NorisDeliveryMethodService,
     private readonly logger: LineLoggerService
   ) {}
@@ -90,7 +91,8 @@ export class UserService {
   }
 
   private async convertUserToResponseUserData(
-    user: Omit<User, 'ifo'>
+    user: Omit<User, 'ifo'>,
+    tier: CognitoUserAttributesTierEnum
   ): Promise<ResponseUserDataDto> {
     const officialCorrespondenceChannel = await this.userDataSubservice.getActiveDeliveryMethod(
       user.id
@@ -100,6 +102,8 @@ export class UserService {
     const consents = await this.userDataSubservice.getUserConsents(user.id)
     return {
       ...user,
+      accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      tier,
       officialCorrespondenceChannel,
       showEmailCommunicationBanner,
       consents,
@@ -109,11 +113,16 @@ export class UserService {
     }
   }
 
+  // CognitoStrategy has set the tier and account type from the database.
   async upsertUserData(cognitoUserData: CognitoGetUserData): Promise<ResponseUserDataDto> {
     const user = await this.userDataSubservice.upsertUser(cognitoUserData)
-    return await this.convertUserToResponseUserData(user)
+    return await this.convertUserToResponseUserData(
+      user,
+      cognitoUserData[CognitoUserAttributesEnum.TIER] ?? CognitoUserAttributesTierEnum.NEW
+    )
   }
 
+  // CognitoStrategy has set the tier and account type from the database.
   async upsertLegalPersonData(
     cognitoUserData: CognitoGetUserData
   ): Promise<ResponseLegalPersonDataDto> {
@@ -121,6 +130,8 @@ export class UserService {
     const consents = await this.userDataSubservice.getLegalPersonConsents(user.id)
     return {
       ...user,
+      accountType: cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE],
+      tier: cognitoUserData[CognitoUserAttributesEnum.TIER] ?? CognitoUserAttributesTierEnum.NEW,
       consents,
     }
   }
@@ -152,16 +163,27 @@ export class UserService {
     await this.userDataSubservice.recordLegalPersonLoginClient(loginClient, legalPerson.id)
   }
 
+  // Revoke first, so a failure in between can't leave a verified account without identifiers.
   async removeBirthNumber(id: string): Promise<ResponseUserDataDto> {
+    const tier = await this.identityVerificationService.revokeVerifications(
+      id,
+      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED
+    )
     const user = await this.userDataSubservice.removeUserBirthNumber(id)
-    return await this.convertUserToResponseUserData(user)
+    return await this.convertUserToResponseUserData(user, tier)
   }
 
-  async removeLegalPersonBirthNumber(id: string) {
+  async removeLegalPersonBirthNumber(id: string, accountType: CognitoUserAccountTypesEnum) {
+    const tier = await this.identityVerificationService.revokeVerifications(
+      id,
+      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED
+    )
     const user = await this.userDataSubservice.removeLegalPersonBirthNumber(id)
     const consents = await this.userDataSubservice.getLegalPersonConsents(user.id)
     return {
       ...user,
+      accountType,
+      tier,
       officialCorrespondenceChannel: null,
       consents,
       showEmailCommunicationBanner: false, // TODO add this for legal persons
@@ -233,7 +255,10 @@ export class UserService {
    * @returns raw database entity without additional computed fields
    */
   async upsertUserOrLegalPersonRaw(cognitoUserData: CognitoGetUserData) {
-    const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    const { accountType } = await this.identityVerificationService.getIdentity(
+      cognitoUserData.idUser,
+      cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    )
     switch (accountType) {
       case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
         return this.userDataSubservice.upsertUser(cognitoUserData, true)
@@ -312,7 +337,10 @@ export class UserService {
   ): Promise<UserContactAndIdInfoResponseDto | LegalPersonContactAndIdInfoResponseDto> {
     // Get data from Cognito
     const cognitoData = await this.cognitoSubservice.getDataFromCognito(externalId)
-    const accountType = cognitoData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    const { accountType } = await this.identityVerificationService.getIdentity(
+      externalId,
+      cognitoData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    )
 
     switch (accountType) {
       case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
@@ -428,15 +456,17 @@ export class UserService {
     await this.cognitoSubservice.cognitoDeactivateUser(externalId)
     await this.cognitoSubservice.deactivateCognitoMail(externalId, cognitoUser.email)
 
-    // We also need to change the account to unverified, since we delete birthNumber from database
-    await this.userTierService.changeTier(
+    const { accountType } = await this.identityVerificationService.getIdentity(
       externalId,
-      CognitoUserAttributesTierEnum.NEW,
-      cognitoUser['custom:account_type']
+      cognitoUser[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    )
+    // We also need to change the account to unverified, since we delete birthNumber from database
+    await this.identityVerificationService.revokeVerifications(
+      externalId,
+      IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED
     )
     await this.bloomreachOutboxService.trackCustomer(externalId)
 
-    const accountType = cognitoUser[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     let removedUser: User | null = null
     switch (accountType) {
       case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:

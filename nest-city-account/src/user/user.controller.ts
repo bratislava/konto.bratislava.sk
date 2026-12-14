@@ -166,7 +166,7 @@ export class UserController {
         return this.userService.removeBirthNumber(user.idUser)
       case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
       case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
-        return this.userService.removeLegalPersonBirthNumber(user.idUser)
+        return this.userService.removeLegalPersonBirthNumber(user.idUser, accountType)
       default:
         throw this.errorFactoryService.UnprocessableEntityException({
           errorEnum: UserErrorsEnum.COGNITO_TYPE_ERROR,

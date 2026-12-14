@@ -1,7 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { IsBoolean, IsEmail, IsEnum } from 'class-validator'
 
-import { ConsentEnum } from '../../generated/prisma/enums'
+import { CognitoUserAttributesTierEnum, ConsentEnum } from '../../generated/prisma/enums'
+import { CognitoUserAccountTypesEnum } from '../../utils/global-dtos/cognito.dto'
 
 export class ResponseConsentDto {
   @ApiProperty({
@@ -104,6 +105,24 @@ export class ResponseUserDataDto extends ResponseUserDataBasicDto {
     ],
   })
   consents!: ResponseConsentDto[]
+
+  @ApiProperty({
+    description:
+      'Account type from the database. Authorize by this, not by Cognito `custom:account_type`, which users can change.',
+    enum: CognitoUserAccountTypesEnum,
+    enumName: 'CognitoUserAccountTypesEnum',
+    example: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+  })
+  accountType!: CognitoUserAccountTypesEnum
+
+  @ApiProperty({
+    description:
+      'Verification tier from the database. Authorize by this, not by Cognito `custom:tier`, which is only a cache.',
+    enum: CognitoUserAttributesTierEnum,
+    enumName: 'CognitoUserAttributesTierEnum',
+    example: CognitoUserAttributesTierEnum.IDENTITY_CARD,
+  })
+  tier!: CognitoUserAttributesTierEnum
 }
 export class ChangeEmailRequestDto {
   @ApiProperty({

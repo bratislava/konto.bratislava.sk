@@ -1,4 +1,5 @@
 import { ErrorEnum, ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
+import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { BloomreachOutboxService } from '../../bloomreach/bloomreach-outbox.service'
@@ -19,13 +20,6 @@ export class PaasMpaService {
     private readonly userIdentitySubservice: UserIdentitySubservice,
     private readonly logger: LineLoggerService
   ) {}
-
-  private isVerifiedTier(tier?: CognitoUserAttributesTierEnum): boolean {
-    return (
-      tier === CognitoUserAttributesTierEnum.IDENTITY_CARD ||
-      tier === CognitoUserAttributesTierEnum.EID
-    )
-  }
 
   private async upsertBloomreachContactAndHandleError(
     user: CognitoGetUserData,
@@ -69,7 +63,7 @@ export class PaasMpaService {
   ): Promise<PaasMpaRegisterResponseDto> {
     const verificationState = user[CognitoUserAttributesEnum.TIER]
 
-    if (!this.isVerifiedTier(verificationState)) {
+    if (!hasMinimumTier(verificationState, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
       return {
         status: PaasMpaRegisterStatusEnum.NOT_VERIFIED,
         verificationState,

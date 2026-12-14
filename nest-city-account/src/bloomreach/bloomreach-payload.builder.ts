@@ -1,3 +1,4 @@
+import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { CognitoUserAttributesTierEnum } from '../generated/prisma/enums'
@@ -48,9 +49,10 @@ export class BloomreachPayloadBuilder {
       email,
     } = user
 
-    const isIdentityVerified =
-      user[CognitoUserAttributesEnum.TIER] === CognitoUserAttributesTierEnum.IDENTITY_CARD ||
-      user[CognitoUserAttributesEnum.TIER] === CognitoUserAttributesTierEnum.EID
+    const isIdentityVerified = hasMinimumTier(
+      user[CognitoUserAttributesEnum.TIER],
+      CognitoUserAttributesTierEnum.IDENTITY_CARD
+    )
 
     const contactId = await this.resolveContactId(
       externalId,

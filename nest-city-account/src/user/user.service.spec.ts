@@ -24,9 +24,9 @@ import {
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
+import { IdentityVerificationService } from './identity-verification.service'
 import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
 import { UserService } from './user.service'
-import { UserTierService } from './user-tier.service'
 import { UserDataSubservice } from './utils/subservice/user-data.subservice'
 
 vi.mock('../utils/constants/tax-deadline')
@@ -40,7 +40,10 @@ describe('UserService', () => {
       providers: [
         LineLoggerService,
         UserService,
-        UserTierService,
+        {
+          provide: IdentityVerificationService,
+          useValue: createMock<IdentityVerificationService>(),
+        },
         {
           provide: UserDataSubservice,
           useValue: createMock<UserDataSubservice>(),

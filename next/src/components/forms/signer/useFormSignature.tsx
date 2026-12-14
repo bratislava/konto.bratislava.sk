@@ -95,13 +95,13 @@ const useGetContext = () => {
   const isMounted = useIsMounted()
   const queryClient = useQueryClient()
   const isSSR = useIsSSR()
-  const [signatureUploadAllowed, setSignatureUploadAllowed] = useState(false)
+  const [isSignatureUploadAllowed, setIsSignatureUploadAllowed] = useState(false)
 
   useEffect(() => {
     // Dev only debugging feature, allows testing the signature verification without the signer.
     if (!isSSR) {
       // eslint-disable-next-line no-underscore-dangle
-      window.__DEV_ALLOW_SIGNATURE_UPLOAD = () => setSignatureUploadAllowed(true)
+      window.__DEV_ALLOW_SIGNATURE_UPLOAD = () => setIsSignatureUploadAllowed(true)
     }
   }, [isSSR])
 
@@ -292,7 +292,7 @@ const useGetContext = () => {
     signature,
     sign,
     signWithFile,
-    signatureUploadAllowed,
+    isSignatureUploadAllowed,
     remove,
     isValidSignature,
     getSignatureState,

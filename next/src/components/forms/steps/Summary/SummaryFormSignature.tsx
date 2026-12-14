@@ -71,7 +71,7 @@ const SummaryFormSignature = () => {
   const {
     sign,
     signWithFile,
-    signatureUploadAllowed,
+    isSignatureUploadAllowed,
     getSignatureState,
     retrySignatureVerification,
     getSingerDataIsPending,
@@ -195,7 +195,7 @@ const SummaryFormSignature = () => {
         />
       )}
       {renderSignatureState()}
-      {signatureUploadAllowed && (
+      {isSignatureUploadAllowed && (
         <FileTrigger onSelect={signWithFile} acceptedFileTypes={['.asice']} allowsMultiple={false}>
           <Button variant="outline" isDisabled={isReadonly}>
             {t('SummaryFormSignature.devUploadSignature')}

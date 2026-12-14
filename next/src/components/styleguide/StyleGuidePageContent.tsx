@@ -32,6 +32,7 @@ import SearchFieldShowCase from '@/src/components/styleguide/showcases/SearchFie
 import SelectMultiNewShowCase from '@/src/components/styleguide/showcases/SelectFieldShowCase'
 import ServiceCardShowCase from '@/src/components/styleguide/showcases/ServiceCardShowCase'
 import SpinnerShowCase from '@/src/components/styleguide/showcases/SpinnerShowCase'
+import SummaryFormSignatureShowCase from '@/src/components/styleguide/showcases/SummaryFormSignatureShowCase'
 import SummaryRowShowCase from '@/src/components/styleguide/showcases/SummaryRowShowCase'
 import TagShowCase from '@/src/components/styleguide/showcases/TagShowCase'
 import TaxesShowCase from '@/src/components/styleguide/showcases/TaxesShowCase/TaxesShowCase'
@@ -82,6 +83,11 @@ const showcases: {
   { id: 'disclosure', label: 'Disclosure', component: <DisclosureShowCase /> },
   { id: 'progress-bar', label: 'Progress Bar', component: <ProgressBarShowCase /> },
   { id: 'summary-row', label: 'Summary Row', component: <SummaryRowShowCase /> },
+  {
+    id: 'summary-form-signature',
+    label: 'Summary Form Signature',
+    component: <SummaryFormSignatureShowCase />,
+  },
   {
     id: 'label-value-row-group',
     label: 'Label+Value Row',

@@ -559,10 +559,9 @@ describe('FormSenderService', () => {
           eidSendPossible: true,
         } as ReturnType<typeof evaluateFormSendPolicy>)
         vi.mocked(getFormDefinitionBySlug).mockReturnValue(signedFormDefinition)
-        vi.mocked(service['nasesSenderService'].send).mockResolvedValue({
-          status: 200,
-          data: {},
-        })
+        vi.mocked(service['nasesSenderService'].send).mockResolvedValue(
+          nasesSendResult,
+        )
       })
 
       it('verifies the signature with Slovensko.sk before sending', async () => {

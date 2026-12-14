@@ -9,6 +9,7 @@ import { useSignatureRejectionMessage } from '@/src/components/forms/signer/useS
 import Icon from '@/src/components/icon-components/Icon'
 import Alert, { AlertProps } from '@/src/components/simple-components/Alert'
 import DropdownMenu from '@/src/components/simple-components/DropdownMenu/DropdownMenu'
+import Spinner from '@/src/components/simple-components/Spinner'
 
 /**
  * TODO: MenuDropdown position fix
@@ -102,9 +103,10 @@ const SummaryFormSignatureView = ({
     </Button>
   )
 
-  const signatureAlert = (type: AlertProps['type'], message: ReactNode) => (
+  const signatureAlert = (type: AlertProps['type'], message: ReactNode, icon?: ReactNode) => (
     <Alert
       type={type}
+      icon={icon}
       message={
         <SignatureAlertContent isSignDisabled={isSignDisabled} onSign={onSign} onRemove={onRemove}>
           {message}
@@ -138,7 +140,14 @@ const SummaryFormSignatureView = ({
           </>,
         )
       case 'verifying':
-        return signatureAlert('info', t('SummaryFormSignature.verificationPending'))
+        return signatureAlert(
+          'info',
+          <span role="status">{t('SummaryFormSignature.verificationPending')}</span>,
+          // Verification can take up to ~20 s, the spinner shows that it is still in progress.
+          <span className="flex size-6 items-center justify-center" aria-hidden>
+            <Spinner size="sm" className="border-gray-300 border-t-gray-700" />
+          </span>,
+        )
       case 'verificationFailed':
         return signatureAlert(
           'error',

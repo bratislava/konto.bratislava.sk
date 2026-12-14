@@ -58,6 +58,8 @@ export type AlertProps = {
    * @default true
    */
   hasIcon?: boolean
+  /** Replaces the icon of the `type`, e.g. with a spinner. */
+  icon?: ReactNode
 }
 
 /**
@@ -75,6 +77,7 @@ const Alert = ({
   fullWidth = false,
   solid = false,
   hasIcon = true,
+  icon,
 }: AlertProps) => {
   const { t } = useTranslation()
 
@@ -112,7 +115,9 @@ const Alert = ({
     <div className={alertContainer} data-cy="alert-container">
       <div className="flex w-full justify-between">
         <div className="flex w-full gap-[14px]">
-          {hasIcon && <span className="flex min-w-[22px] justify-center">{icons[type]}</span>}
+          {hasIcon && (
+            <span className="flex min-w-[22px] justify-center">{icon ?? icons[type]}</span>
+          )}
           <div className={contentStyle} data-cy="alert-container-title">
             {title || message}
           </div>

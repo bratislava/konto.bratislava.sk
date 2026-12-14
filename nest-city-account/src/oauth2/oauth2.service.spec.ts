@@ -34,6 +34,13 @@ vi.mock('../utils/tokenSerialization', () => ({
   deserializeTokenData: vi.fn((data: string) => JSON.parse(data) as TokenData),
 }))
 
+const USER_SUB = 'cognito-user-sub'
+// Unsigned: the service only decodes the access token
+const base64UrlJson = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
+const unsignedJwt = (payload: object) =>
+  `${base64UrlJson({ alg: 'none', typ: 'JWT' })}.${base64UrlJson(payload)}.`
+const FRESH_ACCESS_TOKEN = unsignedJwt({ sub: USER_SUB })
+
 describe('OAuth2Service', () => {
   let service: OAuth2Service
   let oAuth2ErrorThrower: OAuth2ErrorThrower
@@ -206,16 +213,16 @@ describe('OAuth2Service', () => {
       vi.mocked(prisma.oAuth2Data.findUnique).mockResolvedValue(
         oauth2DataFactory({ id: 'auth-req-id' })
       )
-      vi.mocked(prisma.oAuth2Data.update).mockResolvedValue(oauth2DataFactory())
+      vi.mocked(prisma.oAuth2Data.updateMany).mockResolvedValue({ count: 1 })
     })
 
     it('should refresh via Cognito, then serialize+encrypt all tokens bound to the client id and persist them', async () => {
       vi.mocked(cognitoSubservice.refreshTokens).mockResolvedValue({
-        accessToken: 'fresh-at',
+        accessToken: FRESH_ACCESS_TOKEN,
         idToken: 'fresh-id',
       })
 
-      await service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok')
+      await service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
 
       // The (only) refresh token is exchanged at Cognito for a fresh access token
       expect(cognitoSubservice.refreshTokens).toHaveBeenCalledWith(
@@ -224,46 +231,87 @@ describe('OAuth2Service', () => {
       )
 
       // Each token is serialized with the client id (sender-constraining) before encryption
-      expect(tokenSerialization.serializeTokenData).toHaveBeenCalledWith('fresh-at', 'cid')
+      expect(tokenSerialization.serializeTokenData).toHaveBeenCalledWith(FRESH_ACCESS_TOKEN, 'cid')
       expect(tokenSerialization.serializeTokenData).toHaveBeenCalledWith('fresh-id', 'cid')
       expect(tokenSerialization.serializeTokenData).toHaveBeenCalledWith('refresh-tok', 'cid')
 
-      expect(prisma.oAuth2Data.update).toHaveBeenCalledWith({
-        where: { id: 'auth-req-id' },
-        data: expectObjectContaining<Prisma.OAuth2DataUpdateInput>({
-          accessTokenEnc: `enc:${JSON.stringify({ token: 'fresh-at', clientId: 'cid' })}`,
+      expect(prisma.oAuth2Data.updateMany).toHaveBeenCalledWith({
+        where: { id: 'auth-req-id', userSub: null },
+        data: expectObjectContaining<Prisma.OAuth2DataUpdateManyMutationInput>({
+          accessTokenEnc: `enc:${JSON.stringify({ token: FRESH_ACCESS_TOKEN, clientId: 'cid' })}`,
           idTokenEnc: `enc:${JSON.stringify({ token: 'fresh-id', clientId: 'cid' })}`,
           refreshTokenEnc: `enc:${JSON.stringify({ token: 'refresh-tok', clientId: 'cid' })}`,
           accessTokenExpiresAt: expectAny<Date>(Date),
+          userSub: USER_SUB,
         }),
       })
     })
 
-    it('should store idTokenEnc as null when Cognito returns no id token', async () => {
+    it('should throw ACCESS_DENIED when tokens are already stored for the request', async () => {
       vi.mocked(cognitoSubservice.refreshTokens).mockResolvedValue({
-        accessToken: 'fresh-at',
+        accessToken: FRESH_ACCESS_TOKEN,
+        idToken: undefined,
+      })
+      vi.mocked(prisma.oAuth2Data.updateMany).mockResolvedValue({ count: 0 })
+
+      await expect(
+        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
+      ).rejects.toThrow(OAuth2Exception)
+      expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Tokens already stored for this authorization request',
+        undefined,
+        'Token store refused: tokens already stored for this authorization request',
+        { authRequestId: 'auth-req-id' }
+      )
+    })
+
+    it('should throw ACCESS_DENIED and store nothing when the tokens belong to another user', async () => {
+      vi.mocked(cognitoSubservice.refreshTokens).mockResolvedValue({
+        accessToken: unsignedJwt({ sub: 'someone-else' }),
         idToken: undefined,
       })
 
-      await service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok')
+      await expect(
+        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
+      ).rejects.toThrow(OAuth2Exception)
+      expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Tokens do not belong to the logged-in user',
+        undefined,
+        'Refresh token subject does not match the authenticated user',
+        { authRequestId: 'auth-req-id' }
+      )
+      expect(prisma.oAuth2Data.updateMany).not.toHaveBeenCalled()
+    })
+
+    it('should store idTokenEnc as null when Cognito returns no id token', async () => {
+      vi.mocked(cognitoSubservice.refreshTokens).mockResolvedValue({
+        accessToken: FRESH_ACCESS_TOKEN,
+        idToken: undefined,
+      })
+
+      await service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
 
       expect(tokenSerialization.serializeTokenData).not.toHaveBeenCalledWith(undefined, 'cid')
-      expect(prisma.oAuth2Data.update).toHaveBeenCalledWith({
-        where: { id: 'auth-req-id' },
-        data: expectObjectContaining<Prisma.OAuth2DataUpdateInput>({ idTokenEnc: null }),
+      expect(prisma.oAuth2Data.updateMany).toHaveBeenCalledWith({
+        where: expectAny<object>(Object),
+        data: expectObjectContaining<Prisma.OAuth2DataUpdateManyMutationInput>({
+          idTokenEnc: null,
+        }),
       })
     })
 
     it('should default access token expiry to one hour when the JWT has no exp claim', async () => {
-      // 'fresh-at' is not a decodable JWT, so extractJwtExpiration returns undefined and we fall back
+      // FRESH_ACCESS_TOKEN has no exp claim, so extractJwtExpiration returns undefined and we fall back
       vi.mocked(cognitoSubservice.refreshTokens).mockResolvedValue({
-        accessToken: 'fresh-at',
+        accessToken: FRESH_ACCESS_TOKEN,
         idToken: undefined,
       })
-      const updateSpy = vi.mocked(prisma.oAuth2Data.update).mockResolvedValue(oauth2DataFactory())
+      const updateSpy = vi.mocked(prisma.oAuth2Data.updateMany).mockResolvedValue({ count: 1 })
 
       const before = Date.now()
-      await service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok')
+      await service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
 
       const [updateArgs] = expectDefined(updateSpy.mock.lastCall)
       const storedExpiry = updateArgs.data.accessTokenExpiresAt as Date | undefined
@@ -275,7 +323,7 @@ describe('OAuth2Service', () => {
       vi.mocked(prisma.oAuth2Data.findUnique).mockResolvedValue(null)
 
       await expect(
-        service.storeTokensForAuthRequest('missing-id', 'cid', 'refresh-tok')
+        service.storeTokensForAuthRequest('missing-id', 'cid', 'refresh-tok', USER_SUB)
       ).rejects.toThrow(OAuth2Exception)
       expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
         OAuth2AuthorizationErrorCode.SERVER_ERROR,
@@ -285,14 +333,14 @@ describe('OAuth2Service', () => {
         { authRequestId: 'missing-id' }
       )
       expect(cognitoSubservice.refreshTokens).not.toHaveBeenCalled()
-      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
+      expect(prisma.oAuth2Data.updateMany).not.toHaveBeenCalled()
     })
 
     it('should throw SERVER_ERROR when the Cognito refresh call fails', async () => {
       vi.mocked(cognitoSubservice.refreshTokens).mockRejectedValue(new Error('Cognito down'))
 
       await expect(
-        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok')
+        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
       ).rejects.toThrow(OAuth2Exception)
       expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
         OAuth2AuthorizationErrorCode.SERVER_ERROR,
@@ -301,7 +349,7 @@ describe('OAuth2Service', () => {
         'Failed to refresh tokens via Cognito',
         { error: expectAny<Error>(Error), authRequestId: 'auth-req-id' }
       )
-      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
+      expect(prisma.oAuth2Data.updateMany).not.toHaveBeenCalled()
     })
 
     it('should throw SERVER_ERROR when Cognito returns no access token', async () => {
@@ -311,7 +359,7 @@ describe('OAuth2Service', () => {
       })
 
       await expect(
-        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok')
+        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
       ).rejects.toThrow(OAuth2Exception)
       expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
         OAuth2AuthorizationErrorCode.SERVER_ERROR,
@@ -320,12 +368,12 @@ describe('OAuth2Service', () => {
         'No access token returned from Cognito refresh',
         { authRequestId: 'auth-req-id', hasRefreshToken: true }
       )
-      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
+      expect(prisma.oAuth2Data.updateMany).not.toHaveBeenCalled()
     })
 
     it('should throw SERVER_ERROR when token encryption fails', async () => {
       vi.mocked(cognitoSubservice.refreshTokens).mockResolvedValue({
-        accessToken: 'fresh-at',
+        accessToken: FRESH_ACCESS_TOKEN,
         idToken: undefined,
       })
       ;(crypto.encryptData as Mock).mockImplementation(() => {
@@ -333,7 +381,7 @@ describe('OAuth2Service', () => {
       })
 
       await expect(
-        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok')
+        service.storeTokensForAuthRequest('auth-req-id', 'cid', 'refresh-tok', USER_SUB)
       ).rejects.toThrow(OAuth2Exception)
       expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
         OAuth2AuthorizationErrorCode.SERVER_ERROR,
@@ -342,7 +390,7 @@ describe('OAuth2Service', () => {
         'Failed to encrypt tokens',
         { error: expectAny<Error>(Error), authRequestId: 'auth-req-id' }
       )
-      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
+      expect(prisma.oAuth2Data.updateMany).not.toHaveBeenCalled()
     })
   })
 
@@ -409,54 +457,111 @@ describe('OAuth2Service', () => {
    *    RECOMMENDED. The client MUST NOT use the authorization code more than once."
    */
   describe('continueAuthorization', () => {
+    const authRequest = {
+      response_type: 'code',
+      client_id: 'cid',
+      redirect_uri: 'https://example.com/cb',
+      code_challenge: 'challenge',
+      code_challenge_method: 'S256',
+    }
+    const tokensStoredRow = oauth2DataFactory({
+      id: 'auth-req-id',
+      userSub: USER_SUB,
+      accessTokenEnc: 'enc:access',
+      refreshTokenEnc: 'enc:refresh',
+      accessTokenExpiresAt: new Date(Date.now() + 3600000),
+    })
+
+    beforeEach(() => {
+      vi.mocked(prisma.oAuth2Data.findUnique).mockResolvedValue(tokensStoredRow)
+      vi.mocked(prisma.oAuth2Data.update).mockResolvedValue(tokensStoredRow)
+    })
+
     it('should generate a random authorization code and store it', async () => {
-      vi.mocked(prisma.oAuth2Data.update).mockResolvedValue(oauth2DataFactory())
-      const result = await service.continueAuthorization('auth-req-id', {
-        response_type: 'code',
-        client_id: 'cid',
-        redirect_uri: 'https://example.com/cb',
-        state: 'csrf',
-        code_challenge: 'challenge',
-        code_challenge_method: 'S256',
-      })
+      const result = await service.continueAuthorization(
+        'auth-req-id',
+        {
+          response_type: 'code',
+          client_id: 'cid',
+          redirect_uri: 'https://example.com/cb',
+          state: 'csrf',
+          code_challenge: 'challenge',
+          code_challenge_method: 'S256',
+        },
+        USER_SUB
+      )
       expect(result.code).toBeDefined()
       expect(result.code.length).toBeGreaterThan(0)
       expect(result.state).toBe('csrf')
-      expect(prisma.oAuth2Data.update).toHaveBeenCalledWith(
-        expectObjectContaining({
-          where: { id: 'auth-req-id' },
-          data: expectObjectContaining<Prisma.OAuth2DataUpdateInput>({
-            authorizationCode: result.code,
-            authorizationCodeCreatedAt: expectAny<Date>(Date),
-          }),
-        })
-      )
+      expect(prisma.oAuth2Data.update).toHaveBeenCalledWith({
+        where: { id: 'auth-req-id' },
+        data: { authorizationCode: result.code, authorizationCodeCreatedAt: expectAny<Date>(Date) },
+      })
     })
 
     it('should omit state from response when not present in request', async () => {
-      vi.mocked(prisma.oAuth2Data.update).mockResolvedValue(oauth2DataFactory())
-      const result = await service.continueAuthorization('auth-req-id', {
-        response_type: 'code',
-        client_id: 'cid',
-        redirect_uri: 'https://example.com/cb',
-        code_challenge: 'challenge',
-        code_challenge_method: 'S256',
-      })
+      const result = await service.continueAuthorization(
+        'auth-req-id',
+        {
+          response_type: 'code',
+          client_id: 'cid',
+          redirect_uri: 'https://example.com/cb',
+          code_challenge: 'challenge',
+          code_challenge_method: 'S256',
+        },
+        USER_SUB
+      )
       expect(result.state).toBeUndefined()
     })
 
     it('should omit state from response when state is empty string', async () => {
       // RFC 6749 Section 4.1.2: state REQUIRED if present in authorization request — empty string is falsy
-      vi.mocked(prisma.oAuth2Data.update).mockResolvedValue(oauth2DataFactory())
-      const result = await service.continueAuthorization('auth-req-id', {
-        response_type: 'code',
-        client_id: 'cid',
-        redirect_uri: 'https://example.com/cb',
-        state: '',
-        code_challenge: 'challenge',
-        code_challenge_method: 'S256',
-      })
+      const result = await service.continueAuthorization(
+        'auth-req-id',
+        {
+          response_type: 'code',
+          client_id: 'cid',
+          redirect_uri: 'https://example.com/cb',
+          state: '',
+          code_challenge: 'challenge',
+          code_challenge_method: 'S256',
+        },
+        USER_SUB
+      )
       expect(result.state).toBeUndefined()
+    })
+
+    it('should throw ACCESS_DENIED and issue no code when the caller is not the user whose tokens were stored', async () => {
+      await expect(
+        service.continueAuthorization('auth-req-id', authRequest, 'attacker-sub')
+      ).rejects.toThrow(OAuth2Exception)
+      expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Authorization request cannot be completed',
+        undefined,
+        'Authenticated user does not match the user whose tokens were stored',
+        { authRequestId: 'auth-req-id' }
+      )
+      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
+    })
+
+    it.each([
+      ['no row exists', null],
+      ['/store never succeeded (no user, no tokens)', oauth2DataFactory({ id: 'auth-req-id' })],
+      ['tokens are incomplete', { ...tokensStoredRow, accessTokenExpiresAt: null }],
+    ])('should throw ACCESS_DENIED and issue no code when %s', async (_, row) => {
+      vi.mocked(prisma.oAuth2Data.findUnique).mockResolvedValue(row)
+      await expect(
+        service.continueAuthorization('auth-req-id', authRequest, USER_SUB)
+      ).rejects.toThrow(OAuth2Exception)
+      expect(oAuth2ErrorThrower.authorizationException).toHaveBeenCalledWith(
+        OAuth2AuthorizationErrorCode.ACCESS_DENIED,
+        'Authorization request cannot be completed',
+        undefined,
+        'Tokens not stored for authorization request',
+        { authRequestId: 'auth-req-id' }
+      )
+      expect(prisma.oAuth2Data.update).not.toHaveBeenCalled()
     })
   })
 

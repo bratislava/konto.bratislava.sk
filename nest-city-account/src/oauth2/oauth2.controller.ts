@@ -14,6 +14,7 @@ import {
   UsePipes,
 } from '@nestjs/common'
 import {
+  ApiBearerAuth,
   ApiBody,
   ApiExtraModels,
   ApiOperation,
@@ -23,6 +24,8 @@ import {
 } from '@nestjs/swagger'
 import { Request, Response } from 'express'
 
+import { CognitoGuard } from '../auth/guards/cognito.guard'
+import { User } from '../utils/decorators/request.decorator'
 import { HttpsGuard } from '../utils/guards/https.guard'
 import { OAuth2AuthorizationErrorDto, OAuth2TokenErrorDto } from './dtos/errors.oauth2.dto'
 import {
@@ -34,7 +37,11 @@ import {
   TokenRequestDto,
   TokenRequestUnion,
 } from './dtos/requests.oauth2.dto'
-import { ClientInfoResponseDto, TokenResponseDto } from './dtos/responses.oauth2.dto'
+import {
+  ClientInfoResponseDto,
+  ContinueResponseDto,
+  TokenResponseDto,
+} from './dtos/responses.oauth2.dto'
 import { OAuth2ExceptionFilter } from './filters/oauth2-exception.filter'
 import {
   AuthRequestIdGuard,
@@ -42,9 +49,7 @@ import {
 } from './guards/auth-request-id.guard'
 import { AuthorizationRequestGuard } from './guards/authorization-request.guard'
 import { RequestWithClientCredentials, TokenRequestGuard } from './guards/token-request.guard'
-import { OAuth2AuthorizationErrorCode } from './oauth2.error.enum'
 import { OAuth2Service } from './oauth2.service'
-import { OAuth2ErrorThrower } from './oauth2-error.thrower'
 import { TokenRequestValidationPipe } from './pipes/token-request-validation.pipe'
 
 @ApiTags('OAuth2')
@@ -54,7 +59,6 @@ import { TokenRequestValidationPipe } from './pipes/token-request-validation.pip
 export class OAuth2Controller {
   constructor(
     private readonly oauth2Service: OAuth2Service,
-    private readonly oAuth2ErrorThrower: OAuth2ErrorThrower,
     private readonly logger: LineLoggerService
   ) {}
 
@@ -95,12 +99,13 @@ export class OAuth2Controller {
   }
 
   @Post('store')
-  @UseGuards(AuthRequestIdGuard)
+  @UseGuards(CognitoGuard, AuthRequestIdGuard)
+  @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'OAuth2 Store Tokens Endpoint',
     description:
-      'Store tokens after user authentication. Called by frontend with tokens and authorization request ID.',
+      'Store tokens after user authentication. Called by frontend with tokens and authorization request ID. The tokens must belong to the logged-in user.',
   })
   @ApiResponse({
     status: 200,
@@ -108,7 +113,8 @@ export class OAuth2Controller {
   })
   async storeTokens(
     @Body() body: StoreTokensRequestDto,
-    @Req() request: RequestWithValidatedAuthorizationData
+    @Req() request: RequestWithValidatedAuthorizationData,
+    @User('sub') userSub: string
   ): Promise<void> {
     const authorizationRequest = request.authorizationRequestData
 
@@ -122,27 +128,35 @@ export class OAuth2Controller {
     await this.oauth2Service.storeTokensForAuthRequest(
       body.authRequestId,
       authorizationRequest.client_id,
-      body.refreshToken
+      body.refreshToken,
+      userSub
     )
   }
 
+  // CognitoGuard first, so an anonymous caller gets no redirect URL or state in the error
   @Get('continue')
-  @UseGuards(AuthRequestIdGuard)
+  @UseGuards(CognitoGuard, AuthRequestIdGuard)
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'OAuth2 Continue Endpoint',
     description:
-      'Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID. Checks if tokens are stored, generates authorization grant, and redirects to client redirect_uri with authorization code (HTTP 303 See Other).',
+      'Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID as the logged-in user whose tokens were stored. Generates authorization grant and returns the client redirect_uri with the authorization code; the frontend navigates there.',
   })
   @ApiResponse({
-    status: 303,
+    status: 200,
+    description: 'Client redirect_uri with authorization code and state (if provided)',
+    type: ContinueResponseDto,
+  })
+  @ApiResponse({
+    status: 400,
     description:
-      'Successfully redirects to client redirect_uri with authorization code and state (if provided)',
+      'OAuth2 error; includes redirectUrl (client redirect_uri with error parameters) when the redirect_uri is known (RFC 6749 Section 4.1.2.1)',
   })
   async continueComplete(
     @Query() query: ContinueRequestDto,
     @Req() request: RequestWithValidatedAuthorizationData,
-    @Res() res: Response
-  ): Promise<void> {
+    @User('sub') userSub: string
+  ): Promise<ContinueResponseDto> {
     const authRequestData = request.authorizationRequestData
 
     this.logger.debug('Continue complete request received', {
@@ -150,21 +164,11 @@ export class OAuth2Controller {
       authRequestId: query.authRequestId,
     })
 
-    // Check if tokens are stored
-    const areTokensStored = await this.oauth2Service.areTokensStoredForAuthRequest(
-      query.authRequestId
-    )
-    if (!areTokensStored) {
-      throw this.oAuth2ErrorThrower.authorizationException(
-        OAuth2AuthorizationErrorCode.SERVER_ERROR,
-        'Authorization server error: unable to provide tokens for this authorization request'
-      )
-    }
-
     // Service generates authorization code and returns response DTO
     const authResponse = await this.oauth2Service.continueAuthorization(
       query.authRequestId,
-      authRequestData
+      authRequestData,
+      userSub
     )
 
     // Controller builds redirect URL using service builder function
@@ -173,8 +177,7 @@ export class OAuth2Controller {
       authResponse
     )
 
-    // RFC 9700: Use 303 See Other for OAuth2 redirects
-    res.redirect(HttpStatus.SEE_OTHER, redirectUrl)
+    return { redirectUrl }
   }
 
   @Post('token')

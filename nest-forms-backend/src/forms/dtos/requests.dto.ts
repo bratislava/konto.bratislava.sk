@@ -198,6 +198,7 @@ export class UpdateFormRequestDto {
     default: {},
   })
   @IsOptional()
+  @IsObject()
   @Type(() => Object)
   formDataJson?: PrismaJson.FormDataJson
 

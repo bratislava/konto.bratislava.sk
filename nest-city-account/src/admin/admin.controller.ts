@@ -13,7 +13,11 @@ import {
   ManuallyVerifyUserRequestDto,
   MarkDeceasedAccountRequestDto,
 } from './dtos/requests.admin.dto'
-import { OnlySuccessDto, UserVerifyState } from './dtos/responses.admin.dto'
+import {
+  FillCognitoTierResponseDto,
+  OnlySuccessDto,
+  UserVerifyState,
+} from './dtos/responses.admin.dto'
 
 @ApiTags('ADMIN')
 @Controller('admin')
@@ -32,6 +36,20 @@ export class AdminController {
   @Get('activate-sync-cognito-to-db')
   async syncCognitoToDb(): Promise<void> {
     await this.adminService.activateSyncCognitoToDb()
+  }
+
+  // TODO(#1802): Remove once the identity verification source of truth (#1802) is deployed to prod.
+  @HttpCode(200)
+  @ApiOperation({
+    summary: '[internal] Fill the NULL cognitoTier from Cognito',
+    description:
+      '⚠️ Temporary (#1802): run once in every environment before deploying #1802. Fills the NULL `cognitoTier` of users and legal persons with a birth number from Cognito, so the #1802 migration finds every verified account. Safe to run again.',
+  })
+  @ApiOkResponse({ type: FillCognitoTierResponseDto })
+  @UseGuards(AdminGuard)
+  @Post('fill-cognito-tier')
+  async fillCognitoTier(): Promise<FillCognitoTierResponseDto> {
+    return this.adminService.fillCognitoTier()
   }
 
   @HttpCode(200)

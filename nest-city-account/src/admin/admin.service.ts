@@ -1,6 +1,8 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { Injectable } from '@nestjs/common'
+import pLimit from 'p-limit'
 
+import { CognitoUserAttributesTierEnum } from '../generated/prisma/enums'
 import { PrismaService } from '../prisma/prisma.service'
 import {
   DeactivateAccountResponseDto,
@@ -13,8 +15,15 @@ import { VerificationService } from '../user-verification/verification.service'
 import { CognitoUserAttributesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { ManuallyVerifyUserRequestDto } from './dtos/requests.admin.dto'
-import { OnlySuccessDto, UserVerifyState } from './dtos/responses.admin.dto'
+import {
+  FillCognitoTierResponseDto,
+  OnlySuccessDto,
+  UserVerifyState,
+} from './dtos/responses.admin.dto'
 import { COGNITO_SYNC_CONFIG_DB_KEY } from './utils/constants'
+
+// TODO(#1802): Remove once the identity verification source of truth (#1802) is deployed to prod.
+const FILL_COGNITO_TIER_CONCURRENCY = 10
 
 /**
  * AdminService - Thin delegation layer for administrative operations
@@ -57,6 +66,50 @@ export class AdminService {
       where: { key: COGNITO_SYNC_CONFIG_DB_KEY },
       data: { value: { active: true } },
     })
+  }
+
+  /**
+   * TODO(#1802): Remove once the identity verification source of truth (#1802) is deployed to prod.
+   * Run it in every environment before #1802's migration, which needs the `cognitoTier` of every
+   * account verified before the column existed (April 2024).
+   */
+  async fillCognitoTier(): Promise<FillCognitoTierResponseDto> {
+    const [users, legalPersons] = await Promise.all([
+      this.prismaService.user.findMany({
+        where: { cognitoTier: null, birthNumber: { not: null } },
+        select: { externalId: true },
+      }),
+      this.prismaService.legalPerson.findMany({
+        where: { cognitoTier: null, birthNumber: { not: null }, ico: { not: null } },
+        select: { externalId: true },
+      }),
+    ])
+    const accounts = [
+      ...users.map(({ externalId }) => ({ externalId, isLegalPerson: false })),
+      ...legalPersons.map(({ externalId }) => ({ externalId, isLegalPerson: true })),
+    ]
+
+    const failedExternalIds: string[] = []
+    await pLimit(FILL_COGNITO_TIER_CONCURRENCY).map(
+      accounts,
+      async ({ externalId, isLegalPerson }) => {
+        try {
+          const cognitoUser = await this.cognitoSubservice.getDataFromCognito(externalId)
+          const cognitoTier =
+            cognitoUser[CognitoUserAttributesEnum.TIER] ?? CognitoUserAttributesTierEnum.NEW
+          // Only if still NULL, so a tier change made meanwhile isn't overwritten.
+          const args = { where: { externalId, cognitoTier: null }, data: { cognitoTier } }
+          await (isLegalPerson
+            ? this.prismaService.legalPerson.updateMany(args)
+            : this.prismaService.user.updateMany(args))
+        } catch (error) {
+          this.logger.warn('Failed to fill cognitoTier', { externalId, error })
+          failedExternalIds.push(externalId)
+        }
+      }
+    )
+
+    return { filled: accounts.length - failedExternalIds.length, failedExternalIds }
   }
 
   /**

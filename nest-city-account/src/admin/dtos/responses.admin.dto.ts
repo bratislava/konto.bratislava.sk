@@ -111,3 +111,18 @@ export class ResponseValidatePhysicalEntityRfoDto {
   //TODO: add types
   upvsResult: unknown
 }
+
+// TODO(#1802): Remove once the identity verification source of truth (#1802) is deployed to prod.
+export class FillCognitoTierResponseDto {
+  @ApiProperty({
+    description: 'Accounts whose `cognitoTier` was filled from Cognito.',
+    example: 42,
+  })
+  filled!: number
+
+  @ApiProperty({
+    description: 'Accounts that failed, e.g. not in Cognito. Their `cognitoTier` stays NULL.',
+    type: [String],
+  })
+  failedExternalIds!: string[]
+}

@@ -41,9 +41,17 @@ export interface AccountIdentity {
 const ownerWhere = (account: Account) =>
   account.kind === 'USER' ? { userId: account.id } : { legalPersonId: account.id }
 
+const preferredKind = (accountType: CognitoUserAccountTypesEnum): Account['kind'] =>
+  accountType === CognitoUserAccountTypesEnum.PHYSICAL_ENTITY ? 'USER' : 'LEGAL_PERSON'
+
 /**
  * Source of truth for the tier: the active `IdentityVerification` records. Cognito
  * `custom:tier` and the `cognitoTier` columns are only a cache, written by `syncTier`.
+ *
+ * Old code picked the table by `custom:account_type`, which users can change, so one Cognito
+ * account can have both a `User` and a `LegalPerson`. The methods for one of them take the account
+ * type to pick it (`fo` the `User`, otherwise the `LegalPerson`). When the account has only one of
+ * them, the database decides.
  */
 @Injectable()
 export class IdentityVerificationService {
@@ -61,7 +69,7 @@ export class IdentityVerificationService {
     externalId: string,
     cognitoAccountType: CognitoUserAccountTypesEnum
   ): Promise<AccountIdentity> {
-    const account = await this.findAccount(this.prisma, externalId)
+    const account = await this.findAccount(this.prisma, externalId, cognitoAccountType)
     if (!account) {
       return { accountType: cognitoAccountType, tier: CognitoUserAttributesTierEnum.NEW }
     }
@@ -75,16 +83,17 @@ export class IdentityVerificationService {
 
   async recordVerification(
     externalId: string,
+    accountType: CognitoUserAccountTypesEnum,
     method: IdentityVerificationMethodEnum
   ): Promise<CognitoUserAttributesTierEnum> {
     return this.prisma.$transaction(
       async (tx) => {
-        const account = await this.lockAccount(tx, externalId)
+        const account = await this.lockAccount(tx, externalId, accountType)
         if (!account) {
           throw this.errorFactoryService.NotFoundException({
             errorEnum: UserErrorsEnum.USER_NOT_FOUND,
             message: UserErrorsResponseEnum.USER_NOT_FOUND,
-            console: { externalId, method },
+            console: { externalId, accountType, method },
           })
         }
         await tx.identityVerification.create({
@@ -96,20 +105,58 @@ export class IdentityVerificationService {
     )
   }
 
-  async revokeVerifications(
+  /**
+   * Revokes the verifications and runs `removeIdentifiers` in the same transaction, under the
+   * account lock, so a verification recorded meanwhile can't stay active. The tier becomes `NEW`.
+   */
+  async revokeVerifications<T>(
     externalId: string,
-    reason: IdentityVerificationRevokeReasonEnum
-  ): Promise<CognitoUserAttributesTierEnum> {
+    accountType: CognitoUserAccountTypesEnum,
+    reason: IdentityVerificationRevokeReasonEnum,
+    removeIdentifiers: (tx: Prisma.TransactionClient) => Promise<T>
+  ): Promise<T> {
     return this.prisma.$transaction(
       async (tx) => {
-        const account = await this.lockAccount(tx, externalId)
+        const account = await this.lockAccount(tx, externalId, accountType)
         if (account) {
           await tx.identityVerification.updateMany({
             where: { ...ownerWhere(account), revokedAt: null },
             data: { revokedAt: new Date(), revokedReason: reason },
           })
         }
-        return this.syncTier(tx, account, externalId, CognitoUserAttributesTierEnum.NEW)
+        const removed = await removeIdentifiers(tx)
+        await this.syncTier(tx, account, externalId, CognitoUserAttributesTierEnum.NEW)
+        return removed
+      },
+      { timeout: IDENTITY_VERIFICATION_TRANSACTION_TIMEOUT_MS }
+    )
+  }
+
+  /**
+   * {@link revokeVerifications} for both the `User` and the `LegalPerson` of the Cognito account,
+   * for deactivating it.
+   */
+  async revokeAllVerifications<T>(
+    externalId: string,
+    reason: IdentityVerificationRevokeReasonEnum,
+    removeIdentifiers: (tx: Prisma.TransactionClient) => Promise<T>
+  ): Promise<T> {
+    return this.prisma.$transaction(
+      async (tx) => {
+        await this.lock(tx, externalId)
+        await tx.identityVerification.updateMany({
+          where: {
+            revokedAt: null,
+            OR: [{ user: { externalId } }, { legalPerson: { externalId } }],
+          },
+          data: { revokedAt: new Date(), revokedReason: reason },
+        })
+        const removed = await removeIdentifiers(tx)
+        const tier = CognitoUserAttributesTierEnum.NEW
+        await tx.user.updateMany({ where: { externalId }, data: { cognitoTier: tier } })
+        await tx.legalPerson.updateMany({ where: { externalId }, data: { cognitoTier: tier } })
+        await this.cognitoSubservice.changeTier(externalId, tier)
+        return removed
       },
       { timeout: IDENTITY_VERIFICATION_TRANSACTION_TIMEOUT_MS }
     )
@@ -118,11 +165,12 @@ export class IdentityVerificationService {
   /** Doesn't change the tier of a verified account, so a late queue message can't lower it. */
   async setUnverifiedTier(
     externalId: string,
+    accountType: CognitoUserAccountTypesEnum,
     tier: UnverifiedTier
   ): Promise<CognitoUserAttributesTierEnum> {
     return this.prisma.$transaction(
       async (tx) => {
-        const account = await this.lockAccount(tx, externalId)
+        const account = await this.lockAccount(tx, externalId, accountType)
         return this.syncTier(tx, account, externalId, tier)
       },
       { timeout: IDENTITY_VERIFICATION_TRANSACTION_TIMEOUT_MS }
@@ -189,43 +237,47 @@ export class IdentityVerificationService {
 
   private async findAccount(
     client: Prisma.TransactionClient,
-    externalId: string
+    externalId: string,
+    accountType: CognitoUserAccountTypesEnum
   ): Promise<Account | null> {
-    const legalPerson = await client.legalPerson.findUnique({
-      where: { externalId },
-      select: { id: true, cognitoTier: true, ico: true, birthNumber: true },
-    })
-    if (legalPerson) {
-      return {
-        kind: 'LEGAL_PERSON',
-        id: legalPerson.id,
-        cognitoTier: legalPerson.cognitoTier,
-        hasVerifiedIdentifiers: legalPerson.ico !== null && legalPerson.birthNumber !== null,
-      }
-    }
-
     const user = await client.user.findUnique({
       where: { externalId },
       select: { id: true, cognitoTier: true, birthNumber: true },
     })
-    if (user) {
-      return {
-        kind: 'USER',
-        id: user.id,
-        cognitoTier: user.cognitoTier,
-        hasVerifiedIdentifiers: user.birthNumber !== null,
-      }
+    const legalPerson = await client.legalPerson.findUnique({
+      where: { externalId },
+      select: { id: true, cognitoTier: true, ico: true, birthNumber: true },
+    })
+
+    const userAccount: Account | null = user && {
+      kind: 'USER',
+      id: user.id,
+      cognitoTier: user.cognitoTier,
+      hasVerifiedIdentifiers: user.birthNumber !== null,
+    }
+    const legalPersonAccount: Account | null = legalPerson && {
+      kind: 'LEGAL_PERSON',
+      id: legalPerson.id,
+      cognitoTier: legalPerson.cognitoTier,
+      hasVerifiedIdentifiers: legalPerson.ico !== null && legalPerson.birthNumber !== null,
     }
 
-    return null
+    if (userAccount && legalPersonAccount) {
+      return preferredKind(accountType) === 'USER' ? userAccount : legalPersonAccount
+    }
+    return userAccount ?? legalPersonAccount
   }
 
-  /** Serializes the tier changes of one account. */
+  private async lock(tx: Prisma.TransactionClient, externalId: string): Promise<void> {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('identity_verification'), hashtext(${externalId}))`
+  }
+
   private async lockAccount(
     tx: Prisma.TransactionClient,
-    externalId: string
+    externalId: string,
+    accountType: CognitoUserAccountTypesEnum
   ): Promise<Account | null> {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('identity_verification'), hashtext(${externalId}))`
-    return this.findAccount(tx, externalId)
+    await this.lock(tx, externalId)
+    return this.findAccount(tx, externalId, accountType)
   }
 }

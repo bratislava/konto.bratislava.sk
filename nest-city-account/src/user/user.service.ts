@@ -163,27 +163,28 @@ export class UserService {
     await this.userDataSubservice.recordLegalPersonLoginClient(loginClient, legalPerson.id)
   }
 
-  // Revoke first, so a failure in between can't leave a verified account without identifiers.
   async removeBirthNumber(id: string): Promise<ResponseUserDataDto> {
-    const tier = await this.identityVerificationService.revokeVerifications(
+    const user = await this.identityVerificationService.revokeVerifications(
       id,
-      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED
+      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
+      async (tx) => this.userDataSubservice.removeUserBirthNumber(id, tx)
     )
-    const user = await this.userDataSubservice.removeUserBirthNumber(id)
-    return await this.convertUserToResponseUserData(user, tier)
+    return await this.convertUserToResponseUserData(user, CognitoUserAttributesTierEnum.NEW)
   }
 
   async removeLegalPersonBirthNumber(id: string, accountType: CognitoUserAccountTypesEnum) {
-    const tier = await this.identityVerificationService.revokeVerifications(
+    const user = await this.identityVerificationService.revokeVerifications(
       id,
-      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED
+      accountType,
+      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
+      async (tx) => this.userDataSubservice.removeLegalPersonBirthNumber(id, tx)
     )
-    const user = await this.userDataSubservice.removeLegalPersonBirthNumber(id)
     const consents = await this.userDataSubservice.getLegalPersonConsents(user.id)
     return {
       ...user,
       accountType,
-      tier,
+      tier: CognitoUserAttributesTierEnum.NEW,
       officialCorrespondenceChannel: null,
       consents,
       showEmailCommunicationBanner: false, // TODO add this for legal persons
@@ -456,37 +457,17 @@ export class UserService {
     await this.cognitoSubservice.cognitoDeactivateUser(externalId)
     await this.cognitoSubservice.deactivateCognitoMail(externalId, cognitoUser.email)
 
-    const { accountType } = await this.identityVerificationService.getIdentity(
+    // Both the User and the LegalPerson, if the account has both (see IdentityVerificationService).
+    const removedUser = await this.identityVerificationService.revokeAllVerifications(
       externalId,
-      cognitoUser[CognitoUserAttributesEnum.ACCOUNT_TYPE]
-    )
-    // We also need to change the account to unverified, since we delete birthNumber from database
-    await this.identityVerificationService.revokeVerifications(
-      externalId,
-      IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED
+      IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED,
+      async (tx) => {
+        const user = await this.userDataSubservice.removeUserDataFromDatabase(externalId, tx)
+        await this.userDataSubservice.removeLegalPersonDataFromDatabase(externalId, tx)
+        return user
+      }
     )
     await this.bloomreachOutboxService.trackCustomer(externalId)
-
-    let removedUser: User | null = null
-    switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
-        removedUser = await this.userDataSubservice.removeUserDataFromDatabase(externalId)
-        break
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
-        await this.userDataSubservice.removeLegalPersonDataFromDatabase(externalId)
-        break
-      default:
-        throw this.errorFactoryService.UnprocessableEntityException({
-          errorEnum: UserErrorsEnum.COGNITO_TYPE_ERROR,
-          message: UserErrorsResponseEnum.COGNITO_TYPE_ERROR,
-          console: {
-            externalId,
-            accountType,
-            tier: cognitoUser[CognitoUserAttributesEnum.TIER],
-          },
-        })
-    }
 
     await this.bloomreachOutboxService.anonymizeCustomer(externalId)
 
@@ -506,7 +487,7 @@ export class UserService {
           this.errorFactoryService.InternalServerErrorException({
             errorEnum: CustomErrorNorisTypesEnum.FAILED_TO_REMOVE_DELIVERY_METHOD_FROM_NORIS,
             message: CustomErrorNorisTypesResponseEnum.FAILED_TO_REMOVE_DELIVERY_METHOD_FROM_NORIS,
-            console: { externalId, userId: removedUser.id, accountType },
+            console: { externalId, userId: removedUser.id },
             error,
           })
         )

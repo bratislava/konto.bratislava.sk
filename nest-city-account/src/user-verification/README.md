@@ -30,19 +30,22 @@ Cognito fails, the database write rolls back.
 
 The account type is `fo` for a `User`. For a `LegalPerson` it is `fo-p` if Cognito says `fo-p`, otherwise `po`.
 
+A Cognito account finds its `User` and `LegalPerson` only by `externalId`, never by email, so it can't take over another
+account's row with its verifications.
+
 ## What changes it
 
-| Flow                                                | Tier                             | How                                                                                                                                  |
-| --------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `POST /user-verification/identity-card` (`fo` only) | `QUEUE_IDENTITY_CARD`            | `setUnverifiedTier`, then the request goes to the RabbitMQ queue. Already verified users get `ALREADY_VERIFIED` and nothing changes. |
-| Queue: RFO confirms the birth number and ID card    | `IDENTITY_CARD` (or stays `EID`) | `recordVerification(IDENTITY_CARD)`.                                                                                                 |
-| Queue: RFO rejects them                             | `NOT_VERIFIED_IDENTITY_CARD`     | `setUnverifiedTier`. A user verified another way in the meantime keeps their tier.                                                   |
-| Queue: retryable error                              | stays `QUEUE_IDENTITY_CARD`      | The message is requeued with a delay.                                                                                                |
-| Queue: unhandled error                              | `NOT_VERIFIED_IDENTITY_CARD`     | The RabbitMQ error handler calls `setUnverifiedTier`.                                                                                |
-| `POST /user-verification/eid`                       | `EID`                            | Saves the birth number (and ICO), then `recordVerification(EID)`.                                                                    |
-| Admin `POST /admin/user/verify-manually/:email`     | `IDENTITY_CARD` (or stays `EID`) | Saves the birth number (and ICO), then `recordVerification(MANUAL)`.                                                                 |
-| `POST /user/remove-birthnumber`                     | `NEW`                            | `revokeVerifications(BIRTH_NUMBER_REMOVED)`, then removes the identifiers.                                                           |
-| Admin `GET /admin/deactivate/:externalId`           | `NEW`                            | `revokeVerifications(ACCOUNT_DEACTIVATED)`, then removes the identifiers.                                                            |
+| Flow                                                | Tier                             | How                                                                                                                                                                           |
+| --------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /user-verification/identity-card` (`fo` only) | `QUEUE_IDENTITY_CARD`            | `setUnverifiedTier`, then the request goes to the RabbitMQ queue. Already verified users get `ALREADY_VERIFIED` and nothing changes.                                          |
+| Queue: RFO confirms the birth number and ID card    | `IDENTITY_CARD` (or stays `EID`) | `recordVerification(IDENTITY_CARD)`.                                                                                                                                          |
+| Queue: RFO rejects them                             | `NOT_VERIFIED_IDENTITY_CARD`     | `setUnverifiedTier`. A user verified another way in the meantime keeps their tier.                                                                                            |
+| Queue: retryable error                              | stays `QUEUE_IDENTITY_CARD`      | The message is requeued with a delay.                                                                                                                                         |
+| Queue: unhandled error                              | `NOT_VERIFIED_IDENTITY_CARD`     | The RabbitMQ error handler calls `setUnverifiedTier`.                                                                                                                         |
+| `POST /user-verification/eid`                       | `EID`                            | Saves the birth number (and ICO), then `recordVerification(EID)`.                                                                                                             |
+| Admin `POST /admin/user/verify-manually/:email`     | `IDENTITY_CARD` (or stays `EID`) | Saves the birth number (and ICO), then `recordVerification(MANUAL)`.                                                                                                          |
+| `POST /user/remove-birthnumber`                     | `NEW`                            | `revokeVerifications(BIRTH_NUMBER_REMOVED)` removes the identifiers in the same transaction.                                                                                  |
+| Admin `GET /admin/deactivate/:externalId`           | `NEW`                            | `revokeAllVerifications(ACCOUNT_DEACTIVATED)` removes the data in the same transaction. It covers both the `User` and the `LegalPerson` of the Cognito account, just in case. |
 
 `setUnverifiedTier` never lowers a verified account: it only changes the cached state shown while the account has no
 active row. So a late queue message can't unverify anyone.

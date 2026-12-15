@@ -33,6 +33,15 @@ const mockUser = (
   } as UserRow)
 }
 
+const mockLegalPerson = (cognitoTier: CognitoUserAttributesTierEnum | null) => {
+  prismaMock.legalPerson.findUnique.mockResolvedValue({
+    id: 'legal-person-id',
+    cognitoTier,
+    ico: '12345678',
+    birthNumber: '0101010000',
+  } as LegalPersonRow)
+}
+
 const mockActiveMethods = (...methods: IdentityVerificationMethodEnum[]) => {
   prismaMock.identityVerification.findMany.mockResolvedValue(
     methods.map((method) => ({ method })) as VerificationRows
@@ -62,13 +71,8 @@ describe('IdentityVerificationService', () => {
 
   describe('getIdentity', () => {
     it('should take the account type from the database, not from Cognito', async () => {
-      mockUser(CognitoUserAttributesTierEnum.NEW)
-      prismaMock.legalPerson.findUnique.mockResolvedValue({
-        id: 'legal-person-id',
-        cognitoTier: CognitoUserAttributesTierEnum.EID,
-        ico: '12345678',
-        birthNumber: '0101010000',
-      } as LegalPersonRow)
+      prismaMock.user.findUnique.mockResolvedValue(null)
+      mockLegalPerson(CognitoUserAttributesTierEnum.EID)
       mockActiveMethods(IdentityVerificationMethodEnum.EID)
 
       const result = await service.getIdentity(
@@ -80,6 +84,25 @@ describe('IdentityVerificationService', () => {
         accountType: CognitoUserAccountTypesEnum.LEGAL_ENTITY,
         tier: CognitoUserAttributesTierEnum.EID,
       })
+    })
+
+    it('should pick by the Cognito account type when the account has both a User and a LegalPerson', async () => {
+      mockUser(CognitoUserAttributesTierEnum.IDENTITY_CARD)
+      mockLegalPerson(CognitoUserAttributesTierEnum.EID)
+      mockActiveMethods(IdentityVerificationMethodEnum.IDENTITY_CARD)
+
+      const result = await service.getIdentity(
+        EXTERNAL_ID,
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+      )
+
+      expect(result).toEqual({
+        accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        tier: CognitoUserAttributesTierEnum.IDENTITY_CARD,
+      })
+      expect(prismaMock.identityVerification.findMany).toHaveBeenCalledWith(
+        expectObjectContaining({ where: expectObjectContaining({ userId: 'user-id' }) })
+      )
     })
 
     it('should return the strongest active verification', async () => {
@@ -146,10 +169,17 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.recordVerification(
         EXTERNAL_ID,
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
         IdentityVerificationMethodEnum.IDENTITY_CARD
       )
 
       expect(tier).toBe(CognitoUserAttributesTierEnum.EID)
+      expect(prismaMock.identityVerification.create).toHaveBeenCalledWith({
+        data: expectObjectContaining({
+          userId: 'user-id',
+          method: IdentityVerificationMethodEnum.IDENTITY_CARD,
+        }),
+      })
       expect(cognitoSubservice.changeTier).toHaveBeenCalledWith(
         EXTERNAL_ID,
         CognitoUserAttributesTierEnum.EID
@@ -168,6 +198,7 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.setUnverifiedTier(
         EXTERNAL_ID,
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
       )
 
@@ -184,6 +215,7 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.setUnverifiedTier(
         EXTERNAL_ID,
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD
       )
 
@@ -196,6 +228,7 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.setUnverifiedTier(
         EXTERNAL_ID,
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
       )
 
@@ -209,21 +242,62 @@ describe('IdentityVerificationService', () => {
   })
 
   describe('revokeVerifications', () => {
-    it('should revoke the active verifications and set NEW', async () => {
+    it('should revoke the active verifications, remove the identifiers and set NEW', async () => {
       mockUser(CognitoUserAttributesTierEnum.EID)
       mockActiveMethods()
+      const removeIdentifiers = vi.fn().mockResolvedValue('removed')
 
-      const tier = await service.revokeVerifications(
+      const removed = await service.revokeVerifications(
         EXTERNAL_ID,
-        IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
+        removeIdentifiers
       )
 
-      expect(tier).toBe(CognitoUserAttributesTierEnum.NEW)
+      expect(removed).toBe('removed')
+      // In the same transaction as the revocation.
+      expect(removeIdentifiers).toHaveBeenCalledWith(prismaMock)
       expect(prismaMock.identityVerification.updateMany).toHaveBeenCalledWith({
         where: { userId: 'user-id', revokedAt: null },
         data: expectObjectContaining({
+          revokedReason: IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
+        }),
+      })
+      expect(cognitoSubservice.changeTier).toHaveBeenCalledWith(
+        EXTERNAL_ID,
+        CognitoUserAttributesTierEnum.NEW
+      )
+    })
+  })
+
+  describe('revokeAllVerifications', () => {
+    it('should revoke the verifications of both the User and the LegalPerson', async () => {
+      const removeIdentifiers = vi.fn().mockResolvedValue('removed')
+
+      const removed = await service.revokeAllVerifications(
+        EXTERNAL_ID,
+        IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED,
+        removeIdentifiers
+      )
+
+      expect(removed).toBe('removed')
+      expect(removeIdentifiers).toHaveBeenCalledWith(prismaMock)
+      expect(prismaMock.identityVerification.updateMany).toHaveBeenCalledWith({
+        where: {
+          revokedAt: null,
+          OR: [{ user: { externalId: EXTERNAL_ID } }, { legalPerson: { externalId: EXTERNAL_ID } }],
+        },
+        data: expectObjectContaining({
           revokedReason: IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED,
         }),
+      })
+      expect(prismaMock.user.updateMany).toHaveBeenCalledWith({
+        where: { externalId: EXTERNAL_ID },
+        data: { cognitoTier: CognitoUserAttributesTierEnum.NEW },
+      })
+      expect(prismaMock.legalPerson.updateMany).toHaveBeenCalledWith({
+        where: { externalId: EXTERNAL_ID },
+        data: { cognitoTier: CognitoUserAttributesTierEnum.NEW },
       })
       expect(cognitoSubservice.changeTier).toHaveBeenCalledWith(
         EXTERNAL_ID,

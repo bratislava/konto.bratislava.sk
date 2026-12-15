@@ -284,10 +284,7 @@ export class VerificationSubservice {
       return databaseResult
     }
 
-    const dbUser = await this.verificationDataSubservice.findUserByEmailOrExternalId(
-      user.email,
-      user.idUser
-    )
+    const dbUser = await this.verificationDataSubservice.findUserByExternalId(user.idUser)
     if (dbUser !== null) {
       await this.physicalEntityService.linkToUserIdByBirthnumber(dbUser.id, birthNumber)
     }

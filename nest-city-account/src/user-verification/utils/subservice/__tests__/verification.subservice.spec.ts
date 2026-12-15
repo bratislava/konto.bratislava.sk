@@ -370,7 +370,7 @@ describe('VerificationSubservice', () => {
       verificationDataSubservice.checkAndCreateUserIfoAndBirthNumber.mockResolvedValue({
         success: true,
       })
-      verificationDataSubservice.findUserByEmailOrExternalId.mockResolvedValue(dbUser)
+      verificationDataSubservice.findUserByExternalId.mockResolvedValue(dbUser)
     })
 
     it('should save the user and link the physical entity when matched in the RFO list', async () => {

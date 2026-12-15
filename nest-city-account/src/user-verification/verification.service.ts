@@ -106,6 +106,7 @@ export class VerificationService {
     try {
       await this.identityVerificationService.setUnverifiedTier(
         user.idUser,
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD
       )
       await this.bloomreachOutboxService.trackCustomer(user.idUser)
@@ -168,6 +169,7 @@ export class VerificationService {
         )
         await identityVerificationService.setUnverifiedTier(
           data.msg.user.idUser,
+          CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
           CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
         )
 
@@ -232,6 +234,7 @@ export class VerificationService {
   private async handleVerificationSuccess(data: IdentityCardVerificationQueueMessage) {
     await this.identityVerificationService.recordVerification(
       data.msg.user.idUser,
+      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
       IdentityVerificationMethodEnum.IDENTITY_CARD
     )
     await this.bloomreachOutboxService.trackCustomer(data.msg.user.idUser)
@@ -300,6 +303,7 @@ export class VerificationService {
   ) {
     const tier = await this.identityVerificationService.setUnverifiedTier(
       data.msg.user.idUser,
+      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
       CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
     )
     if (hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
@@ -518,6 +522,7 @@ export class VerificationService {
 
     await this.identityVerificationService.recordVerification(
       user.idUser,
+      accountType,
       IdentityVerificationMethodEnum.EID
     )
     await this.bloomreachOutboxService.trackCustomer(user.idUser)
@@ -797,6 +802,9 @@ export class VerificationService {
 
     await this.identityVerificationService.recordVerification(
       user.externalId,
+      isLegalPerson
+        ? CognitoUserAccountTypesEnum.LEGAL_ENTITY
+        : CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
       IdentityVerificationMethodEnum.MANUAL
     )
     await this.bloomreachOutboxService.trackCustomer(user.externalId)

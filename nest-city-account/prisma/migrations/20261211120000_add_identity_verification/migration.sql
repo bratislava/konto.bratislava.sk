@@ -33,6 +33,10 @@ ALTER TABLE "IdentityVerification"
 
 -- Backfill from the tier cache. On 2026-12-14 every account with a birth number had it set in
 -- prod, so no verified account is skipped.
+-- TODO(#1802) Before the deploy to prod, compare "cognitoTier" with Cognito `custom:tier`, which
+-- authorized until now. The old code wrote Cognito first and the column only when it could, so the
+-- column can say NEW (or QUEUE_IDENTITY_CARD, NOT_VERIFIED_IDENTITY_CARD) for a user verified in
+-- Cognito. Such a user gets no row here and becomes NEW. Fix the column of every mismatch first.
 INSERT INTO "IdentityVerification" ("id", "userId", "method", "verifiedAt")
 SELECT gen_random_uuid(),
        u."id",

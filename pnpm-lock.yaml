@@ -1178,9 +1178,6 @@ importers:
 
   nest-tax-backend:
     dependencies:
-      '@aws-sdk/client-cognito-identity-provider':
-        specifier: 3.1159.0
-        version: 3.1159.0
       '@bratislava/log-nest':
         specifier: 'catalog:'
         version: 2.2.0(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(express@5.3.0(supports-color@10.2.2))(reflect-metadata@0.2.2)(vitest@5.0.5)

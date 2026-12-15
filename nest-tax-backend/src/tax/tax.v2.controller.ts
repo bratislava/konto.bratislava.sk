@@ -16,12 +16,12 @@ import {
   getSchemaPath,
 } from '@nestjs/swagger'
 import { AuthenticationGuard } from '@nestjs-cognito/auth'
-import { CognitoUserAttributesTierEnum } from 'openapi-clients/city-account'
 
-import { BratislavaUser } from '../auth/decorators/user-info.decorator'
-import { TiersGuard } from '../auth/guards/tiers.guard'
+import {
+  BratislavaUser,
+  VERIFIED_PHYSICAL_PERSON,
+} from '../auth/decorators/user-info.decorator'
 import { TaxType } from '../generated/prisma/client'
-import { Tiers } from '../utils/decorators/tier.decorator'
 import { BratislavaUserDto } from '../utils/global-dtos/city-account.dto'
 import {
   ResponseErrorDto,
@@ -75,12 +75,10 @@ export class TaxControllerV2 {
     description: 'Internal server error',
     type: ResponseInternalServerErrorDto,
   })
-  @Tiers(CognitoUserAttributesTierEnum.IdentityCard)
-  @UseGuards(TiersGuard)
   @UseGuards(AuthenticationGuard)
   @Get('get-tax-detail-by-year-and-type')
   async getTaxDetailByYear(
-    @BratislavaUser() baUser: BratislavaUserDto,
+    @BratislavaUser(VERIFIED_PHYSICAL_PERSON) baUser: BratislavaUserDto,
     @Query('year', ParseIntPipe) year: number,
     @Query('order', ParseIntPipe) order: number,
     @Query('type', new ParseEnumPipe(TaxType)) type: TaxType,
@@ -110,12 +108,10 @@ export class TaxControllerV2 {
     description: 'Internal server error',
     type: ResponseInternalServerErrorDto,
   })
-  @Tiers(CognitoUserAttributesTierEnum.IdentityCard)
-  @UseGuards(TiersGuard)
   @UseGuards(AuthenticationGuard)
   @Get('taxes')
   async getTaxesList(
-    @BratislavaUser() baUser: BratislavaUserDto,
+    @BratislavaUser(VERIFIED_PHYSICAL_PERSON) baUser: BratislavaUserDto,
     @Query('type', new ParseEnumPipe(TaxType)) type: TaxType,
   ): Promise<ResponseGetTaxesListDto> {
     // TODO - pagination - but it will be issue after in year 2040 :D

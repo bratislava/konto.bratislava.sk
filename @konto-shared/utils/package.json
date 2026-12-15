@@ -2,6 +2,7 @@
   "name": "@konto-shared/utils",
   "version": "1.0.0",
   "license": "EUPL-1.2",
+  "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit --project tsconfig.build.json && tsdown",

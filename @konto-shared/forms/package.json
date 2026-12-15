@@ -2,6 +2,7 @@
   "name": "@konto-shared/forms",
   "version": "1.0.0",
   "license": "EUPL-1.2",
+  "private": true,
   "type": "module",
   "scripts": {
     "generate-slovensko-sk": "tsx scripts/generateSlovenskoSkContainer.ts",

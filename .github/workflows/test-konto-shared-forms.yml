@@ -1,4 +1,4 @@
-name: Forms Shared Tests
+name: '@konto-shared/forms Tests'
 on:
   workflow_call:
     inputs:
@@ -27,7 +27,7 @@ env:
 
 jobs:
   test:
-    name: Forms Shared Tests
+    name: '@konto-shared/forms Tests'
     runs-on: bratislava
     steps:
       - name: Checkout code

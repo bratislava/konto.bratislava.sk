@@ -14,7 +14,7 @@ on:
 
 jobs:
   test-konto-shared-forms:
-    name: Forms Shared Test
+    name: '@konto-shared/forms Test'
     uses: ./.github/workflows/test-konto-shared-forms.yml
     secrets: inherit
     with:

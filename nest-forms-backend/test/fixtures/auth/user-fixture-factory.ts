@@ -117,6 +117,8 @@ export class UserFixtureFactory {
         gdprData: [],
         consents: [],
         hasChangedDeliveryMethodAfterDeadline: false,
+        accountType: params.accountType,
+        tier: params.tier ?? CognitoUserAttributesTierEnum.New,
       }
 
       switch (params.accountType) {

@@ -1,9 +1,10 @@
 import { Button } from '@bratislava/component-library'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { useTranslation } from 'next-i18next/pages'
 import { Controller } from 'react-hook-form'
 
 import TextField from '@/src/components/fields/TextField'
-import { AccountType, UserAttributes } from '@/src/frontend/dtos/accountDto'
+import { UserAttributes } from '@/src/frontend/dtos/accountDto'
 import useHookForm from '@/src/frontend/hooks/useHookForm'
 import { ROUTES } from '@/src/utils/routes'
 
@@ -77,7 +78,7 @@ const UserProfileDetailsEdit = ({ formId, userAttributes, onSubmit }: Props) => 
     'custom:account_type': account_type,
   } = userAttributes
 
-  const isLegalEntity = account_type !== AccountType.FyzickaOsoba
+  const isLegalEntity = account_type !== AccountType.PHYSICAL_ENTITY
 
   const { handleSubmit, control, errors } = useHookForm<UserProfileEditableData>({
     schema: isLegalEntity ? poSchema : foSchema,

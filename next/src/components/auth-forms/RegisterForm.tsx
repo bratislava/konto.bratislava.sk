@@ -1,4 +1,5 @@
 import { Button, Typography } from '@bratislava/component-library'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { useTranslation } from 'next-i18next/pages'
 import { useState } from 'react'
 import { Controller } from 'react-hook-form'
@@ -12,7 +13,7 @@ import TextField from '@/src/components/fields/TextField'
 import Markdown from '@/src/components/formatting/Markdown'
 import AccountErrorAlert from '@/src/components/segments/AccountErrorAlert/AccountErrorAlert'
 import { environment } from '@/src/environment'
-import { AccountType, UserAttributes } from '@/src/frontend/dtos/accountDto'
+import { UserAttributes } from '@/src/frontend/dtos/accountDto'
 import { useAmplifyClientOAuthContext } from '@/src/frontend/hooks/useAmplifyClientOAuthContext'
 import useHookForm from '@/src/frontend/hooks/useHookForm'
 import { isBrowser } from '@/src/frontend/utils/general'
@@ -130,7 +131,7 @@ const RegisterForm = ({ onSubmit, error, lastEmail, disablePO }: Props) => {
   } = useHookForm<Data>({
     schema,
     defaultValues: {
-      account_type: AccountType.FyzickaOsoba,
+      account_type: AccountType.PHYSICAL_ENTITY,
       email: '',
       family_name: '',
       given_name: '',
@@ -228,7 +229,7 @@ const RegisterForm = ({ onSubmit, error, lastEmail, disablePO }: Props) => {
           />
         )}
       />
-      {type === AccountType.FyzickaOsoba && (
+      {type === AccountType.PHYSICAL_ENTITY && (
         <>
           <Controller
             name="given_name"
@@ -266,7 +267,7 @@ const RegisterForm = ({ onSubmit, error, lastEmail, disablePO }: Props) => {
           />
         </>
       )}
-      {(type === AccountType.PravnickaOsoba || type === AccountType.FyzickaOsobaPodnikatel) && (
+      {(type === AccountType.LEGAL_ENTITY || type === AccountType.SELF_EMPLOYED_ENTITY) && (
         <Controller
           name="name"
           control={control}

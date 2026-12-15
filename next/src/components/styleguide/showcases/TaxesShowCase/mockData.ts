@@ -1,3 +1,4 @@
+import { Tier } from '@konto-shared/utils/identity-verification'
 import { QueryClient } from '@tanstack/react-query'
 import { UserOfficialCorrespondenceChannelEnum } from 'openapi-clients/city-account'
 import {
@@ -13,7 +14,7 @@ import {
 
 import { MunicipalChargeConfigFragment } from '@/src/clients/graphql-strapi/api'
 import { SelectOption } from '@/src/components/widget-components/SelectField/SelectField'
-import { Tier, UserAttributes } from '@/src/frontend/dtos/accountDto'
+import { UserAttributes } from '@/src/frontend/dtos/accountDto'
 import { TaxesData } from '@/src/pages/dane-a-poplatky'
 
 const TEXT_COMES_FROM_STRAPI = 'Text sa doťahuje zo Strapi'

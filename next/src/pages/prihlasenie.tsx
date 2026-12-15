@@ -1,3 +1,4 @@
+import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import {
   AuthError,
   fetchUserAttributes,
@@ -24,7 +25,7 @@ import { SsrAuthProviderHOC } from '@/src/components/logic/SsrAuthContext'
 import AccountLink from '@/src/components/segments/AccountLink/AccountLink'
 import HorizontalDivider from '@/src/components/simple-components/HorizontalDivider'
 import SeoHead from '@/src/components/simple-components/SeoHead'
-import { Tier } from '@/src/frontend/dtos/accountDto'
+import { Tier, UserAttributes } from '@/src/frontend/dtos/accountDto'
 import {
   AmplifyClientOAuthProvider,
   useOAuthGetContext,
@@ -111,8 +112,8 @@ const LoginPage = ({ general, clientInfo }: AuthPageCommonProps) => {
 
         if (isOAuthLogin) {
           // TODO OAuth: Make util function for this? Or can we use userAttributes from useSsrAuth() hook?
-          const { 'custom:tier': tier } = await fetchUserAttributes()
-          const isIdentityVerified = tier === Tier.IDENTITY_CARD || tier === Tier.EID
+          const { 'custom:tier': tier }: UserAttributes = await fetchUserAttributes()
+          const isIdentityVerified = hasMinimumTier(tier, Tier.IDENTITY_CARD)
           const shouldRedirectToIdentityVerification =
             isIdentityVerificationRequired && !isIdentityVerified
 

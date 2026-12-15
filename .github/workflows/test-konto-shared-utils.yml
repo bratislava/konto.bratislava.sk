@@ -1,0 +1,34 @@
+name: '@konto-shared/utils Tests'
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: '@konto-shared/utils Tests'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@84cb39b217b10273981911c288cd62326dc7c6d2 # v2.0.2
+        with:
+          cache: true
+          # pnpm/setup can only run a bare `pnpm install`; this job wants a
+          # frozen, filtered one, so it is a step of its own below.
+          install: false
+
+      # tsc and Vitest run on the runner; unlike @konto-shared/forms, no Docker image.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --filter=@konto-shared/utils
+
+      - name: Run type check
+        run: pnpm --filter=@konto-shared/utils run typecheck
+
+      - name: Run tests
+        run: pnpm --filter=@konto-shared/utils run test

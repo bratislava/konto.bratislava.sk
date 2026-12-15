@@ -20,6 +20,10 @@ jobs:
     with:
       image: harbor.bratislava.sk/standalone/konto-shared-forms
 
+  test-konto-shared-utils:
+    name: '@konto-shared/utils Test'
+    uses: ./.github/workflows/test-konto-shared-utils.yml
+
   build-next:
     name: Next Build
     uses: ./.github/workflows/build-next.yml

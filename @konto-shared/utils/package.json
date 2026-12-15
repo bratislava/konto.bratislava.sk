@@ -9,6 +9,7 @@
     "build:watch": "tsdown --watch",
     "prettier": "prettier --write .",
     "prettier:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest watch"
   },

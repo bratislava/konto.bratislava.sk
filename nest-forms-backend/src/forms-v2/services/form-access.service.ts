@@ -1,5 +1,5 @@
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
 
 import { isAuthUser, isGuestUser, User } from '../../auth-v2/types/user'
 import { getUserIco } from '../../auth-v2/utils/user-utils'
@@ -25,8 +25,7 @@ export interface FormAccessOptions {
 }
 
 export type FormAccessResult =
-  | { hasAccess: true; accessType: FormAccessType }
-  | { hasAccess: false }
+  { hasAccess: true; accessType: FormAccessType } | { hasAccess: false }
 
 @Injectable()
 export class FormAccessService {

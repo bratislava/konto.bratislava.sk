@@ -1,6 +1,6 @@
 import { Button, Typography } from '@bratislava/component-library'
+import { VersionCompareContinueAction } from '@konto-shared/forms/versioning/version-compare'
 import { useMutation } from '@tanstack/react-query'
-import { VersionCompareContinueAction } from 'forms-shared/versioning/version-compare'
 import { router } from 'next/client'
 import { useTranslation } from 'next-i18next/pages'
 import { useState } from 'react'

@@ -1,4 +1,4 @@
-import { FileInfo } from 'forms-shared/form-files/fileStatus'
+import { FileInfo } from '@konto-shared/forms/form-files/fileStatus'
 import React, { forwardRef } from 'react'
 
 import FieldWrapper, { FieldWrapperProps } from '@/src/components/widget-components/FieldWrapper'

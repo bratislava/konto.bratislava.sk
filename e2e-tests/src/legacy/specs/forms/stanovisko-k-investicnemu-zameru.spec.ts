@@ -1,5 +1,5 @@
 import { test } from '@playwright/test'
-import example from 'forms-shared/example-forms/examples/stanoviskoKInvesticnemuZameruExample'
+import example from '@konto-shared/forms/example-forms/examples/stanoviskoKInvesticnemuZameruExample'
 
 import { openForm } from '../../pages/FormPage'
 import {
@@ -18,7 +18,7 @@ import {
  * `stanovisko k investičnému zámeru`, filled step by step with per-step validation checks.
  *
  * Hand-written on purpose: explicit field ids, explicit step order, no schema introspection. Only
- * the values come from the `forms-shared` example, so they stay typed against the schema.
+ * the values come from the `@konto-shared/forms` example, so they stay typed against the schema.
  *
  * Cypress source:
  * https://github.com/bratislava/konto.bratislava.sk/tree/prod3.30.3/tests/cypress/e2e/form/formSIZ.cy.ts

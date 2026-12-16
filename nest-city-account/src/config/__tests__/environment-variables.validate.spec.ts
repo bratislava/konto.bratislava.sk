@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
+import { validateEnvironmentVariables } from '@konto-shared/utils/env'
 import { parse } from 'dotenv'
-import { validateEnvironmentVariables } from 'konto-shared/env'
 
 import EnvironmentVariables from '../environment-variables'
 

@@ -1,4 +1,5 @@
 import { Button, Typography } from '@bratislava/component-library'
+import { ArrayFieldUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import {
   ArrayFieldTemplateProps,
   FormContextType,
@@ -6,7 +7,6 @@ import {
   RJSFSchema,
   StrictRJSFSchema,
 } from '@rjsf/utils'
-import { ArrayFieldUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 
 import ConditionalFormMarkdown from '@/src/components/formatting/FormMarkdown/ConditionalFormMarkdown'
 import Icon from '@/src/components/icon-components/Icon'

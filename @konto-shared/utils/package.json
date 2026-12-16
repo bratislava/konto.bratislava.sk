@@ -1,13 +1,15 @@
 {
-  "name": "konto-shared",
+  "name": "@konto-shared/utils",
   "version": "1.0.0",
   "license": "EUPL-1.2",
+  "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit --project tsconfig.build.json && tsdown",
     "build:watch": "tsdown --watch",
     "prettier": "prettier --write .",
     "prettier:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest watch"
   },
@@ -37,6 +39,6 @@
     "vitest": "5.0.5"
   },
   "volta": {
-    "extends": "../package.json"
+    "extends": "../../package.json"
   }
 }

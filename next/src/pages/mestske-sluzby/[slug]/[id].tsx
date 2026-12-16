@@ -1,9 +1,9 @@
-import { isAxiosError } from 'axios'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
 import {
   VersionCompareContinueAction,
   versionCompareContinueAction,
-} from 'forms-shared/versioning/version-compare'
+} from '@konto-shared/forms/versioning/version-compare'
+import { isAxiosError } from 'axios'
 import { GetFormResponseDtoStateEnum } from 'openapi-clients/forms'
 
 import { formsClient } from '@/src/clients/forms'

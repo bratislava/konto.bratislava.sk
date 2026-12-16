@@ -1,5 +1,5 @@
+import { CustomComponentFieldUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { FieldProps, getUiOptions } from '@rjsf/utils'
-import { CustomComponentFieldUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 
 import CustomComponents from '@/src/components/widget-components/CustomComponents/CustomComponents'
 import WidgetWrapper from '@/src/components/widget-wrappers/WidgetWrapper'

@@ -5,8 +5,8 @@ import {
   ErrorFactoryService,
   LineLoggerService,
 } from '@bratislava/log-nest'
+import { getFileUuidsNaive } from '@konto-shared/forms/form-utils/fileUtils'
 import { forwardRef, Inject, Injectable } from '@nestjs/common'
-import { getFileUuidsNaive } from 'forms-shared/form-utils/fileUtils'
 import * as jwt from 'jsonwebtoken'
 
 import {

@@ -29,6 +29,7 @@
     "vulnerabilities": "pnpm audit --audit-level=high --registry=https://registry.npmjs.org"
   },
   "dependencies": {
+    "@konto-shared/utils": "workspace:*",
     "@nestjs/common": "catalog:",
     "@nestjs/config": "catalog:",
     "@nestjs/core": "catalog:",
@@ -46,7 +47,6 @@
     "class-validator": "catalog:",
     "cross-env": "10.1.0",
     "express": "5.3.0",
-    "konto-shared": "workspace:*",
     "mime-types": "3.0.2",
     "minio": "8.0.7",
     "openapi-clients": "workspace:*",

@@ -1,4 +1,4 @@
-name: Forms Shared Tests
+name: '@konto-shared/forms Tests'
 on:
   workflow_call:
     inputs:
@@ -27,7 +27,7 @@ env:
 
 jobs:
   test:
-    name: Forms Shared Tests
+    name: '@konto-shared/forms Tests'
     runs-on: bratislava
     steps:
       - name: Checkout code
@@ -55,7 +55,7 @@ jobs:
         with:
           source: .
           files: ${{ env.BAKE_FILES }}
-          targets: forms-shared-test
+          targets: konto-shared-forms-test
         env:
           CACHE_FROM: ${{ fromJSON(steps.config.outputs.cache).main.from }}
           CACHE_TO: ${{ fromJSON(steps.config.outputs.cache).main.to }}

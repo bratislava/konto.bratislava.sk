@@ -1,4 +1,4 @@
-import { NumberUiOptions } from 'forms-shared/generator/uiOptionsTypes'
+import { NumberUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 
 import NumberField from '@/src/components/fields/NumberField'
 import mapRjsfToReactAriaProps, {

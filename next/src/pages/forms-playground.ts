@@ -1,6 +1,6 @@
-import { devFormDefinitions } from 'forms-shared/definitions/devFormDefinitions'
-import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
-import { exampleDevForms, exampleForms } from 'forms-shared/example-forms/exampleForms'
+import { devFormDefinitions } from '@konto-shared/forms/definitions/devFormDefinitions'
+import { formDefinitions } from '@konto-shared/forms/definitions/formDefinitions'
+import { exampleDevForms, exampleForms } from '@konto-shared/forms/example-forms/exampleForms'
 
 import { makeClientPlaygroundFormDefinitions } from '@/src/components/forms/clientFormDefinitions'
 import FormsPlaygroundWrapped, {

@@ -1,7 +1,7 @@
+import { WithEnumOptions } from '@konto-shared/forms/form-utils/WithEnumOptions'
+import { mergeEnumOptionsMetadata } from '@konto-shared/forms/generator/optionItems'
+import { SelectUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { WidgetProps } from '@rjsf/utils'
-import { WithEnumOptions } from 'forms-shared/form-utils/WithEnumOptions'
-import { mergeEnumOptionsMetadata } from 'forms-shared/generator/optionItems'
-import { SelectUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 import { useMemo } from 'react'
 
 import SelectField, {

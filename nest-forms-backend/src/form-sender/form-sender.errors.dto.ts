@@ -1,4 +1,4 @@
-import { VerifyFormSignatureErrorType } from 'forms-shared/signer/signature'
+import { VerifyFormSignatureErrorType } from '@konto-shared/forms/signer/signature'
 
 import {
   NasesErrorsEnum,

@@ -8,7 +8,7 @@ import {
   isScanFileStatusType,
   isUploadFileStatusType,
   UploadClientErrorReasonType,
-} from 'forms-shared/form-files/fileStatus'
+} from '@konto-shared/forms/form-files/fileStatus'
 import { useTranslation } from 'next-i18next/pages'
 
 import Icon from '@/src/components/icon-components/Icon'

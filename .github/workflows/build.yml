@@ -13,12 +13,16 @@ on:
         required: true
 
 jobs:
-  test-forms-shared:
-    name: Forms Shared Test
-    uses: ./.github/workflows/test-forms-shared.yml
+  test-konto-shared-forms:
+    name: '@konto-shared/forms Test'
+    uses: ./.github/workflows/test-konto-shared-forms.yml
     secrets: inherit
     with:
-      image: harbor.bratislava.sk/standalone/forms-shared
+      image: harbor.bratislava.sk/standalone/konto-shared-forms
+
+  test-konto-shared-utils:
+    name: '@konto-shared/utils Test'
+    uses: ./.github/workflows/test-konto-shared-utils.yml
 
   build-next:
     name: Next Build

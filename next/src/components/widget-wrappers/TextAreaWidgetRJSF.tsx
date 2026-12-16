@@ -1,4 +1,4 @@
-import { TextAreaUiOptions } from 'forms-shared/generator/uiOptionsTypes'
+import { TextAreaUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 
 import TextAreaField from '@/src/components/fields/TextAreaField'
 import FieldBlurWrapper from '@/src/components/widget-components/FieldBlurWrapper/FieldBlurWrapper'

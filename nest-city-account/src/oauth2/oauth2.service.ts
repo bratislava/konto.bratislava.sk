@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from 'node:crypto'
 
 import { LineLoggerService } from '@bratislava/log-nest'
+import { timingSafeStringEqual } from '@konto-shared/utils/crypto'
 import { Injectable } from '@nestjs/common'
 import * as jwt from 'jsonwebtoken'
-import { timingSafeStringEqual } from 'konto-shared/crypto'
 
 import BaConfigService from '../config/ba-config.service'
 import { PrismaService } from '../prisma/prisma.service'

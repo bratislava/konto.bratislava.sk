@@ -1,8 +1,8 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
 import { HttpStatus } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
 import Handlebars from 'handlebars'
 import type { Mock } from 'vitest'
 

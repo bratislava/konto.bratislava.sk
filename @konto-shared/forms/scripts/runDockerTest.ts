@@ -1,4 +1,3 @@
-import { get as getAppRootDir } from 'app-root-dir'
 import { execSync } from 'child_process'
 import * as path from 'path'
 
@@ -10,12 +9,12 @@ import * as path from 'path'
  */
 const bakeTargets = {
   'test-local': {
-    target: 'forms-shared-test-local',
-    image: 'forms-shared-docker-runner:test-local',
+    target: 'konto-shared-forms-test-local',
+    image: 'konto-shared-forms-docker-runner:test-local',
   },
   'test-local-update': {
-    target: 'forms-shared-test-local-update',
-    image: 'forms-shared-docker-runner:test-local-update',
+    target: 'konto-shared-forms-test-local-update',
+    image: 'konto-shared-forms-docker-runner:test-local-update',
   },
 } as const
 
@@ -50,10 +49,9 @@ async function main() {
 
   const { target, image: imageName } = bakeTargets[targetName]
 
-  const appRoot = getAppRootDir()
-  const projectRoot =
-    path.basename(appRoot) === 'forms-shared' ? appRoot : path.join(appRoot, 'forms-shared')
-  const workspaceRoot = path.resolve(projectRoot, '..')
+  // This script is in `@konto-shared/forms/scripts`.
+  const projectRoot = path.resolve(import.meta.dirname, '..')
+  const workspaceRoot = path.resolve(projectRoot, '../..')
 
   console.log(`Starting Docker process for target: ${targetName}`)
 
@@ -67,7 +65,7 @@ async function main() {
 
     if (targetName === 'test-local-update') {
       console.log('Configuring volume mounts for snapshot updates...')
-      runCommand += ` -v "${projectRoot}:/app/forms-shared" -v /app/forms-shared/node_modules -v /app/node_modules`
+      runCommand += ` -v "${projectRoot}:/app/@konto-shared/forms" -v /app/@konto-shared/forms/node_modules -v /app/node_modules`
     }
 
     runCommand += ` ${imageName}`

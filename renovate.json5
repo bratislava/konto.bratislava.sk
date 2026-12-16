@@ -51,6 +51,12 @@
       commitMessageSuffix: 'in {{parentDir}}',
     },
     {
+      description: 'The same for the packages in @konto-shared, which sit one level deeper.',
+      matchFileNames: ['@konto-shared/*/package.json'],
+      additionalBranchPrefix: 'konto-shared-{{parentDir}}-',
+      commitMessageSuffix: 'in @konto-shared/{{parentDir}}',
+    },
+    {
       description: 'Only security updates open PRs on their own; everything else waits for approval in the Dependency Dashboard. next is kept security-only; Strapi upgrades are done deliberately, as CI only builds the CMS and does not test it.',
       matchFileNames: ['next/package.json', 'strapi/package.json'],
       dependencyDashboardApproval: true,
@@ -77,11 +83,11 @@
       minimumReleaseAge: null,
     },
     {
-      description: 'Tailwind is compiled into forms-shared/src/generated-assets, and the verifyAssets test fails until the assets are regenerated.',
-      matchFileNames: ['forms-shared/package.json'],
+      description: 'Tailwind is compiled into @konto-shared/forms/src/generated-assets, and the verifyAssets test fails until the assets are regenerated.',
+      matchFileNames: ['@konto-shared/forms/package.json'],
       matchPackageNames: ['@tailwindcss/postcss', 'tailwindcss', 'postcss'],
       prBodyNotes: [
-        '⚠️ Run `pnpm run generate-assets` in `forms-shared` and commit the result, otherwise the `verifyAssets` test fails.',
+        '⚠️ Run `pnpm run generate-assets` in `@konto-shared/forms` and commit the result, otherwise the `verifyAssets` test fails.',
       ],
     },
     {

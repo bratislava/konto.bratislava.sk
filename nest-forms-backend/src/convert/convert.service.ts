@@ -1,33 +1,33 @@
 import { Readable } from 'node:stream'
 
 import { ErrorEnum, ErrorFactoryService } from '@bratislava/log-nest'
-import { Injectable, StreamableFile } from '@nestjs/common'
-import type { GenericObjectType } from '@rjsf/utils' with {
-  'resolution-mode': 'import',
-}
-import { Response } from 'express'
 import {
   FormDefinition,
   FormDefinitionSlovenskoSk,
   isSlovenskoSkFormDefinition,
   isSlovenskoSkTaxFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import { getFormDefinitionBySlug } from 'forms-shared/definitions/getFormDefinitionBySlug'
-import { ClientFileInfo } from 'forms-shared/form-files/fileStatus'
-import { mergeClientAndServerFilesSummary } from 'forms-shared/form-files/mergeClientAndServerFiles'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { getFormDefinitionBySlug } from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import { ClientFileInfo } from '@konto-shared/forms/form-files/fileStatus'
+import { mergeClientAndServerFilesSummary } from '@konto-shared/forms/form-files/mergeClientAndServerFiles'
 import {
   extractJsonFromSlovenskoSkXml,
   ExtractJsonFromSlovenskoSkXmlError,
-} from 'forms-shared/slovensko-sk/extractJson'
-import { generateSlovenskoSkXmlObject } from 'forms-shared/slovensko-sk/generateXml'
-import { buildSlovenskoSkXml } from 'forms-shared/slovensko-sk/xmlBuilder'
-import { getFormSummary } from 'forms-shared/summary/summary'
-import { renderSummaryPdf } from 'forms-shared/summary-pdf/renderSummaryPdf'
-import { validateSummary } from 'forms-shared/summary-renderer/validateSummary'
+} from '@konto-shared/forms/slovensko-sk/extractJson'
+import { generateSlovenskoSkXmlObject } from '@konto-shared/forms/slovensko-sk/generateXml'
+import { buildSlovenskoSkXml } from '@konto-shared/forms/slovensko-sk/xmlBuilder'
+import { getFormSummary } from '@konto-shared/forms/summary/summary'
+import { renderSummaryPdf } from '@konto-shared/forms/summary-pdf/renderSummaryPdf'
+import { validateSummary } from '@konto-shared/forms/summary-renderer/validateSummary'
 import {
   versionCompareIsContinuable,
   versionCompareRequiresConfirmationImportXml,
-} from 'forms-shared/versioning/version-compare'
+} from '@konto-shared/forms/versioning/version-compare'
+import { Injectable, StreamableFile } from '@nestjs/common'
+import type { GenericObjectType } from '@rjsf/utils' with {
+  'resolution-mode': 'import',
+}
+import { Response } from 'express'
 import { chromium } from 'playwright'
 
 import BaConfigService from '../config/ba-config.service'

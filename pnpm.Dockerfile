@@ -11,7 +11,7 @@
 #
 # The musl build is made for Alpine, but it also runs on Debian because it
 # brings everything it needs with it. All our images are Alpine except the
-# forms-shared test image (forms-shared/Dockerfile.test), which is Debian
+# @konto-shared/forms test image (@konto-shared/forms/Dockerfile.test), which is Debian
 # because Playwright's Chromium does not support Alpine. Thanks to musl, both
 # can use the same download. The glibc build does not run on Alpine; it fails
 # there with a confusing "not found".

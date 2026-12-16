@@ -121,7 +121,7 @@ jobs:
         background: true
         run: pnpm --filter "$E2E_PACKAGE" exec playwright install --with-deps chromium
 
-      # The suite imports `forms-shared/example-forms/...`, which resolve to
+      # The suite imports `@konto-shared/forms/example-forms/...`, which resolve to
       # `dist` through the package's `exports` map, so it has to be compiled.
       # Same Turborepo remote cache as the image build, so an unchanged package
       # is restored rather than rebuilt.

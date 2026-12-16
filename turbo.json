@@ -21,16 +21,13 @@
       "dependsOn": ["^build"],
       "outputs": []
     },
-    "forms-shared#build": {
+    "@konto-shared/forms#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
-    "konto-shared#build": {
+    "@konto-shared/utils#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
-    },
-    "konto-shared#test": {
-      "outputs": []
     },
     "openapi-clients#build": {
       "dependsOn": ["^build"],
@@ -41,17 +38,13 @@
       "outputs": ["dist/**"]
     },
     "nest-city-account#test": {
-      "dependsOn": ["^build", "konto-shared#test"],
+      "dependsOn": ["^build"],
       "passThroughEnv": ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH", "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD"],
       "outputs": []
     },
     "nest-forms-backend#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
-    },
-    "nest-forms-backend#test": {
-      "dependsOn": ["^build", "konto-shared#test"],
-      "outputs": []
     },
     "nest-forms-backend#test:e2e": {
       "dependsOn": ["^build"],
@@ -68,17 +61,9 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },
-    "nest-tax-backend#test": {
-      "dependsOn": ["^build", "konto-shared#test"],
-      "outputs": []
-    },
     "nest-clamav-scanner#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
-    },
-    "nest-clamav-scanner#test": {
-      "dependsOn": ["^build", "konto-shared#test"],
-      "outputs": []
     },
     "city-account-next#build": {
       "dependsOn": ["^build"],

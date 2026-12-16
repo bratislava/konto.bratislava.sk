@@ -4,19 +4,19 @@ import {
   LineLoggerService,
 } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { HttpStatus } from '@nestjs/common'
-import { Test, TestingModule } from '@nestjs/testing'
-import { MailgunTemplateEnum } from 'forms-shared/definitions/emailFormTypes'
+import { MailgunTemplateEnum } from '@konto-shared/forms/definitions/emailFormTypes'
 import {
   FormDefinitionEmail,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
-import * as getFormDefinitionBySlug from 'forms-shared/definitions/getFormDefinitionBySlug'
-import * as formDataExtractors from 'forms-shared/form-utils/formDataExtractors'
-import * as baOmitExtraData from 'forms-shared/form-utils/omitExtraData'
-import { FormSendPolicy } from 'forms-shared/send-policy/sendPolicy'
-import * as renderSummaryEmail from 'forms-shared/summary-email/renderSummaryEmail'
-import { ClusterEnv } from 'konto-shared/env'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import * as getFormDefinitionBySlug from '@konto-shared/forms/definitions/getFormDefinitionBySlug'
+import * as formDataExtractors from '@konto-shared/forms/form-utils/formDataExtractors'
+import * as baOmitExtraData from '@konto-shared/forms/form-utils/omitExtraData'
+import { FormSendPolicy } from '@konto-shared/forms/send-policy/sendPolicy'
+import * as renderSummaryEmail from '@konto-shared/forms/summary-email/renderSummaryEmail'
+import { ClusterEnv } from '@konto-shared/utils/env'
+import { HttpStatus } from '@nestjs/common'
+import { Test, TestingModule } from '@nestjs/testing'
 import type { Mocked, MockInstance } from 'vitest'
 
 import prismaMock from '../../../../test/singleton'
@@ -46,10 +46,10 @@ import {
 } from '../../errors/email-forms.errors.enum'
 import EmailFormsService from '../email-forms.service'
 
-vi.mock('forms-shared/definitions/getFormDefinitionBySlug')
-vi.mock('forms-shared/summary-email/renderSummaryEmail')
-vi.mock('forms-shared/form-utils/omitExtraData')
-vi.mock('forms-shared/form-utils/formDataExtractors')
+vi.mock('@konto-shared/forms/definitions/getFormDefinitionBySlug')
+vi.mock('@konto-shared/forms/summary-email/renderSummaryEmail')
+vi.mock('@konto-shared/forms/form-utils/omitExtraData')
+vi.mock('@konto-shared/forms/form-utils/formDataExtractors')
 
 const formId = 'test-form-id'
 const userEmail = 'test@example.com'
@@ -253,7 +253,7 @@ describe('EmailFormsService', () => {
       ).mockImplementation(
         (
           await vi.importActual<typeof formDataExtractors>(
-            'forms-shared/form-utils/formDataExtractors',
+            '@konto-shared/forms/form-utils/formDataExtractors',
           )
         ).extractEmailFormAddress,
       )

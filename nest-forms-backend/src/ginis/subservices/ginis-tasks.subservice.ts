@@ -3,10 +3,10 @@ import {
   HandleErrors,
   LineLoggerService,
 } from '@bratislava/log-nest'
+import { formDefinitions } from '@konto-shared/forms/definitions/formDefinitions'
+import { isSlovenskoSkFormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
 import { Injectable } from '@nestjs/common'
 import { Cron, CronExpression } from '@nestjs/schedule'
-import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
-import { isSlovenskoSkFormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
 
 import { Forms, FormState } from '../../generated/prisma/client'
 import PrismaService from '../../prisma/prisma.service'

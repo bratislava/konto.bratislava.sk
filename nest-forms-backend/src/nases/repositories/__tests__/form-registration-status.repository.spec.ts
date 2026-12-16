@@ -1,8 +1,8 @@
-import { Test } from '@nestjs/testing'
 import {
   FormDefinitionSlovenskoSk,
   FormDefinitionType,
-} from 'forms-shared/definitions/formDefinitionTypes'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { Test } from '@nestjs/testing'
 
 import prismaMock from '../../../../test/singleton'
 import { FormRegistrationStatus } from '../../../generated/prisma/client'

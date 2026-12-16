@@ -1,14 +1,8 @@
 # konto-shared
 
 Utils shared by the konto services, so that each lives in one place instead of a copy per
-service. Import a module by its path, e.g. `konto-shared/env`, so a service only loads what it
-uses.
-
-| Module                      | Contents                                                                                             |
-| --------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `konto-shared/env`          | `Env*` decorators for the environment class, `validateEnvironmentVariables`, `NodeEnv`, `ClusterEnv` |
-| `konto-shared/crypto`       | `timingSafeStringEqual`                                                                              |
-| `konto-shared/birth-number` | `addSlashToBirthNumber`                                                                              |
+service. Each file in `src` is a module: import it by its path, e.g. `konto-shared/env`, so a
+service only loads what it uses.
 
 Run `pnpm run build` after a change: the services use the built `dist`. Their Docker images copy
 it, see `COPY ... /app/konto-shared/dist` in their Dockerfiles.

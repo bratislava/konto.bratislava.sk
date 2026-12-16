@@ -71,7 +71,7 @@
     "@nestjs/testing": "12.3.2",
     "@tsconfig/node26": "catalog:",
     "@types/express": "5.0.6",
-    "@types/lodash": "4.17.27",
+    "@types/lodash": "4.17.28",
     "@types/mssql": "12.3.0",
     "@types/node": "catalog:",
     "@types/qrcode": "1.5.6",

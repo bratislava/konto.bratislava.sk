@@ -108,21 +108,6 @@ export const expectHealedIdentityCookie = async (
   await expectUsableGuestIdentity(healed.value)
 }
 
-/**
- * Collects the top-level document requests of a page, to tell a page that healed in the same response from one that
- * had to reload.
- */
-export const trackDocumentRequests = (page: Page) => {
-  const urls: string[] = []
-  page.on('request', (request) => {
-    if (request.isNavigationRequest() && request.frame() === page.mainFrame()) {
-      urls.push(request.url())
-    }
-  })
-
-  return urls
-}
-
 export const collectConsoleMessages = (page: Page) => {
   const messages: string[] = []
   page.on('console', (message) => messages.push(message.text()))

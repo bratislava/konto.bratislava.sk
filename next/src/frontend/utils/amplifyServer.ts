@@ -29,8 +29,9 @@ import { ROUTES } from '@/src/utils/routes'
 /**
  * Cognito errors meaning the identity ID stored in the cookie can't be used: it doesn't exist
  * (`ResourceNotFoundException`), it is linked to a user and used without that user's tokens (`NotAuthorizedException`:
- * "Access to Identity '…' is forbidden"), or it is malformed (`ValidationException`). Amplify then throws on every
- * request and never replaces the cookie: https://github.com/aws-amplify/amplify-js/issues/14975
+ * "Access to Identity '…' is forbidden"), or it is malformed (`ValidationException`). Since @aws-amplify/auth 6.22.0,
+ * Amplify replaces such a cookie by itself for a guest, but for a signed-in user it still throws on every request and
+ * never replaces the cookie: https://github.com/aws-amplify/amplify-js/issues/14975
  */
 const unusableIdentityIdErrorNames = new Set([
   'ResourceNotFoundException',
@@ -245,10 +246,11 @@ export const amplifyGetServerSideProps = <
         throw error.authError
       }
 
-      // Retry once without the cookie, so Amplify gets a new identity ID: a new guest identity, or the signed-in user's
-      // own one. The Amplify server context reads cookies from `context.req.cookies` when it is created, so removing the
-      // cookie there is enough. The deletion makes the browser drop it too; for a guest, the new identity ID set by the
-      // retry comes after it in the response and replaces it.
+      // Retry once without the cookie, so Amplify gets a new identity ID. In practice this is for a signed-in user, who
+      // gets their own one: for a guest, Amplify replaces the cookie by itself. The Amplify server context reads cookies
+      // from `context.req.cookies` when it is created, so removing the cookie there is enough. The deletion makes the
+      // browser drop it too; if a guest does get here, the new identity ID set by the retry comes after it in the
+      // response and replaces it.
       const { [cookieName]: unusableIdentityId, ...otherCookies } = context.req.cookies
       logger.warn(
         `[AUTH] Unusable identity ID ${unusableIdentityId} in cookie (${error.authError.name}: ${error.authError.message}), retrying without it`,

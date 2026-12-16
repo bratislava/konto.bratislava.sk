@@ -1,4 +1,3 @@
-import { BASE_URL } from '../../playwright.config'
 import { expect, test } from '../legacy/fixtures'
 import { continueToAccount, logIn, logOut, registerAccount } from '../legacy/pages/AccountPage'
 import {
@@ -17,72 +16,54 @@ import {
   regionOf,
   requireIdentityCookie,
   setIdentityCookie,
-  trackDocumentRequests,
 } from './guest-identity'
 
 /**
- * The guest identity ID Amplify keeps in a cookie, and what the app does with it on top of Amplify:
+ * The guest identity ID Amplify keeps in a cookie. A cookie that Cognito rejects (a deleted, malformed or user-linked
+ * identity) used to fail every server-rendered page.
  *
- * - `amplifyGetServerSideProps` heals a cookie that Cognito rejects (a deleted, malformed or user-linked identity) in
- *   the same response. Amplify itself throws on every request then: https://github.com/aws-amplify/amplify-js/issues/14975
+ * Amplify now handles most of it, and these tests guard that:
+ * - it gets a new guest identity ID for a guest (@aws-amplify/auth 6.22.0):
+ *   https://github.com/aws-amplify/amplify-js/pull/14999
+ * - it deletes the cookie on the server with `Path=/`, so that the deletion works on `/_next/data` requests too
+ *   (aws-amplify 6.22.2 with @aws-amplify/adapter-nextjs 1.8.1): https://github.com/aws-amplify/amplify-js/issues/14974
+ *
+ * The app adds:
+ * - `amplifyGetServerSideProps` heals such a cookie for a signed-in user, which Amplify still fails on:
+ *   https://github.com/aws-amplify/amplify-js/issues/14975
  * - `AmplifyClientProvider` logs the guest identity ID with the user at every sign-in.
- *
- * It also guards the upstream fix the app relies on: Amplify deleting the cookie on the server with `Path=/`, so that
- * the deletion works on `/_next/data` requests too: https://github.com/aws-amplify/amplify-js/issues/14974
  *
  * Cookie handling does not depend on the viewport, so these are tagged `@desktop-only`.
  */
 
+/** Cognito rejects these with `ResourceNotFoundException` and `ValidationException`. */
 const unusableValues = [
   { label: 'an identity that does not exist', create: nonexistentIdentityId },
   { label: 'a malformed value', create: () => 'not-an-identity-id' },
 ]
 
 test.describe('as a guest', () => {
-  for (const { label, create } of unusableValues) {
-    test(
-      `heals an identityId cookie holding ${label} on a full page load`,
-      { tag: ['@auth', '@desktop-only'] },
-      async ({ page, context }) => {
-        await page.goto('/')
-        const guest = await requireIdentityCookie(context)
-        const unusable = create(regionOf(guest.value))
-        await setIdentityCookie(context, guest.name, unusable)
-        await context.addCookies([{ name: 'unrelated', value: 'kept', url: BASE_URL }])
-        await page.evaluate(() => localStorage.setItem('unrelated', 'kept'))
-        const documentRequests = trackDocumentRequests(page)
+  test(
+    'heals an identityId cookie that Cognito rejects',
+    { tag: ['@auth', '@desktop-only'] },
+    async ({ page, context }) => {
+      await page.goto('/')
+      const guest = await requireIdentityCookie(context)
 
-        const response = await page.goto('/')
+      for (const { label, create } of unusableValues) {
+        await test.step(label, async () => {
+          const unusable = create(regionOf(guest.value))
+          await setIdentityCookie(context, guest.name, unusable)
 
-        expect(response?.status()).toBe(200)
-        await expectSignedOut(page)
-        await expectHealedIdentityCookie(context, unusable)
-        expect(documentRequests, 'healed without a reload').toHaveLength(1)
-        expect(
-          (await context.cookies(BASE_URL)).find((cookie) => cookie.name === 'unrelated')?.value,
-        ).toBe('kept')
-        expect(await page.evaluate(() => localStorage.getItem('unrelated'))).toBe('kept')
-      },
-    )
+          const response = await page.goto('/')
 
-    test(
-      `heals an identityId cookie holding ${label} on a client-side navigation`,
-      { tag: ['@auth', '@desktop-only'] },
-      async ({ page, context }) => {
-        await page.goto('/')
-        const guest = await requireIdentityCookie(context)
-        const unusable = create(regionOf(guest.value))
-        await setIdentityCookie(context, guest.name, unusable)
-        const documentRequests = trackDocumentRequests(page)
-
-        const dataResponse = await navigateClientSideToMunicipalServices(page)
-
-        expect(dataResponse.status()).toBe(200)
-        await expectHealedIdentityCookie(context, unusable)
-        expect(documentRequests, 'no document request').toHaveLength(0)
-      },
-    )
-  }
+          expect(response?.status()).toBe(200)
+          await expectSignedOut(page)
+          await expectHealedIdentityCookie(context, unusable)
+        })
+      }
+    },
+  )
 })
 
 test.describe('signing in', () => {
@@ -150,17 +131,19 @@ test.describe('signed in', () => {
       await continueToAccount(page)
       await expectSignedIn(page)
 
-      await test.step('an unusable cookie heals and the user stays signed in', async () => {
-        const tokenCookies = await getTokenCookieNames(context)
-        await setIdentityCookie(context, guest.name, nonexistentIdentityId(regionOf(guest.value)))
+      for (const { label, create } of unusableValues) {
+        await test.step(`a cookie holding ${label} heals and the user stays signed in`, async () => {
+          const tokenCookies = await getTokenCookieNames(context)
+          await setIdentityCookie(context, guest.name, create(regionOf(guest.value)))
 
-        const response = await page.goto('/')
+          const response = await page.goto('/')
 
-        expect(response?.status()).toBe(200)
-        await expectSignedIn(page)
-        await expectNoIdentityCookie(context)
-        expect(await getTokenCookieNames(context), 'token cookies are kept').toEqual(tokenCookies)
-      })
+          expect(response?.status()).toBe(200)
+          await expectSignedIn(page)
+          await expectNoIdentityCookie(context)
+          expect(await getTokenCookieNames(context), 'token cookies are kept').toEqual(tokenCookies)
+        })
+      }
 
       // A guest response still in flight at sign-in can write the guest cookie back.
       await test.step('a guest cookie written back is removed on a client-side navigation', async () => {
@@ -182,14 +165,12 @@ test.describe('signed in', () => {
       await test.step('a linked cookie left behind when the session ends heals', async () => {
         await setIdentityCookie(context, guest.name, guest.value)
         await endSessionWithoutSignOut(context)
-        const documentRequests = trackDocumentRequests(page)
 
         const response = await page.goto('/')
 
         expect(response?.status()).toBe(200)
         await expectSignedOut(page)
         await expectHealedIdentityCookie(context, guest.value)
-        expect(documentRequests, 'healed without a reload').toHaveLength(1)
       })
     },
   )

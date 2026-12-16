@@ -106,7 +106,7 @@
     "@next/bundle-analyzer": "16.4.6",
     "@react-types/shared": "catalog:",
     "@svgr/webpack": "8.1.0",
-    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/js-cookie": "3.0.6",
     "@types/lodash": "4.17.27",
     "@types/mime-types": "3.0.1",
@@ -124,7 +124,7 @@
     "postcss": "8.5.33",
     "prettier": "3.10.1",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "tailwindcss": "4.3.5",
+    "tailwindcss": "4.3.3",
     "ts-node": "10.9.2",
     "tsc-alias": "1.9.10",
     "typescript": "6.0.3"

@@ -70,7 +70,7 @@
   },
   "devDependencies": {
     "@fontsource/inter": "5.3.0",
-    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/app-root-dir": "0.1.4",
     "@types/archiver": "8.0.0",
     "@types/jest-image-snapshot": "6.4.2",
@@ -98,7 +98,7 @@
     "prompts": "2.4.2",
     "rimraf": "6.1.4",
     "string-to-template-literal": "3.0.0",
-    "tailwindcss": "4.3.5",
+    "tailwindcss": "4.3.3",
     "tmp-promise": "3.0.3",
     "tsdown": "0.23.7",
     "tsx": "4.23.15",

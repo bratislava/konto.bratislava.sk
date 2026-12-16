@@ -29,6 +29,20 @@
   // openapitools.json, custom.regex for the Renovate version in the workflow
   // (all below).
   enabledManagers: ['npm', 'github-actions', 'custom.jsonata', 'custom.regex'],
+  // .github/release.yml puts PRs with this label in the "Dependencies" section
+  // of the release notes.
+  labels: ['dependencies'],
+  // Re-resolves pnpm-lock.yaml in one PR a week. Renovate's security PRs only
+  // update dependencies listed in a package.json, so this is what fixes the
+  // vulnerable transitive ones, when the fixed version fits the range of the
+  // package that depends on them.
+  lockFileMaintenance: {
+    enabled: true,
+    // Almost every merge to master changes pnpm-lock.yaml, so the open PR would
+    // conflict and be regenerated, and wait for a CI approval, almost every
+    // day.
+    updateNotScheduled: false,
+  },
   packageRules: [
     {
       description: 'Dependencies outside the catalog are updated per package, never across packages in one PR.',
@@ -45,6 +59,17 @@
       description: 'Majors usually need migration work, so they are created only after approval in the Dependency Dashboard.',
       matchUpdateTypes: ['major'],
       dependencyDashboardApproval: true,
+    },
+    {
+      description: 'Lock file maintenance re-resolves the one pnpm-lock.yaml of the workspace, so the first rule would open the same PR once per package. It also covers next and strapi, so it does not wait for their approval.',
+      matchUpdateTypes: ['lockFileMaintenance'],
+      additionalBranchPrefix: '',
+      commitMessageSuffix: '',
+      dependencyDashboardApproval: false,
+      // Renovate creates lock file maintenance last, after every other update,
+      // so with prHourlyLimit and prConcurrentLimit it would wait until all of
+      // them are done. It fixes most security alerts, so it goes first.
+      prPriority: 5,
     },
     {
       description: 'Our own packages are exempt from the release age wait, as in pnpm.',

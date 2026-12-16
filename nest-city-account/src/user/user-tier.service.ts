@@ -27,6 +27,7 @@ export class UserTierService {
     newTier: CognitoUserAttributesTierEnum,
     accountType: CognitoUserAccountTypesEnum
   ): Promise<void> {
+    // TODO: Not atomic: when the database write below fails, Cognito and the database disagree.
     // Update tier in Cognito
     await this.cognitoSubservice.changeTier(userId, newTier)
 

@@ -1037,8 +1037,8 @@ importers:
         specifier: 9.0.10
         version: 9.0.10
       '@types/lodash':
-        specifier: 4.17.27
-        version: 4.17.27
+        specifier: 4.17.28
+        version: 4.17.28
       '@types/mime-types':
         specifier: 3.0.1
         version: 3.0.1
@@ -8310,6 +8310,9 @@ packages:
 
   '@types/lodash@4.17.27':
     resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
+
+  '@types/lodash@4.17.28':
+    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
   '@types/long@4.0.2':
     resolution: {integrity: sha512-MqTGEo5bj5t157U6fA/BiDynNkn0YknVdh48CMPkTSpFTVmvao5UQmm7uEF6xBEo7qIMAlY/JSleYaE6VOdpaA==}
@@ -24760,7 +24763,7 @@ snapshots:
       '@strapi/permissions': 5.63.0(ts-toolbelt@9.6.0)
       '@strapi/utils': 5.63.0(ts-toolbelt@9.6.0)
       '@types/json-logic-js': 2.0.8
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       commander: 8.3.0
       croner: 10.0.1
       json-logic-js: 2.0.5
@@ -25574,6 +25577,8 @@ snapshots:
       '@types/node': 26.6.12
 
   '@types/lodash@4.17.27': {}
+
+  '@types/lodash@4.17.28': {}
 
   '@types/long@4.0.2': {}
 
@@ -34103,7 +34108,7 @@ snapshots:
     dependencies:
       '@juggle/resize-observer': 3.4.0
       '@types/is-hotkey': 0.1.10
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       direction: 1.0.4
       is-hotkey: 0.1.8
       is-plain-object: 5.0.0
@@ -35898,7 +35903,7 @@ snapshots:
   yup@0.32.9:
     dependencies:
       '@babel/runtime': 7.29.7
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       lodash: 4.18.1
       lodash-es: 4.18.1
       nanoclone: 0.2.1

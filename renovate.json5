@@ -14,8 +14,6 @@
     'group:turboMonorepo',
     'group:playwrightMonorepo',
   ],
-  // TEMPORARY, dry run test only: read dependencies from this branch.
-  baseBranchPatterns: ['renovate-dry-run-test'],
   timezone: 'Europe/Bratislava',
   // New update PRs are opened on Monday morning only. The window spans several
   // hourly runs, as prHourlyLimit lets each hour open only 2 new PRs. Security
@@ -63,6 +61,13 @@
       description: 'Majors usually need migration work, so they are created only after approval in the Dependency Dashboard.',
       matchUpdateTypes: ['major'],
       dependencyDashboardApproval: true,
+    },
+    {
+      description: 'Lock file maintenance re-resolves the one pnpm-lock.yaml of the workspace, so the first rule would open the same PR once per package. It also covers next and strapi, so it does not wait for their approval.',
+      matchUpdateTypes: ['lockFileMaintenance'],
+      additionalBranchPrefix: '',
+      commitMessageSuffix: '',
+      dependencyDashboardApproval: false,
     },
     {
       description: 'Our own packages are exempt from the release age wait, as in pnpm.',

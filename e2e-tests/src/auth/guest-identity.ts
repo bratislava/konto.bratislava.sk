@@ -13,13 +13,21 @@ import { BASE_URL } from '../../playwright.config'
 
 export type IdentityCookie = { name: string; value: string }
 
+/**
+ * The identityId cookie, with its value decoded. Amplify writes it percent-encoded on the server (`eu-central-1%3A…`,
+ * since @aws-amplify/adapter-nextjs 1.8.2) but with a plain `:` on the client (js-cookie), so the raw value depends on
+ * which side wrote it last.
+ */
 export const getIdentityCookie = async (
   context: BrowserContext,
-): Promise<IdentityCookie | undefined> =>
-  (await context.cookies(BASE_URL)).find(
+): Promise<IdentityCookie | undefined> => {
+  const cookie = (await context.cookies(BASE_URL)).find(
     (cookie) =>
       cookie.name.startsWith('com.amplify.Cognito.') && cookie.name.endsWith('.identityId'),
   )
+
+  return cookie && { name: cookie.name, value: decodeURIComponent(cookie.value) }
+}
 
 /** The guest identityId cookie, which the current page must have set. */
 export const requireIdentityCookie = async (context: BrowserContext): Promise<IdentityCookie> => {

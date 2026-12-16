@@ -2,7 +2,6 @@ import {
   ErrorEnum,
   ErrorFactoryService,
   ErrorResponseEnum,
-  LineLoggerService,
   LogAllowList,
 } from '@bratislava/log-nest'
 import { Body, Controller, Param, Post, UseGuards } from '@nestjs/common'
@@ -40,7 +39,6 @@ export default class FormSenderController {
     private readonly formSenderService: FormSenderService,
     private readonly errorFactoryService: ErrorFactoryService,
     private readonly nasesContactsService: NasesContactsService,
-    private readonly logger: LineLoggerService,
   ) {}
 
   @ApiOperation({
@@ -109,14 +107,14 @@ export default class FormSenderController {
       json: true,
     }) as JwtNasesPayload
 
-    // eslint-disable-next-line @typescript-eslint/no-misused-spread -- we are spreading a DTO object, which is not a problem
-    const updateData = { ...data, eidToken: undefined }
-
-    // TODO temp SEND_TO_NASES_ERROR log, remove
-    this.logger.log(
-      `Signed data from request for formId ${formId} before send:`,
-      updateData.formSignature,
-    )
+    const updateData: UpdateFormRequestDto = {
+      ...(data.formDataJson !== undefined && {
+        formDataJson: data.formDataJson,
+      }),
+      ...(data.formSignature !== undefined && {
+        formSignature: data.formSignature,
+      }),
+    }
 
     await this.formsService.updateFormEid(formId, nasesUser, updateData, user)
 

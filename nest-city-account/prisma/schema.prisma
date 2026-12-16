@@ -376,6 +376,9 @@ model OAuth2Data {
   accessTokenExpiresAt DateTime?
   idTokenEnc           String?
   refreshTokenEnc      String?
+
+  // Cognito sub of the user whose tokens are stored; only they may complete the authorization
+  userSub String?
 }
 
 model BloomreachOutbox {

@@ -82,7 +82,8 @@
           "description": "",
           "placeholder": "",
           "visible": true,
-          "editable": true
+          "editable": true,
+          "mainField": "overrideTitle"
         },
         "list": {
           "label": "card",
@@ -100,6 +101,20 @@
         },
         "list": {
           "label": "description",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "searchKeywords": {
+        "edit": {
+          "label": "Kľúčové slová pre vyhľadávanie",
+          "description": "Synonymá oddelené čiarkou, napr. vstupenky, lístky. Nezobrazujú sa, používajú sa len pri vyhľadávaní.",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "searchKeywords",
           "searchable": true,
           "sortable": true
         }
@@ -225,7 +240,8 @@
           "description": "",
           "placeholder": "",
           "visible": true,
-          "editable": true
+          "editable": true,
+          "mainField": "label"
         },
         "list": {
           "label": "links",
@@ -315,13 +331,6 @@
       }
     },
     "layouts": {
-      "list": [
-        "id",
-        "title",
-        "updatedAt",
-        "categories",
-        "form"
-      ],
       "edit": [
         [
           {
@@ -410,7 +419,20 @@
             "name": "card",
             "size": 12
           }
+        ],
+        [
+          {
+            "name": "searchKeywords",
+            "size": 12
+          }
         ]
+      ],
+      "list": [
+        "id",
+        "title",
+        "updatedAt",
+        "categories",
+        "form"
       ]
     },
     "uid": "api::municipal-service.municipal-service"

@@ -101,6 +101,41 @@ export interface AdminApiTokenPermission extends Struct.CollectionTypeSchema {
   }
 }
 
+export interface AdminAuditLog extends Struct.CollectionTypeSchema {
+  collectionName: 'strapi_audit_logs'
+  info: {
+    displayName: 'Audit Log'
+    pluralName: 'audit-logs'
+    singularName: 'audit-log'
+  }
+  options: {
+    draftAndPublish: false
+    timestamps: false
+  }
+  pluginOptions: {
+    'content-manager': {
+      visible: false
+    }
+    'content-type-builder': {
+      visible: false
+    }
+  }
+  attributes: {
+    action: Schema.Attribute.String & Schema.Attribute.Required
+    createdAt: Schema.Attribute.DateTime
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private
+    date: Schema.Attribute.DateTime & Schema.Attribute.Required
+    locale: Schema.Attribute.String & Schema.Attribute.Private
+    localizations: Schema.Attribute.Relation<'oneToMany', 'admin::audit-log'> &
+      Schema.Attribute.Private
+    payload: Schema.Attribute.JSON
+    publishedAt: Schema.Attribute.DateTime
+    updatedAt: Schema.Attribute.DateTime
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private
+    user: Schema.Attribute.Relation<'oneToOne', 'admin::user'>
+  }
+}
+
 export interface AdminPermission extends Struct.CollectionTypeSchema {
   collectionName: 'admin_permissions'
   info: {
@@ -385,6 +420,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime
     registrationToken: Schema.Attribute.String & Schema.Attribute.Private
     resetPasswordToken: Schema.Attribute.String & Schema.Attribute.Private
+    resetPasswordTokenExpiresAt: Schema.Attribute.DateTime & Schema.Attribute.Private
     roles: Schema.Attribute.Relation<'manyToMany', 'admin::role'> & Schema.Attribute.Private
     updatedAt: Schema.Attribute.DateTime
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private
@@ -780,6 +816,7 @@ export interface ApiMunicipalServiceMunicipalService extends Struct.CollectionTy
     moreInformationUrl: Schema.Attribute.String
     pageHeaderText: Schema.Attribute.Text
     publishedAt: Schema.Attribute.DateTime
+    searchKeywords: Schema.Attribute.Text
     sections: Schema.Attribute.DynamicZone<
       [
         'sections.richtext',
@@ -821,6 +858,20 @@ export interface ApiMunicipalServicesPageMunicipalServicesPage extends Struct.Si
       'api::municipal-services-page.municipal-services-page'
     > &
       Schema.Attribute.Private
+    pinnedServices: Schema.Attribute.Component<'blocks.pinned-municipal-service', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3
+        },
+        number
+      >
+    pinnedServicesLegalPerson: Schema.Attribute.Component<'blocks.pinned-municipal-service', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3
+        },
+        number
+      >
     publishedAt: Schema.Attribute.DateTime
     services: Schema.Attribute.Relation<'oneToMany', 'api::municipal-service.municipal-service'>
     servicesLegalPerson: Schema.Attribute.Relation<
@@ -854,16 +905,25 @@ export interface PluginContentReleasesRelease extends Struct.CollectionTypeSchem
     actions: Schema.Attribute.Relation<'oneToMany', 'plugin::content-releases.release-action'>
     createdAt: Schema.Attribute.DateTime
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private
+    failureReason: Schema.Attribute.Enumeration<['missed_schedule', 'failed_before_upgrade']>
     locale: Schema.Attribute.String & Schema.Attribute.Private
     localizations: Schema.Attribute.Relation<'oneToMany', 'plugin::content-releases.release'> &
       Schema.Attribute.Private
     name: Schema.Attribute.String & Schema.Attribute.Required
     publishedAt: Schema.Attribute.DateTime
+    releaseCondition: Schema.Attribute.Enumeration<['all_or_nothing', 'allow_partial']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'all_or_nothing'>
     releasedAt: Schema.Attribute.DateTime
     scheduledAt: Schema.Attribute.DateTime
-    status: Schema.Attribute.Enumeration<['ready', 'blocked', 'failed', 'done', 'empty']> &
+    status: Schema.Attribute.Enumeration<
+      ['ready', 'blocked', 'failed', 'done', 'partial', 'empty']
+    > &
       Schema.Attribute.Required
     timezone: Schema.Attribute.String
+    totalPublishedEntries: Schema.Attribute.Integer
+    totalSkippedEntries: Schema.Attribute.Integer
+    totalUnpublishedEntries: Schema.Attribute.Integer
     updatedAt: Schema.Attribute.DateTime
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private
   }
@@ -899,7 +959,19 @@ export interface PluginContentReleasesReleaseAction extends Struct.CollectionTyp
       'plugin::content-releases.release-action'
     > &
       Schema.Attribute.Private
+    outcome: Schema.Attribute.Enumeration<
+      [
+        'published',
+        'unpublished',
+        'skipped_invalid',
+        'skipped_not_approved',
+        'skipped_error',
+        'skipped_held',
+        'skipped_missed',
+      ]
+    >
     publishedAt: Schema.Attribute.DateTime
+    reason: Schema.Attribute.JSON
     release: Schema.Attribute.Relation<'manyToOne', 'plugin::content-releases.release'>
     type: Schema.Attribute.Enumeration<['publish', 'unpublish']> & Schema.Attribute.Required
     updatedAt: Schema.Attribute.DateTime
@@ -1251,10 +1323,11 @@ export interface PluginUsersPermissionsUser extends Struct.CollectionTypeSchema 
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ContentTypeSchemas {
       'admin::api-token': AdminApiToken
       'admin::api-token-permission': AdminApiTokenPermission
+      'admin::audit-log': AdminAuditLog
       'admin::permission': AdminPermission
       'admin::role': AdminRole
       'admin::session': AdminSession

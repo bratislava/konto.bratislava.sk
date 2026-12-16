@@ -36,6 +36,9 @@
       "type": "text",
       "required": true
     },
+    "searchKeywords": {
+      "type": "text"
+    },
     "buttonText": {
       "type": "string",
       "required": true

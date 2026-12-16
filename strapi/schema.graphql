@@ -418,6 +418,29 @@ input ComponentBlocksMunicipalServiceLinkInput {
   url: String
 }
 
+type ComponentBlocksPinnedMunicipalService {
+  highlightText: String
+  highlightVariant: ENUM_COMPONENTBLOCKSPINNEDMUNICIPALSERVICE_HIGHLIGHTVARIANT!
+  id: ID!
+  service: MunicipalService
+}
+
+input ComponentBlocksPinnedMunicipalServiceFiltersInput {
+  and: [ComponentBlocksPinnedMunicipalServiceFiltersInput]
+  highlightText: StringFilterInput
+  highlightVariant: StringFilterInput
+  not: ComponentBlocksPinnedMunicipalServiceFiltersInput
+  or: [ComponentBlocksPinnedMunicipalServiceFiltersInput]
+  service: MunicipalServiceFiltersInput
+}
+
+input ComponentBlocksPinnedMunicipalServiceInput {
+  highlightText: String
+  highlightVariant: ENUM_COMPONENTBLOCKSPINNEDMUNICIPALSERVICE_HIGHLIGHTVARIANT
+  id: ID
+  service: ID
+}
+
 type ComponentBlocksQuestion {
   content: String!
   id: ID!
@@ -786,6 +809,13 @@ enum ENUM_COMPONENTBLOCKSMUNICIPALSERVICECARD_PICTOGRAM {
   zoo
 }
 
+enum ENUM_COMPONENTBLOCKSPINNEDMUNICIPALSERVICE_HIGHLIGHTVARIANT {
+  default
+  error
+  success
+  warning
+}
+
 enum ENUM_COMPONENTSECTIONSCONTACTS_TITLELEVEL {
   h2
   h3
@@ -922,6 +952,7 @@ input FooterInput {
   facebookUrl: String
   instagramUrl: String
   linkedinUrl: String
+  locale: String
   publishedAt: DateTime
   tiktokUrl: String
   youtubeUrl: String
@@ -982,6 +1013,7 @@ input FormInput {
   formSentPage: ComponentBlocksFormSentPageInput
   isTemporarilyDisabled: Boolean
   landingPage: ComponentBlocksFormLandingPageInput
+  locale: String
   moreInformationUrl: String
   municipalService: ID
   publishedAt: DateTime
@@ -1028,6 +1060,7 @@ input GeneralFiltersInput {
 
 input GeneralInput {
   alerts: [ComponentGeneralAlertInput]
+  locale: String
   publishedAt: DateTime
 }
 
@@ -1035,7 +1068,7 @@ type GeneralRelationResponseCollection {
   nodes: [General!]!
 }
 
-union GenericMorph = ComponentBlocksChecklist | ComponentBlocksChecklistItem | ComponentBlocksCommonLink | ComponentBlocksContactCard | ComponentBlocksContactDirectionsCard | ComponentBlocksContactPersonCard | ComponentBlocksExternalDocument | ComponentBlocksFooterColumn | ComponentBlocksFormLandingPage | ComponentBlocksFormLandingPageFormCta | ComponentBlocksFormLandingPageLinkCta | ComponentBlocksFormSentPage | ComponentBlocksFormSentPageAlert | ComponentBlocksHelpCategory | ComponentBlocksHelpItem | ComponentBlocksMunicipalServiceCard | ComponentBlocksMunicipalServiceLink | ComponentBlocksQuestion | ComponentGeneralAlert | ComponentMunicipalChargeDeliveryMethod | ComponentMunicipalChargeDeliveryMethodChangePendingAlert | ComponentMunicipalChargeMunicipalChargeIdentifier | ComponentSectionsContacts | ComponentSectionsDocuments | ComponentSectionsFaq | ComponentSectionsRichtext | ComponentSectionsStepper | ComponentSectionsTowing | Footer | Form | General | HelpPage | Homepage | HomepageAnnouncement | I18NLocale | MunicipalCharge | MunicipalChargeConfig | MunicipalService | MunicipalServiceCategory | MunicipalServiceTag | MunicipalServicesPage | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser
+union GenericMorph = ComponentBlocksChecklist | ComponentBlocksChecklistItem | ComponentBlocksCommonLink | ComponentBlocksContactCard | ComponentBlocksContactDirectionsCard | ComponentBlocksContactPersonCard | ComponentBlocksExternalDocument | ComponentBlocksFooterColumn | ComponentBlocksFormLandingPage | ComponentBlocksFormLandingPageFormCta | ComponentBlocksFormLandingPageLinkCta | ComponentBlocksFormSentPage | ComponentBlocksFormSentPageAlert | ComponentBlocksHelpCategory | ComponentBlocksHelpItem | ComponentBlocksMunicipalServiceCard | ComponentBlocksMunicipalServiceLink | ComponentBlocksPinnedMunicipalService | ComponentBlocksQuestion | ComponentGeneralAlert | ComponentMunicipalChargeDeliveryMethod | ComponentMunicipalChargeDeliveryMethodChangePendingAlert | ComponentMunicipalChargeMunicipalChargeIdentifier | ComponentSectionsContacts | ComponentSectionsDocuments | ComponentSectionsFaq | ComponentSectionsRichtext | ComponentSectionsStepper | ComponentSectionsTowing | Footer | Form | General | HelpPage | Homepage | HomepageAnnouncement | I18NLocale | MunicipalCharge | MunicipalChargeConfig | MunicipalService | MunicipalServiceCategory | MunicipalServiceTag | MunicipalServicesPage | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser
 
 type HelpPage {
   categories(filters: ComponentBlocksHelpCategoryFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksHelpCategory]!
@@ -1071,6 +1104,7 @@ input HelpPageFiltersInput {
 
 input HelpPageInput {
   categories: [ComponentBlocksHelpCategoryInput]
+  locale: String
   publishedAt: DateTime
 }
 
@@ -1140,6 +1174,7 @@ input HomepageAnnouncementInput {
   dateTo: DateTime
   description: String
   image: ID
+  locale: String
   primaryButton: ComponentBlocksCommonLinkInput
   publishedAt: DateTime
   title: String
@@ -1179,6 +1214,7 @@ input HomepageFiltersInput {
 input HomepageInput {
   announcements: [ID]
   announcementsLegalPerson: [ID]
+  locale: String
   publishedAt: DateTime
   services: [ID]
   servicesLegalPerson: [ID]
@@ -1228,6 +1264,7 @@ input I18NLocaleFiltersInput {
 
 input I18NLocaleInput {
   code: String
+  locale: String
   name: String
   publishedAt: DateTime
 }
@@ -1392,6 +1429,7 @@ input MunicipalChargeConfigFiltersInput {
 
 input MunicipalChargeConfigInput {
   deliveryMethod: ComponentMunicipalChargeDeliveryMethodInput
+  locale: String
   municipalChargeIdentifier: ComponentMunicipalChargeMunicipalChargeIdentifierInput
   publishedAt: DateTime
 }
@@ -1429,6 +1467,7 @@ input MunicipalChargeFiltersInput {
 
 input MunicipalChargeInput {
   feedbackLink: String
+  locale: String
   publishedAt: DateTime
   slug: String
   title: String
@@ -1455,6 +1494,7 @@ type MunicipalService {
   moreInformationUrl: String
   pageHeaderText: String
   publishedAt: DateTime
+  searchKeywords: String
   sections: [MunicipalServiceSectionsDynamicZone]
   slug: String!
   tags(filters: MunicipalServiceTagFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [MunicipalServiceTag]!
@@ -1502,6 +1542,7 @@ input MunicipalServiceCategoryFiltersInput {
 }
 
 input MunicipalServiceCategoryInput {
+  locale: String
   municipalServices: [ID]
   publishedAt: DateTime
   slug: String
@@ -1545,6 +1586,7 @@ input MunicipalServiceFiltersInput {
   or: [MunicipalServiceFiltersInput]
   pageHeaderText: StringFilterInput
   publishedAt: DateTimeFilterInput
+  searchKeywords: StringFilterInput
   slug: StringFilterInput
   tags: MunicipalServiceTagFiltersInput
   title: StringFilterInput
@@ -1562,9 +1604,11 @@ input MunicipalServiceInput {
   href: String
   icon: ENUM_MUNICIPALSERVICE_ICON
   links: [ComponentBlocksMunicipalServiceLinkInput]
+  locale: String
   moreInformationUrl: String
   pageHeaderText: String
   publishedAt: DateTime
+  searchKeywords: String
   sections: [MunicipalServiceSectionsDynamicZoneInput!]
   slug: String
   tags: [ID]
@@ -1618,6 +1662,7 @@ input MunicipalServiceTagFiltersInput {
 }
 
 input MunicipalServiceTagInput {
+  locale: String
   municipalServices: [ID]
   publishedAt: DateTime
   slug: String
@@ -1631,6 +1676,8 @@ type MunicipalServiceTagRelationResponseCollection {
 type MunicipalServicesPage {
   createdAt: DateTime
   documentId: ID!
+  pinnedServices(filters: ComponentBlocksPinnedMunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksPinnedMunicipalService]
+  pinnedServicesLegalPerson(filters: ComponentBlocksPinnedMunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksPinnedMunicipalService]
   publishedAt: DateTime
   services(filters: MunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [MunicipalService]!
   servicesLegalPerson(filters: MunicipalServiceFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [MunicipalService]!
@@ -1658,6 +1705,8 @@ input MunicipalServicesPageFiltersInput {
   createdAt: DateTimeFilterInput
   not: MunicipalServicesPageFiltersInput
   or: [MunicipalServicesPageFiltersInput]
+  pinnedServices: ComponentBlocksPinnedMunicipalServiceFiltersInput
+  pinnedServicesLegalPerson: ComponentBlocksPinnedMunicipalServiceFiltersInput
   publishedAt: DateTimeFilterInput
   services: MunicipalServiceFiltersInput
   servicesLegalPerson: MunicipalServiceFiltersInput
@@ -1665,6 +1714,9 @@ input MunicipalServicesPageFiltersInput {
 }
 
 input MunicipalServicesPageInput {
+  locale: String
+  pinnedServices: [ComponentBlocksPinnedMunicipalServiceInput]
+  pinnedServicesLegalPerson: [ComponentBlocksPinnedMunicipalServiceInput]
   publishedAt: DateTime
   services: [ID]
   servicesLegalPerson: [ID]
@@ -1818,6 +1870,9 @@ type Query {
   uploadFile(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UploadFile
   uploadFiles(filters: UploadFileFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UploadFile]!
   uploadFiles_connection(filters: UploadFileFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UploadFileEntityResponseCollection
+  uploadFolder(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UploadFolder
+  uploadFolders(filters: UploadFolderFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UploadFolder]!
+  uploadFolders_connection(filters: UploadFolderFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UploadFolderEntityResponseCollection
   usersPermissionsRole(documentId: ID!, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter, status: PublicationStatus = PUBLISHED): UsersPermissionsRole
   usersPermissionsRoles(filters: UsersPermissionsRoleFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): [UsersPermissionsRole]!
   usersPermissionsRoles_connection(filters: UsersPermissionsRoleFiltersInput, hasPublishedVersion: Boolean, pagination: PaginationArg = {}, publicationFilter: PublicationFilter, sort: [String] = [], status: PublicationStatus = PUBLISHED): UsersPermissionsRoleEntityResponseCollection
@@ -1872,6 +1927,7 @@ input ReviewWorkflowsWorkflowFiltersInput {
 
 input ReviewWorkflowsWorkflowInput {
   contentTypes: JSON
+  locale: String
   name: String
   publishedAt: DateTime
   stageRequiredToPublish: ID
@@ -1921,6 +1977,7 @@ input ReviewWorkflowsWorkflowStageFiltersInput {
 
 input ReviewWorkflowsWorkflowStageInput {
   color: String
+  locale: String
   name: String
   publishedAt: DateTime
   workflow: ID
@@ -2050,9 +2107,12 @@ input UploadFileInput {
   caption: String
   ext: String
   focalPoint: JSON
+  folder: ID
+  folderPath: String
   formats: JSON
   hash: String
   height: Int
+  locale: String
   mime: String
   name: String
   previewUrl: String
@@ -2066,6 +2126,57 @@ input UploadFileInput {
 
 type UploadFileRelationResponseCollection {
   nodes: [UploadFile!]!
+}
+
+type UploadFolder {
+  createdAt: DateTime
+  documentId: ID!
+  name: String!
+  namePath: String
+  parent: UploadFolder
+  path: String!
+  updatedAt: DateTime
+}
+
+type UploadFolderEntity {
+  attributes: UploadFolder
+  id: ID
+}
+
+type UploadFolderEntityResponse {
+  data: UploadFolder
+}
+
+type UploadFolderEntityResponseCollection {
+  nodes: [UploadFolder!]!
+  pageInfo: Pagination!
+}
+
+input UploadFolderFiltersInput {
+  and: [UploadFolderFiltersInput]
+  children: UploadFolderFiltersInput
+  createdAt: DateTimeFilterInput
+  documentId: IDFilterInput
+  name: StringFilterInput
+  not: UploadFolderFiltersInput
+  or: [UploadFolderFiltersInput]
+  parent: UploadFolderFiltersInput
+  path: StringFilterInput
+  pathId: IntFilterInput
+  updatedAt: DateTimeFilterInput
+}
+
+input UploadFolderInput {
+  children: [ID]
+  locale: String
+  name: String
+  parent: ID
+  path: String
+  pathId: Int
+}
+
+type UploadFolderRelationResponseCollection {
+  nodes: [UploadFolder!]!
 }
 
 type UsersPermissionsCreateRolePayload {
@@ -2145,6 +2256,7 @@ input UsersPermissionsPermissionFiltersInput {
 
 input UsersPermissionsPermissionInput {
   action: String
+  locale: String
   publishedAt: DateTime
   role: ID
 }
@@ -2204,6 +2316,7 @@ input UsersPermissionsRoleFiltersInput {
 
 input UsersPermissionsRoleInput {
   description: String
+  locale: String
   name: String
   permissions: [ID]
   publishedAt: DateTime
@@ -2264,11 +2377,14 @@ input UsersPermissionsUserFiltersInput {
 
 input UsersPermissionsUserInput {
   blocked: Boolean
+  confirmationToken: String
   confirmed: Boolean
   email: String
+  locale: String
   password: String
   provider: String
   publishedAt: DateTime
+  resetPasswordToken: String
   role: ID
   username: String
 }

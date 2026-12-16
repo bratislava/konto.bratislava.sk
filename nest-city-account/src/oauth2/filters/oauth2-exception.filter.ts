@@ -165,7 +165,8 @@ export class OAuth2ExceptionFilter implements ExceptionFilter {
 
   /**
    * Handle authorization endpoint errors per RFC 6749 Section 4.1.2.1
-   * Redirects to client's redirect_uri with error parameters using 303 per RFC 9700
+   * Redirects to client's redirect_uri with error parameters using 303 per RFC 9700.
+   * /oauth2/continue is an XHR, which cannot follow a cross-origin redirect, so it gets JSON.
    */
   private handleAuthorizationError(
     request: Request,
@@ -224,13 +225,26 @@ export class OAuth2ExceptionFilter implements ExceptionFilter {
     // Build redirect URL with error parameters
     const redirectUrl = this.buildErrorRedirectUrl(redirectUri, errorResponse)
 
-    // RFC 9700: Use 303 See Other for OAuth2 redirects
-    response.redirect(HttpStatus.SEE_OTHER, redirectUrl)
+    let statusCode: HttpStatus
+    if (request.path.includes('/oauth2/continue')) {
+      statusCode = HttpStatus.BAD_REQUEST
+      response.status(statusCode).json({
+        error: errorResponse.error,
+        error_description: errorResponse.error_description,
+        error_uri: errorResponse.error_uri,
+        state: errorResponse.state,
+        redirectUrl,
+      })
+    } else {
+      // RFC 9700: Use 303 See Other for OAuth2 redirects
+      statusCode = HttpStatus.SEE_OTHER
+      response.redirect(statusCode, redirectUrl)
+    }
 
     return {
       method: request.method,
       originalUrl: request.originalUrl,
-      statusCode: HttpStatus.SEE_OTHER,
+      statusCode,
       userAgent: request.get(USER_AGENT) || '',
       requestBody: this.getLoggableRequestBody(request),
       queryParams: request.query,

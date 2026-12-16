@@ -1,0 +1,42 @@
+{
+  "name": "konto-shared",
+  "version": "1.0.0",
+  "license": "EUPL-1.2",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit --project tsconfig.build.json && tsdown",
+    "build:watch": "tsdown --watch",
+    "prettier": "prettier --write .",
+    "prettier:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest watch"
+  },
+  "exports": {
+    "./*": "./dist/*.js",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "dist/*.d.ts"
+      ]
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@bratislava/log-nest": "catalog:",
+    "@nestjs/common": "catalog:",
+    "class-transformer": "catalog:",
+    "class-validator": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "prettier": "3.10.1",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  },
+  "volta": {
+    "extends": "../package.json"
+  }
+}

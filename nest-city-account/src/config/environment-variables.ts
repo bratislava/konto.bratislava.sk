@@ -1,8 +1,5 @@
 import {
-  OAuth2ClientEnvConfig,
-  parseOAuth2ClientsFromEnv,
-} from '../oauth2/oauth2-client-env.parser'
-import {
+  ClusterEnv,
   EnvBoolean,
   EnvCustom,
   EnvEnum,
@@ -11,19 +8,13 @@ import {
   EnvString,
   EnvStringList,
   EnvUrl,
-} from './environment-decorators'
+  NodeEnv,
+} from 'konto-shared/env'
 
-export enum NodeEnv {
-  Development = 'development',
-  Production = 'production',
-  Test = 'test',
-}
-
-export enum ClusterEnv {
-  Dev = 'dev',
-  Staging = 'staging',
-  Production = 'production',
-}
+import {
+  OAuth2ClientEnvConfig,
+  parseOAuth2ClientsFromEnv,
+} from '../oauth2/oauth2-client-env.parser'
 
 export default class EnvironmentVariables {
   @EnvEnum(NodeEnv)

@@ -11,11 +11,11 @@ import {
   FormDefinitionSlovenskoSk,
   isSlovenskoSkFormDefinition,
 } from 'forms-shared/definitions/formDefinitionTypes'
+import { ClusterEnv } from 'konto-shared/env'
 
 import ApiJwtTokensService from '../../api-jwt-tokens/api-jwt-tokens.service'
 import ClientsService from '../../clients/clients.service'
 import BaConfigService from '../../config/ba-config.service'
-import { ClusterEnv } from '../../config/environment-variables'
 import { ValidateFormRegistrationsResultDto } from '../dtos/responses.dto'
 import { NasesErrorsEnum, NasesErrorsResponseEnum } from '../nases.errors.enum'
 import FormRegistrationStatusRepository from '../repositories/form-registration-status.repository'

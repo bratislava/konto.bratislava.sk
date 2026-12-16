@@ -6,6 +6,7 @@ import {
   FormDefinition,
   FormDefinitionType,
 } from 'forms-shared/definitions/formDefinitionTypes'
+import { ClusterEnv } from 'konto-shared/env'
 import type { Mocked } from 'vitest'
 
 import {
@@ -17,7 +18,6 @@ import { expectStringContaining } from '../../../__tests__/matchers'
 import ApiJwtTokensService from '../../../api-jwt-tokens/api-jwt-tokens.service'
 import ClientsService from '../../../clients/clients.service'
 import BaConfigService from '../../../config/ba-config.service'
-import { ClusterEnv } from '../../../config/environment-variables'
 import alertReporting from '../../../utils/constants/error.alerts'
 import {
   NasesErrorsEnum,

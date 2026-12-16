@@ -4,24 +4,24 @@ import { useState } from 'react'
 const SEARCH_URL_UPDATE_DEBOUNCE_MS = 300
 
 /**
- * Selected categories (`?categories=a,b`) and search (`?search=...`) are kept in the URL, so links
- * and reloads restore them. A single category link (`?categories=a`) parses as one category.
+ * Selected categories (`?kategoria=a,b`) and search (`?hladat=...`) are kept in the URL, so links
+ * and reloads restore them. A single category link (`?kategoria=a`) parses as one category.
  * The current page is local state and resets whenever the filters change.
  */
 export const useMunicipalServicesFilters = () => {
   const [categorySlugs, setCategorySlugsQueryParam] = useQueryState(
-    'categories',
+    'kategoria',
     parseAsArrayOf(parseAsString).withDefault([]).withOptions({ history: 'replace' }),
   )
   const [search, setSearchQueryParam] = useQueryState(
-    'search',
+    'hladat',
     parseAsString.withDefault('').withOptions({ history: 'replace' }),
   )
   const [currentPage, setCurrentPage] = useState<number>(1)
 
   const setCategorySlugs = (newCategorySlugs: string[]) => {
     setCurrentPage(1)
-    setCategorySlugsQueryParam(newCategorySlugs.length > 0 ? newCategorySlugs : null)
+    setCategorySlugsQueryParam(newCategorySlugs)
   }
 
   const toggleCategory = (slug: string) => {
@@ -36,7 +36,7 @@ export const useMunicipalServicesFilters = () => {
     setCurrentPage(1)
     // The state updates immediately, only the URL update is debounced.
     // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    setSearchQueryParam(newSearch || null, {
+    setSearchQueryParam(newSearch, {
       limitUrlUpdates: newSearch ? debounce(SEARCH_URL_UPDATE_DEBOUNCE_MS) : undefined,
     })
   }

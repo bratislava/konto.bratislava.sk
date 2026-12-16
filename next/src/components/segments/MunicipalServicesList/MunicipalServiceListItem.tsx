@@ -9,7 +9,6 @@ import Icon from '@/src/components/icon-components/Icon'
 import MLink from '@/src/components/simple-components/MLink'
 import Tag from '@/src/components/simple-components/Tag'
 import { isDefined } from '@/src/frontend/utils/general'
-import cn from '@/src/utils/cn'
 import { getLinkProps } from '@/src/utils/getLinkProps'
 import { ROUTES } from '@/src/utils/routes'
 
@@ -22,14 +21,12 @@ type Props = {
   service: MunicipalServiceListItemEntityFragment
   /** Extra colored tag, used for pinned services */
   highlight?: MunicipalServiceListItemHighlight | null
-  /** Whether to render the divider below the row, false for the last row in a group */
-  hasDivider?: boolean
 }
 
 /**
  * Figma: https://www.figma.com/design/0VrrvwWs7n3T8YFzoHe92X/BK--Dizajn--DEV-?node-id=19888-24182
  */
-const MunicipalServiceListItem = ({ service, highlight, hasDivider = true }: Props) => {
+const MunicipalServiceRowCard = ({ service, highlight }: Props) => {
   const { t } = useTranslation()
 
   const linkProps = getLinkProps({
@@ -42,11 +39,7 @@ const MunicipalServiceListItem = ({ service, highlight, hasDivider = true }: Pro
 
   return (
     <li className="flex px-4 wrapper-focus-ring lg:px-6">
-      <div
-        className={cn('relative flex grow items-center gap-4 py-4', {
-          'border-b border-border-passive-primary': hasDivider,
-        })}
-      >
+      <div className="relative flex grow items-center gap-4 py-4">
         <div className="flex grow flex-col items-start gap-2">
           {categories.length > 0 || highlight ? (
             <div className="flex flex-wrap gap-2">
@@ -62,17 +55,14 @@ const MunicipalServiceListItem = ({ service, highlight, hasDivider = true }: Pro
 
           <Typography variant="h5" as="h3" className="flex items-center gap-1">
             <MLink
-              href={linkProps.href}
-              target={linkProps.target}
-              aria-label={linkProps['aria-label']}
+              {...linkProps}
               analyticsProps={{ id: `Mestské služby: ${service.title}` }}
               stretched
             >
               {service.title}
             </MLink>
 
-            {/* The information about opening in a new tab is a part of the link's aria-label, so the icon is decorative. */}
-            {isExternal ? <Icon name="export" className="size-6 shrink-0" /> : null}
+            {isExternal ? <Icon name="export" className="size-6" /> : null}
           </Typography>
 
           {service.form?.isTemporarilyDisabled ? (
@@ -94,4 +84,4 @@ const MunicipalServiceListItem = ({ service, highlight, hasDivider = true }: Pro
   )
 }
 
-export default MunicipalServiceListItem
+export default MunicipalServiceRowCard

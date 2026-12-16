@@ -8,7 +8,7 @@ import CheckboxGroup from '@/src/components/fields/CheckboxGroup'
 
 type Props = {
   categories: MunicipalServiceCategoryEntityFragment[]
-  counts: Record<string, number>
+  counts: Partial<Record<string, number>>
   selectedSlugs: string[]
   onChange: (slugs: string[]) => void
 }

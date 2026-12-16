@@ -55,7 +55,7 @@ export const getCategoryCounts = (
   services: MunicipalServiceListItemEntityFragment[],
   search: string,
 ) => {
-  const counts: Record<string, number> = {}
+  const counts: Partial<Record<string, number>> = {}
 
   services
     .filter((service) => matchesSearch(service, search))

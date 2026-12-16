@@ -7,6 +7,7 @@ import {
   PinnedMunicipalServiceFragment,
 } from '@/src/clients/graphql-strapi/api'
 import SearchField from '@/src/components/fields/SearchField'
+import Markdown from '@/src/components/formatting/Markdown'
 import SectionContainer from '@/src/components/layouts/SectionContainer'
 import {
   filterMunicipalServices,
@@ -20,11 +21,10 @@ import MunicipalServicesEmptyState from '@/src/components/segments/MunicipalServ
 import MunicipalServicesFilterModal from '@/src/components/segments/MunicipalServicesList/MunicipalServicesFilterModal'
 import MunicipalServicesRowGroup from '@/src/components/segments/MunicipalServicesList/MunicipalServicesRowGroup'
 import PageHeader from '@/src/components/segments/PageHeader/PageHeader'
-import MLink from '@/src/components/simple-components/MLink'
+import HorizontalDivider from '@/src/components/simple-components/HorizontalDivider'
 import Pagination from '@/src/components/simple-components/Pagination/Pagination'
 import { useSsrAuth } from '@/src/frontend/hooks/useSsrAuth'
 import { isDefined } from '@/src/frontend/utils/general'
-import { ROUTES } from '@/src/utils/routes'
 
 export type MunicipalServicesPageContentProps = {
   services: MunicipalServiceListItemEntityFragment[]
@@ -112,13 +112,15 @@ const MunicipalServicesPageContent = ({
         <div className="flex flex-col gap-4 lg:gap-8">
           <div className="flex flex-col gap-4">
             <SearchField
+              // TODO: Make label optional if aria-label is provided.
+              aria-label={t('MunicipalServicesPageContent.search.ariaLabel')}
               label=""
               displayOptionalLabel={false}
-              aria-label={t('MunicipalServicesPageContent.search.ariaLabel')}
               placeholder={t('MunicipalServicesPageContent.search.placeholder')}
               value={search}
               onChange={setSearch}
             />
+
             <div className="lg:hidden">
               <MunicipalServicesFilterModal resultsCount={filteredServices.length}>
                 {facet}
@@ -127,7 +129,7 @@ const MunicipalServicesPageContent = ({
           </div>
 
           <div className="flex items-start gap-8">
-            <aside className="hidden w-96 shrink-0 lg:block">{facet}</aside>
+            <aside className="w-96 shrink-0 max-lg:hidden">{facet}</aside>
 
             <div className="flex min-w-0 grow flex-col gap-10">
               <div className="flex flex-col gap-8 lg:gap-10">
@@ -139,16 +141,19 @@ const MunicipalServicesPageContent = ({
 
                     <MunicipalServicesRowGroup>
                       {pins.map((pin, index) => (
-                        <MunicipalServiceListItem
-                          key={pin.id}
-                          service={pin.service}
-                          highlight={
-                            pin.highlightText
-                              ? { text: pin.highlightText, variant: pin.highlightVariant }
-                              : null
-                          }
-                          hasDivider={index < pins.length - 1}
-                        />
+                        <>
+                          {index > 0 && <HorizontalDivider asListItem />}
+
+                          <MunicipalServiceListItem
+                            key={pin.id}
+                            service={pin.service}
+                            highlight={
+                              pin.highlightText
+                                ? { text: pin.highlightText, variant: pin.highlightVariant }
+                                : null
+                            }
+                          />
+                        </>
                       ))}
                     </MunicipalServicesRowGroup>
                   </section>
@@ -229,12 +234,7 @@ const MunicipalServicesPageContent = ({
               </div>
 
               <Typography variant="p-small" className="text-center">
-                <Trans
-                  i18nKey="MunicipalServicesPageContent.notFound"
-                  components={{
-                    anchor: <MLink href={ROUTES.HELP} variant="underlined-medium" />,
-                  }}
-                />
+                <Markdown variant="small" content={t('MunicipalServicesPageContent.notFound')} />
               </Typography>
             </div>
           </div>

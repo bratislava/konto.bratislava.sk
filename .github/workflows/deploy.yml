@@ -198,6 +198,24 @@ jobs:
       cluster: ${{ needs.resolve.outputs.cluster }}
       build_env: ${{ needs.resolve.outputs.next-build-env }}
 
+  # ---- Checks alongside the deploy ----
+  # They run on every push to master and every deploy tag, but nothing waits for
+  # them: they are not in builds-complete or any deploy job's needs, so a failure
+  # marks this run failed without holding back a deploy.
+
+  e2e-tests:
+    name: E2E tests
+    uses: ./.github/workflows/test-e2e.yml
+    secrets: inherit
+
+  codeql:
+    name: CodeQL
+    uses: ./.github/workflows/analyze-codeql.yml
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
   # ---- Gate + trigger infrastructure deploys ----
   # builds-complete is the gate: nothing deploys until every in-scope build (and
   # the @konto-shared/forms test) has finished and none failed. It does no work of its own.

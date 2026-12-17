@@ -12,12 +12,7 @@
 name: "CodeQL"
 
 on:
-  push:
-    branches: ["master"]
   workflow_call:
-  schedule:
-    - cron: "22 4 * * 3"
-  workflow_dispatch:
 
 jobs:
   analyze:
@@ -69,8 +64,10 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@1190a975f95ce23525efb6a3fc21ea29567c1b52 # v3.38.2
         with:
-          # Pull requests call this from pull-request.yml, which would give them
-          # their own default category. The PR check compares against master's
-          # analysis of the same category, so pin master's.
+          # pull-request.yml and deploy.yml each call this, and each would give
+          # their runs a default category of their own. The PR check compares
+          # against master's analysis of the same category, so pin the one
+          # master's analyses have always had, from when this file was
+          # codeql-analysis.yml.
           # https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options#analysis-category
           category: .github/workflows/codeql-analysis.yml:analyze/language:${{ matrix.language }}

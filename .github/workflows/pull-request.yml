@@ -37,7 +37,7 @@ jobs:
     if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     needs: [ renovate-approval ]
     name: E2E tests
-    uses: ./.github/workflows/e2e-tests.yaml
+    uses: ./.github/workflows/test-e2e.yml
     secrets:
       DOCKER_REGISTRY_USERNAME: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
       DOCKER_REGISTRY_PASSWORD: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
@@ -48,7 +48,7 @@ jobs:
     if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     needs: [ renovate-approval ]
     name: CodeQL
-    uses: ./.github/workflows/codeql-analysis.yml
+    uses: ./.github/workflows/analyze-codeql.yml
     permissions:
       actions: read
       contents: read

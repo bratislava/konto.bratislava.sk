@@ -12,15 +12,6 @@ on:
       TURBOREPO_CACHE_MINIO_SECRET_KEY:
         required: true
 
-  push:
-    tags:
-      - "dev**"
-      - "staging**"
-      - "prod**"
-    branches:
-      - master
-  workflow_dispatch:
-
 permissions:
   contents: read
 

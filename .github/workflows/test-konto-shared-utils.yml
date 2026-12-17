@@ -1,4 +1,4 @@
-name: '@konto-shared/utils Tests'
+name: Test @konto-shared/utils
 on:
   workflow_call:
 
@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   test:
-    name: '@konto-shared/utils Tests'
+    name: Test @konto-shared/utils
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

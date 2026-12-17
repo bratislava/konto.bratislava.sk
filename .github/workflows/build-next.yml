@@ -1,4 +1,4 @@
-name: Build Next
+name: Build next
 # Two modes, selected by the `cluster` input:
 #   - CI (cluster == ''): build the final image, do not push.
 #   - Deploy (cluster != ''): reuse an existing commit image or build+push it
@@ -50,7 +50,7 @@ env:
 
 jobs:
   build:
-    name: Build Next
+    name: Build next
     runs-on: bratislava
     env:
       # Per-cluster deploy tag prefix (empty in CI) and the per-environment

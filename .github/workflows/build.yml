@@ -1,4 +1,4 @@
-name: Build
+name: Build and test
 
 on:
   workflow_call:
@@ -14,18 +14,18 @@ on:
 
 jobs:
   test-konto-shared-forms:
-    name: '@konto-shared/forms Test'
+    name: Test @konto-shared/forms
     uses: ./.github/workflows/test-konto-shared-forms.yml
     secrets: inherit
     with:
       image: harbor.bratislava.sk/standalone/konto-shared-forms
 
   test-konto-shared-utils:
-    name: '@konto-shared/utils Test'
+    name: Test @konto-shared/utils
     uses: ./.github/workflows/test-konto-shared-utils.yml
 
   build-next:
-    name: Next Build
+    name: Build next
     uses: ./.github/workflows/build-next.yml
     with:
       image: harbor.bratislava.sk/standalone/next
@@ -33,14 +33,14 @@ jobs:
     secrets: inherit
 
   build-strapi:
-    name: Strapi Build
+    name: Build strapi
     uses: ./.github/workflows/build-strapi.yml
     with:
       image: harbor.bratislava.sk/standalone/strapi
     secrets: inherit
 
   build-nest-forms-backend:
-    name: Forms BE Build
+    name: Build nest-forms-backend
     uses: ./.github/workflows/build-nest.yml
     with:
       service: nest-forms-backend
@@ -49,7 +49,7 @@ jobs:
     secrets: inherit
 
   build-nest-clamav-scanner:
-    name: ClamAV Scanner Build
+    name: Build nest-clamav-scanner
     uses: ./.github/workflows/build-nest.yml
     with:
       service: nest-clamav-scanner
@@ -57,7 +57,7 @@ jobs:
     secrets: inherit
 
   build-nest-tax-backend:
-    name: Tax BE Build
+    name: Build nest-tax-backend
     uses: ./.github/workflows/build-nest.yml
     with:
       service: nest-tax-backend
@@ -65,7 +65,7 @@ jobs:
     secrets: inherit
 
   build-nest-city-account:
-    name: City Account BE Build
+    name: Build nest-city-account
     uses: ./.github/workflows/build-nest.yml
     with:
       service: nest-city-account

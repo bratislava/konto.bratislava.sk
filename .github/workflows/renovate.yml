@@ -35,6 +35,7 @@ jobs:
   # would otherwise run the new code with the app's key before anyone looks at
   # it. Same gate as in pull-request.yml.
   renovate-approval:
+    name: Renovate approval
     if: github.event_name == 'pull_request' && github.actor == 'bratislava-renovates[bot]'
     runs-on: ubuntu-latest
     environment: renovate
@@ -43,6 +44,7 @@ jobs:
         run: echo "Approved to dry-run Renovate for a Renovate PR"
 
   renovate:
+    name: Run Renovate
     needs: [renovate-approval]
     if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     runs-on: ubuntu-latest

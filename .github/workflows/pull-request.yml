@@ -1,4 +1,4 @@
-name: Pull Request
+name: Pull request
 on:
   pull_request:
     branches:
@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   renovate-approval:
+    name: Renovate approval
     if: github.event_name == 'pull_request' && github.actor == 'bratislava-renovates[bot]'
     runs-on: ubuntu-latest
     environment: renovate
@@ -20,10 +21,11 @@ jobs:
   validate-repository:
     if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     needs: [ renovate-approval ]
-    name: Validate Repository
+    name: Validate repository
     uses: ./.github/workflows/validate-repository.yml
 
   build:
+    name: Build and test
     if: always() && needs.validate-repository.result == 'success'
     needs: [ renovate-approval, validate-repository ]
     uses: ./.github/workflows/build.yml

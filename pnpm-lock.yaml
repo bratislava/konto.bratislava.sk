@@ -424,8 +424,8 @@ importers:
         specifier: 7.0.15
         version: 7.0.15
       '@types/lodash':
-        specifier: 4.17.27
-        version: 4.17.27
+        specifier: 4.17.28
+        version: 4.17.28
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12

@@ -18,23 +18,21 @@ jobs:
     outputs:
       cluster: ${{ steps.resolve.outputs.cluster }}
       next-build-env: ${{ steps.resolve.outputs.next-build-env }}
-      next: ${{ steps.resolve.outputs.next }}
-      strapi: ${{ steps.resolve.outputs.strapi }}
-      nest-forms-backend: ${{ steps.resolve.outputs.nest-forms-backend }}
-      nest-clamav-scanner: ${{ steps.resolve.outputs.nest-clamav-scanner }}
-      nest-tax-backend: ${{ steps.resolve.outputs.nest-tax-backend }}
-      nest-city-account: ${{ steps.resolve.outputs.nest-city-account }}
-      clamav: ${{ steps.resolve.outputs.clamav }}
-      cvdmirror: ${{ steps.resolve.outputs.cvdmirror }}
+      # JSON list of the services to build and deploy, e.g. ["next","strapi"].
+      services: ${{ steps.resolve.outputs.services }}
     steps:
       - name: Map ref to environment and services
         id: resolve
         run: |
+          # Every deployable service. A new service goes here, plus its build
+          # and deploy jobs below.
+          SERVICES=(next strapi nest-forms-backend nest-clamav-scanner nest-tax-backend nest-city-account clamav cvdmirror)
+
           REF="$GITHUB_REF"
+          ONLY="all"
 
           if [[ "$REF" == "refs/heads/master" ]]; then
             CLUSTER="staging"
-            ONLY="all"
           elif [[ "$REF" == refs/tags/* ]]; then
             TAG="${REF#refs/tags/}"
             case "$TAG" in
@@ -49,18 +47,17 @@ jobs:
 
             # A bare environment tag (e.g. dev123) deploys the whole project,
             # a service-suffixed tag (e.g. dev-nest-tax-backend123) deploys
-            # only that service.
-            case "$REST" in
-              -next*)                ONLY="next" ;;
-              -strapi*)              ONLY="strapi" ;;
-              -nest-forms-backend*)  ONLY="nest-forms-backend" ;;
-              -nest-clamav-scanner*) ONLY="nest-clamav-scanner" ;;
-              -nest-tax-backend*)    ONLY="nest-tax-backend" ;;
-              -nest-city-account*)   ONLY="nest-city-account" ;;
-              -clamav*)              ONLY="clamav" ;;
-              -cvdmirror*)           ONLY="cvdmirror" ;;
-              *)                     ONLY="all" ;;
-            esac
+            # only that service. The longest matching name wins, so a service
+            # whose name starts with another one's still gets its own tags.
+            MATCH=""
+            for SVC in "${SERVICES[@]}"; do
+              if [[ "$REST" == "-$SVC"* && ${#SVC} -gt ${#MATCH} ]]; then
+                MATCH="$SVC"
+              fi
+            done
+            if [[ -n "$MATCH" ]]; then
+              ONLY="$MATCH"
+            fi
           else
             echo "::error::Unable to determine environment from ref: $REF"
             exit 1
@@ -72,9 +69,21 @@ jobs:
             production)  NEXT_BUILD_ENV="prod" ;;
           esac
 
+          SELECTED=()
+          for SVC in "${SERVICES[@]}"; do
+            if [[ "$ONLY" == "all" || "$ONLY" == "$SVC" ]]; then
+              SELECTED+=("$SVC")
+            fi
+          done
+
+          # Service names are plain words, so quoting each one is valid JSON.
+          printf -v SERVICES_JSON '"%s",' "${SELECTED[@]}"
+          SERVICES_JSON="[${SERVICES_JSON%,}]"
+
           {
             echo "cluster=$CLUSTER"
             echo "next-build-env=$NEXT_BUILD_ENV"
+            echo "services=$SERVICES_JSON"
           } >> "$GITHUB_OUTPUT"
 
           {
@@ -82,21 +91,15 @@ jobs:
             echo ":arrow_right: Ref: **$REF**"
             echo ":arrow_right: Cluster: **$CLUSTER**"
             echo "### We are going to deploy :ship:"
+            for SVC in "${SELECTED[@]}"; do
+              echo ":soon: **$SVC**"
+            done
           } >> "$GITHUB_STEP_SUMMARY"
-
-          for SVC in next strapi nest-forms-backend nest-clamav-scanner nest-tax-backend nest-city-account clamav cvdmirror; do
-            if [[ "$ONLY" == "all" || "$ONLY" == "$SVC" ]]; then
-              echo "$SVC=true" >> "$GITHUB_OUTPUT"
-              echo ":soon: **$SVC**" >> "$GITHUB_STEP_SUMMARY"
-            else
-              echo "$SVC=false" >> "$GITHUB_OUTPUT"
-            fi
-          done
 
   test-konto-shared-forms:
     name: Test @konto-shared/forms
     needs: resolve
-    if: needs.resolve.outputs.next == 'true' || needs.resolve.outputs.nest-forms-backend == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'next') || contains(fromJSON(needs.resolve.outputs.services), 'nest-forms-backend')
     uses: ./.github/workflows/test-konto-shared-forms.yml
     secrets: inherit
     with:
@@ -109,7 +112,7 @@ jobs:
   build-strapi:
     name: Build strapi
     needs: resolve
-    if: needs.resolve.outputs.strapi == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'strapi')
     uses: ./.github/workflows/build-strapi.yml
     secrets: inherit
     with:
@@ -119,7 +122,7 @@ jobs:
   build-cvdmirror:
     name: Build cvdmirror
     needs: resolve
-    if: needs.resolve.outputs.cvdmirror == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'cvdmirror')
     uses: ./.github/workflows/build-single-image.yml
     secrets: inherit
     with:
@@ -130,7 +133,7 @@ jobs:
   build-clamav:
     name: Build clamav
     needs: resolve
-    if: needs.resolve.outputs.clamav == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'clamav')
     uses: ./.github/workflows/build-single-image.yml
     secrets: inherit
     with:
@@ -141,7 +144,7 @@ jobs:
   build-nest-clamav-scanner:
     name: Build nest-clamav-scanner
     needs: resolve
-    if: needs.resolve.outputs.nest-clamav-scanner == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'nest-clamav-scanner')
     uses: ./.github/workflows/build-nest.yml
     secrets: inherit
     with:
@@ -153,7 +156,7 @@ jobs:
   build-nest-forms-backend:
     name: Build nest-forms-backend
     needs: resolve
-    if: needs.resolve.outputs.nest-forms-backend == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'nest-forms-backend')
     uses: ./.github/workflows/build-nest.yml
     secrets: inherit
     with:
@@ -166,7 +169,7 @@ jobs:
   build-nest-tax-backend:
     name: Build nest-tax-backend
     needs: resolve
-    if: needs.resolve.outputs.nest-tax-backend == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'nest-tax-backend')
     uses: ./.github/workflows/build-nest.yml
     secrets: inherit
     with:
@@ -178,7 +181,7 @@ jobs:
   build-nest-city-account:
     name: Build nest-city-account
     needs: resolve
-    if: needs.resolve.outputs.nest-city-account == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'nest-city-account')
     uses: ./.github/workflows/build-nest.yml
     secrets: inherit
     with:
@@ -190,7 +193,7 @@ jobs:
   build-next:
     name: Build next
     needs: resolve
-    if: needs.resolve.outputs.next == 'true'
+    if: contains(fromJSON(needs.resolve.outputs.services), 'next')
     uses: ./.github/workflows/build-next.yml
     secrets: inherit
     with:
@@ -246,7 +249,7 @@ jobs:
   deploy-cvdmirror:
     name: Deploy cvdmirror
     needs: [resolve, build-cvdmirror, builds-complete]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.cvdmirror == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'cvdmirror') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:
@@ -256,7 +259,7 @@ jobs:
   deploy-clamav:
     name: Deploy clamav
     needs: [resolve, build-clamav, deploy-cvdmirror, builds-complete]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.clamav == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'clamav') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:
@@ -266,7 +269,7 @@ jobs:
   deploy-nest-clamav-scanner:
     name: Deploy nest-clamav-scanner
     needs: [resolve, build-nest-clamav-scanner, deploy-clamav, builds-complete]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-clamav-scanner == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'nest-clamav-scanner') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:
@@ -276,7 +279,7 @@ jobs:
   deploy-nest-forms-backend:
     name: Deploy nest-forms-backend
     needs: [ resolve, build-nest-forms-backend, test-konto-shared-forms, builds-complete ]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-forms-backend == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'nest-forms-backend') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:
@@ -286,7 +289,7 @@ jobs:
   deploy-nest-tax-backend:
     name: Deploy nest-tax-backend
     needs: [resolve, build-nest-tax-backend, builds-complete]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-tax-backend == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'nest-tax-backend') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:
@@ -296,7 +299,7 @@ jobs:
   deploy-nest-city-account:
     name: Deploy nest-city-account
     needs: [resolve, build-nest-city-account, builds-complete]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-city-account == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'nest-city-account') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:
@@ -306,7 +309,7 @@ jobs:
   deploy-strapi:
     name: Deploy strapi
     needs: [resolve, build-strapi, builds-complete]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.strapi == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'strapi') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:
@@ -327,7 +330,7 @@ jobs:
         deploy-nest-tax-backend,
         deploy-nest-city-account,
       ]
-    if: ${{ !failure() && !cancelled() && needs.resolve.outputs.next == 'true' }}
+    if: ${{ !failure() && !cancelled() && contains(fromJSON(needs.resolve.outputs.services), 'next') }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
     with:

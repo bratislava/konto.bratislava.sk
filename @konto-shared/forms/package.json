@@ -77,7 +77,7 @@
     "@types/jest-image-snapshot": "6.4.2",
     "@types/jsdom": "30.0.0",
     "@types/json-schema": "7.0.15",
-    "@types/lodash": "4.17.27",
+    "@types/lodash": "4.17.28",
     "@types/node": "catalog:",
     "@types/object-hash": "3.0.6",
     "@types/prompts": "2.4.9",

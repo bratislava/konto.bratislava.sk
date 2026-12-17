@@ -1,4 +1,4 @@
-name: Validate Repository
+name: Validate repository
 
 on:
   workflow_call:

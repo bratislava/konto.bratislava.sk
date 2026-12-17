@@ -1,4 +1,4 @@
-name: Build Nest
+name: Build Nest service
 # Two modes, selected by the `cluster` input:
 #   - CI (cluster == ''): build the validation/test/typecheck/lint[/e2e] images
 #     and the final `runner` image, do not push.
@@ -64,7 +64,7 @@ env:
 
 jobs:
   test:
-    name: Build Nest
+    name: Build ${{ inputs.service }}
     runs-on: bratislava
     env:
       # Per-cluster deploy tag prefix (empty in CI).

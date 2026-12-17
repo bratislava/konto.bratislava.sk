@@ -1,4 +1,4 @@
-name: Build Single Image
+name: Build single image
 # Generic single-final-image build for services with one prod stage and no
 # test/validation stages (strapi, clamav, cvdmirror).
 #
@@ -43,7 +43,7 @@ env:
 
 jobs:
   build:
-    name: Build
+    name: Build ${{ inputs.directory }}
     runs-on: bratislava
     env:
       # In deploy mode, the cluster-prefixed sha tag is the per-cluster deploy

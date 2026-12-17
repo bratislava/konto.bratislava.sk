@@ -1,4 +1,4 @@
-name: 'PR Labeler'
+name: PR labeler
 on:
   pull_request_review:
     types: [ submitted ]
@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   label:
+    name: Update PR labels
     runs-on: ubuntu-latest
     steps:
       - name: Update PR labels

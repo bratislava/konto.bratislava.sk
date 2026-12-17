@@ -35,7 +35,7 @@ export const VERIFIED_PHYSICAL_PERSON: IdentityRequirement = {
 
 /**
  * TODO(#1802 rollout): Return `user` directly once city-account returns `tier` and `accountType`.
- * Until then, only a verified user has a birth number and only a legal person has an `ico`.
+ * Until then, a birth number stands for a verified user and an `ico` for a legal person.
  */
 const identityOf = (
   user: ResponseUserDataDto | ResponseLegalPersonDataDto,

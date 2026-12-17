@@ -47,7 +47,7 @@ export class BloomreachPayloadBuilder {
       email,
     } = user
 
-    // From the database: users can change `custom:account_type`, `custom:tier` is only a cache.
+    // From the database, not from Cognito: `custom:tier` is only a cache.
     const { accountType, tier } = await this.identityVerificationService.getIdentity(
       externalId,
       user[CognitoUserAttributesEnum.ACCOUNT_TYPE]

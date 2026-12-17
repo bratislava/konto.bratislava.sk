@@ -10,11 +10,13 @@ Where a user's verification is stored, how its tier is computed, and which flows
 | Birth number (and ICO for a legal person) | `User.birthNumber`, `LegalPerson.birthNumber`, `LegalPerson.ico` | Required too: an account without them isn't verified, whatever its rows say.                                                                                 |
 | `cognitoTier` column                      | `User`, `LegalPerson`                                            | Cache. Also the only place the ID card check states (`QUEUE_IDENTITY_CARD`, `NOT_VERIFIED_IDENTITY_CARD`) are kept.                                          |
 | `custom:tier`                             | Cognito                                                          | Cache, the same value as `cognitoTier`. Read by next for the UI only.                                                                                        |
-| `custom:account_type`                     | Cognito                                                          | Chosen by the user at registration, never checked. Used only to tell `po` from `fo-p` for a legal person, and for an account not in the database yet.        |
+| `custom:account_type`                     | Cognito                                                          | Set at registration, not used for authorization. Used only to tell `po` from `fo-p` for a legal person, and for an account not in the database yet.          |
 
 Everything lives in `src/identity-verification/identity-verification.service.ts`. Its `syncTier` is the only writer of both caches: it computes the
 tier from the rows and writes `cognitoTier`, then `custom:tier`, in one transaction under a per-account advisory lock. If
-Cognito fails, the database write rolls back.
+Cognito fails, the database write rolls back. The other way round isn't covered: if the commit fails after Cognito took the
+tier, `custom:tier` is ahead of the database until the next sync. Only next reads it, for the UI, and it is to take the tier
+from city-account instead.
 
 ## What tier is returned
 
@@ -30,8 +32,7 @@ Cognito fails, the database write rolls back.
 
 The account type is `fo` for a `User`. For a `LegalPerson` it is `fo-p` if Cognito says `fo-p`, otherwise `po`.
 
-A Cognito account finds its `User` and `LegalPerson` only by `externalId`, never by email, so it can't take over another
-account's row with its verifications.
+A Cognito account finds its `User` and `LegalPerson` only by `externalId`, never by email.
 
 ## What changes it
 

@@ -598,7 +598,7 @@ export interface ResponseLegalPersonDataDto {
    */
   consents: Array<ResponseConsentDto>
   /**
-   * Account type from the database. Authorize by this, not by Cognito `custom:account_type`, which users can change.
+   * Account type from the database. Authorize by this, not by Cognito `custom:account_type`.
    */
   accountType: CognitoUserAccountTypesEnum
   /**
@@ -764,7 +764,7 @@ export interface ResponseUserDataDto {
    */
   consents: Array<ResponseConsentDto>
   /**
-   * Account type from the database. Authorize by this, not by Cognito `custom:account_type`, which users can change.
+   * Account type from the database. Authorize by this, not by Cognito `custom:account_type`.
    */
   accountType: CognitoUserAccountTypesEnum
   /**

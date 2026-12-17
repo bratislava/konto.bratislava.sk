@@ -33,7 +33,7 @@ export class CognitoStrategy extends PassportStrategy(Strategy, 'cognito-strateg
     })
   }
 
-  // From the database: users can change `custom:account_type`, `custom:tier` is only a cache.
+  // From the database, not from Cognito: `custom:tier` is only a cache.
   async validate(payload: CognitoAccessTokenDto): Promise<CognitoGetUserDataWithTier> {
     const data = await this.cognitoSubservice.getDataFromCognito(payload.sub)
     const { accountType, tier } = await this.identityVerificationService.getIdentity(

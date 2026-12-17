@@ -31,8 +31,7 @@ export interface IdentityRequirement {
 export interface Identity {
   tier: Tier | null | undefined
   /**
-   * Take it from city-account (the database), not from Cognito: users can change their own
-   * `custom:account_type`.
+   * Take it from city-account (the database), not from Cognito `custom:account_type`.
    */
   accountType: AccountType | null | undefined
 }

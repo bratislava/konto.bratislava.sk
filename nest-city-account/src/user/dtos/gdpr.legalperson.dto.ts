@@ -61,7 +61,7 @@ export class ResponseLegalPersonDataDto extends ResponseLegalPersonDataSimpleDto
 
   @ApiProperty({
     description:
-      'Account type from the database. Authorize by this, not by Cognito `custom:account_type`, which users can change.',
+      'Account type from the database. Authorize by this, not by Cognito `custom:account_type`.',
     enum: AccountType,
     enumName: 'CognitoUserAccountTypesEnum',
     example: AccountType.PHYSICAL_ENTITY,

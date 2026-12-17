@@ -1613,8 +1613,8 @@ importers:
         specifier: 3.0.6
         version: 3.0.6
       '@types/lodash':
-        specifier: 4.17.27
-        version: 4.17.27
+        specifier: 4.17.28
+        version: 4.17.28
       '@types/mime-types':
         specifier: 3.0.1
         version: 3.0.1

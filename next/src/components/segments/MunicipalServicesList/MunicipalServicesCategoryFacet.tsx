@@ -36,9 +36,10 @@ const MunicipalServicesCategoryFacet = ({ categories, counts, selectedSlugs, onC
 
       <div className="rounded-lg border border-border-passive-primary bg-background-passive-base px-6 py-5">
         <CheckboxGroup
+          // TODO: Make label optional if aria-labelledby is provided.
+          aria-labelledby={labelId}
           label=""
           displayOptionalLabel={false}
-          aria-labelledby={labelId}
           value={selectedSlugs}
           onChange={onChange}
         >

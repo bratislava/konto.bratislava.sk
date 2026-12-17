@@ -1,12 +1,25 @@
 import { Button, Typography } from '@bratislava/component-library'
-import { Trans, useTranslation } from 'next-i18next/pages'
+import { useTranslation } from 'next-i18next/pages'
 
+import Markdown from '@/src/components/formatting/Markdown'
 import Icon from '@/src/components/icon-components/Icon'
 
 type Props = {
   search: string
   hasCategoryFilter: boolean
   onClearAll: () => void
+}
+
+const translationTextMap: Record<string, string> = {
+  search: 'MunicipalServicesPageContent.emptyState.search.text',
+  filter: 'MunicipalServicesPageContent.emptyState.filter.text',
+  searchAndFilter: 'MunicipalServicesPageContent.emptyState.searchAndFilter.text',
+}
+
+const translationHintMap: Record<string, string> = {
+  search: 'MunicipalServicesPageContent.emptyState.search.hint',
+  filter: 'MunicipalServicesPageContent.emptyState.filter.hint',
+  searchAndFilter: 'MunicipalServicesPageContent.emptyState.searchAndFilter.hint',
 }
 
 /**
@@ -34,16 +47,14 @@ const MunicipalServicesEmptyState = ({ search, hasCategoryFilter, onClearAll }: 
 
       <div>
         <Typography variant="p-default">
-          <Trans
-            i18nKey={`MunicipalServicesPageContent.emptyState.${variant}.text`}
-            values={{ search: search.trim() }}
-            components={{ strong: <strong className="font-semibold" /> }}
+          <Markdown
+            content={t(translationTextMap[variant], {
+              search: search.trim(),
+            })}
           />
         </Typography>
 
-        <Typography variant="p-default">
-          {t(`MunicipalServicesPageContent.emptyState.${variant}.hint`)}
-        </Typography>
+        <Typography variant="p-default">{t(translationHintMap[variant])}</Typography>
       </div>
 
       <Button variant="outline" onPress={onClearAll}>

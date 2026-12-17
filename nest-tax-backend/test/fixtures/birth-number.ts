@@ -1,5 +1,10 @@
 import { randomInt } from 'node:crypto'
 
+import { ErrorFactoryService } from '@bratislava/log-nest'
+import { addSlashToBirthNumber } from '@konto-shared/utils/birth-number'
+
+import alertReporting from '../../src/utils/constants/error.alerts'
+
 /** Birth numbers have the 10-digit format with a check digit since 1954. */
 const FIRST_BIRTH_YEAR = 1954
 const LAST_BIRTH_YEAR = 2005
@@ -50,4 +55,11 @@ export function generateBirthNumber(): string {
 
 export function generateInvalidBirthNumber(): string {
   return generateUniqueBirthNumber(false)
+}
+
+const errorFactoryService = new ErrorFactoryService({ alertReporting })
+
+/** The birth number with the slash after the date part, as Noris stores it and the app sends it to Noris. */
+export function birthNumberWithSlash(birthNumber: string): string {
+  return addSlashToBirthNumber(birthNumber, errorFactoryService)
 }

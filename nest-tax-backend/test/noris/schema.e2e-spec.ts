@@ -19,8 +19,10 @@ import {
   queryPaymentsFromNorisByFromToDate,
   queryPaymentsFromNorisByVariableSymbols,
 } from '../../src/noris/utils/noris.queries'
-import { addSlashToBirthNumber } from '../../src/utils/functions/birthNumber'
-import { generateBirthNumber } from '../fixtures/birth-number'
+import {
+  birthNumberWithSlash,
+  generateBirthNumber,
+} from '../fixtures/birth-number'
 import {
   NORIS_SKIPPED_CONTAINERS,
   NorisFixtureFactory,
@@ -52,7 +54,7 @@ describe('Noris stub', () => {
       request.input(
         `birth_number${index}`,
         VarChar(20),
-        addSlashToBirthNumber(birthNumber),
+        birthNumberWithSlash(birthNumber),
       ),
     )
     const result = await request.query<Record<string, unknown>>(
@@ -70,7 +72,7 @@ describe('Noris stub', () => {
       request.input(
         `birth_number${index}`,
         VarChar(20),
-        addSlashToBirthNumber(birthNumber),
+        birthNumberWithSlash(birthNumber),
       ),
     )
     const result = await request.query<Record<string, unknown>>(
@@ -232,7 +234,7 @@ describe('Noris stub', () => {
           variabilny_symbol: fixture.variableSymbol,
           cislo_konania: fixture.taxId,
           subjekt_refer: fixture.taxpayerExternalId,
-          ICO_RC: addSlashToBirthNumber(fixture.birthNumber),
+          ICO_RC: birthNumberWithSlash(fixture.birthNumber),
           subjekt_nazev: 'Ján Daňovník',
           dan_spolu: '90,00',
           dan_byty: '90,00',
@@ -423,7 +425,7 @@ describe('Noris stub', () => {
           variabilny_symbol: fixture.variableSymbol,
           cislo_konania: fixture.taxId,
           subjekt_refer: fixture.taxpayerExternalId,
-          ICO_RC: addSlashToBirthNumber(fixture.birthNumber),
+          ICO_RC: birthNumberWithSlash(fixture.birthNumber),
           dan_spolu: '60,40',
           SPL1: '',
           SPL4_1: '15,10',

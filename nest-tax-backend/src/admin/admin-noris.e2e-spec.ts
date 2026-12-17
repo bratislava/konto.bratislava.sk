@@ -10,7 +10,10 @@ import {
   FixtureUser,
   UserFixtureFactory,
 } from '../../test/fixtures/auth/user-fixture-factory'
-import { generateBirthNumber } from '../../test/fixtures/birth-number'
+import {
+  birthNumberWithSlash,
+  generateBirthNumber,
+} from '../../test/fixtures/birth-number'
 import { BloomreachMock } from '../../test/fixtures/mocks/bloomreach.mock'
 import {
   CityAccountEndpoint,
@@ -54,7 +57,6 @@ import {
   TaxAvailabilityStatus,
   TaxStatusEnum,
 } from '../tax/dtos/response.tax.dto'
-import { addSlashToBirthNumber } from '../utils/functions/birthNumber'
 import { BRATISLAVA_TIME_ZONE, toDate } from '../utils/functions/temporal'
 
 const YEAR = 2026
@@ -231,7 +233,7 @@ describe('Admin Noris endpoints', () => {
         fixture,
         ResponseUserByBirthNumberDtoTaxDeliveryMethodAtLockDateEnum.Edesk,
       )
-      const birthNumber = addSlashToBirthNumber(fixture.birthNumber)
+      const birthNumber = birthNumberWithSlash(fixture.birthNumber)
 
       const taxesBefore = await testingApp.axiosClient.get('/v2/tax/taxes', {
         params: { type: TaxType.DZN },
@@ -399,7 +401,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.KO,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -480,7 +482,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.KO,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -522,7 +524,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.DZN,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -555,7 +557,7 @@ describe('Admin Noris endpoints', () => {
     })
 
     it('should show the taxes of both years, with the administrator of the newer tax', async () => {
-      const birthNumber = addSlashToBirthNumber(generateBirthNumber())
+      const birthNumber = birthNumberWithSlash(generateBirthNumber())
       const previousYearTax = await norisFixtureFactory.createRealEstateTax({
         year: YEAR - 1,
         birthNumber,
@@ -612,7 +614,7 @@ describe('Admin Noris endpoints', () => {
     ])(
       'should keep the administrator of the previous year for a new tax %s',
       async (_, currentYearAdministrator) => {
-        const birthNumber = addSlashToBirthNumber(generateBirthNumber())
+        const birthNumber = birthNumberWithSlash(generateBirthNumber())
         const previousYearTax = await norisFixtureFactory.createRealEstateTax({
           year: YEAR - 1,
           birthNumber,
@@ -681,7 +683,7 @@ describe('Admin Noris endpoints', () => {
     )
 
     it('should create two communal waste taxes of one year as orders 1 and 2', async () => {
-      const birthNumber = addSlashToBirthNumber(generateBirthNumber())
+      const birthNumber = birthNumberWithSlash(generateBirthNumber())
       const fixtures = [
         await norisFixtureFactory.createCommunalWasteTax({
           year: YEAR,
@@ -757,7 +759,7 @@ describe('Admin Noris endpoints', () => {
     })
 
     it('should create one real estate tax from two documents of one year, the one with the lower id', async () => {
-      const birthNumber = addSlashToBirthNumber(generateBirthNumber())
+      const birthNumber = birthNumberWithSlash(generateBirthNumber())
       const documents = [
         await norisFixtureFactory.createRealEstateTax({
           year: YEAR,
@@ -814,7 +816,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.DZN,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -854,7 +856,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.DZN,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -887,13 +889,13 @@ describe('Admin Noris endpoints', () => {
         year: YEAR,
       })
       addCityAccountUser(importedTax)
-      const importedBirthNumber = addSlashToBirthNumber(importedTax.birthNumber)
+      const importedBirthNumber = birthNumberWithSlash(importedTax.birthNumber)
 
       // A taxpayer with a tax in Noris, without a city account user
       const taxWithoutUser = await norisFixtureFactory.createRealEstateTax({
         year: YEAR,
       })
-      const birthNumberWithoutUser = addSlashToBirthNumber(
+      const birthNumberWithoutUser = birthNumberWithSlash(
         taxWithoutUser.birthNumber,
       )
 
@@ -913,7 +915,7 @@ describe('Admin Noris endpoints', () => {
           birthNumbers: [
             importedBirthNumber,
             birthNumberWithoutUser,
-            addSlashToBirthNumber(birthNumberNotInNoris),
+            birthNumberWithSlash(birthNumberNotInNoris),
           ],
         },
         { headers: adminHeaders },
@@ -934,7 +936,7 @@ describe('Admin Noris endpoints', () => {
       const fixture = await norisFixtureFactory.createRealEstateTax({
         year: YEAR,
       })
-      const birthNumber = addSlashToBirthNumber(fixture.birthNumber)
+      const birthNumber = birthNumberWithSlash(fixture.birthNumber)
 
       const response = await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
@@ -983,7 +985,7 @@ describe('Admin Noris endpoints', () => {
           {
             year,
             taxType,
-            birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+            birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
           },
           { headers: adminHeaders },
         )
@@ -1003,7 +1005,7 @@ describe('Admin Noris endpoints', () => {
         administrator: NORIS_ADMINISTRATOR,
       })
       const user = addCityAccountUser(fixture)
-      const birthNumber = addSlashToBirthNumber(fixture.birthNumber)
+      const birthNumber = birthNumberWithSlash(fixture.birthNumber)
       const request = {
         year: YEAR,
         taxType: TaxType.DZN,
@@ -1064,7 +1066,7 @@ describe('Admin Noris endpoints', () => {
       ]
       fixtures.forEach((fixture) => addCityAccountUser(fixture))
       const birthNumbers = fixtures.map((fixture) =>
-        addSlashToBirthNumber(fixture.birthNumber),
+        birthNumberWithSlash(fixture.birthNumber),
       )
       const request = { year: YEAR, taxType: TaxType.DZN, birthNumbers }
 
@@ -1087,7 +1089,7 @@ describe('Admin Noris endpoints', () => {
     })
 
     it('should not create the tax of a known taxpayer whose city account user is gone', async () => {
-      const birthNumber = addSlashToBirthNumber(generateBirthNumber())
+      const birthNumber = birthNumberWithSlash(generateBirthNumber())
       const previousYearTax = await norisFixtureFactory.createRealEstateTax({
         year: YEAR - 1,
         birthNumber,
@@ -1169,7 +1171,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.DZN,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -1195,7 +1197,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.DZN,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -1225,7 +1227,7 @@ describe('Admin Noris endpoints', () => {
       const request = {
         year: YEAR,
         taxType: TaxType.DZN,
-        birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+        birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
       }
       await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
@@ -1253,7 +1255,7 @@ describe('Admin Noris endpoints', () => {
       // New variable symbol, tax id and taxpayer external id are generated
       const updatedFixture = await norisFixtureFactory.createRealEstateTax({
         year: YEAR,
-        birthNumber: addSlashToBirthNumber(fixture.birthNumber),
+        birthNumber: birthNumberWithSlash(fixture.birthNumber),
         name: updatedName,
         address: updatedAddress,
         administrator: updatedAdministrator,
@@ -1350,7 +1352,7 @@ describe('Admin Noris endpoints', () => {
       const request = {
         year: YEAR,
         taxType: TaxType.KO,
-        birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+        birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
       }
       await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
@@ -1370,7 +1372,7 @@ describe('Admin Noris endpoints', () => {
       await norisFixtureFactory.clear()
       await norisFixtureFactory.createCommunalWasteTax({
         year: YEAR,
-        birthNumber: addSlashToBirthNumber(fixture.birthNumber),
+        birthNumber: birthNumberWithSlash(fixture.birthNumber),
         variableSymbol: fixture.variableSymbol,
         state: 'S',
       })
@@ -1408,7 +1410,7 @@ describe('Admin Noris endpoints', () => {
       const request = {
         year: YEAR,
         taxType: TaxType.DZN,
-        birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+        birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
       }
       await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
@@ -1467,7 +1469,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.DZN,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -1481,7 +1483,7 @@ describe('Admin Noris endpoints', () => {
     })
 
     it('should create a communal waste tax added in Noris after the import', async () => {
-      const birthNumber = addSlashToBirthNumber(generateBirthNumber())
+      const birthNumber = birthNumberWithSlash(generateBirthNumber())
       const importedTax = await norisFixtureFactory.createCommunalWasteTax({
         year: YEAR,
         birthNumber,
@@ -1550,7 +1552,7 @@ describe('Admin Noris endpoints', () => {
         totalInCents: 9000,
       })
       user = addCityAccountUser(fixture)
-      const birthNumber = addSlashToBirthNumber(fixture.birthNumber)
+      const birthNumber = birthNumberWithSlash(fixture.birthNumber)
       const response = await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
         { year: YEAR, taxType: TaxType.DZN, birthNumbers: [birthNumber] },
@@ -1791,7 +1793,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.KO,
-          birthNumbers: [addSlashToBirthNumber(communalWasteTax.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(communalWasteTax.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -2024,7 +2026,7 @@ describe('Admin Noris endpoints', () => {
         totalInCents: 9000,
       })
       user = addCityAccountUser(fixture)
-      const birthNumber = addSlashToBirthNumber(fixture.birthNumber)
+      const birthNumber = birthNumberWithSlash(fixture.birthNumber)
       const response = await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
         { year: YEAR, taxType: TaxType.DZN, birthNumbers: [birthNumber] },
@@ -2215,7 +2217,7 @@ describe('Admin Noris endpoints', () => {
         const user = userFixtureFactory.createUser({ birthNumber })
         cityAccountMock.addUser(user)
         const request = testingTaxRequest(
-          addSlashToBirthNumber(birthNumber),
+          birthNumberWithSlash(birthNumber),
           norisFixtureFactory.nextVariableSymbol(),
         )
 
@@ -2260,7 +2262,7 @@ describe('Admin Noris endpoints', () => {
         {
           year: YEAR,
           taxType: TaxType.DZN,
-          birthNumbers: [addSlashToBirthNumber(fixture.birthNumber)],
+          birthNumbers: [birthNumberWithSlash(fixture.birthNumber)],
         },
         { headers: adminHeaders },
       )
@@ -2272,7 +2274,7 @@ describe('Admin Noris endpoints', () => {
       const response = await testingApp.axiosClient.post(
         '/admin/create-testing-tax',
         testingTaxRequest(
-          addSlashToBirthNumber(otherBirthNumber),
+          birthNumberWithSlash(otherBirthNumber),
           fixture.variableSymbol,
         ),
         { params: { taxType: TaxType.DZN }, headers: adminHeaders },
@@ -2299,7 +2301,7 @@ describe('Admin Noris endpoints', () => {
         administrator: NORIS_ADMINISTRATOR,
       })
       const user = addCityAccountUser(fixture)
-      const birthNumber = addSlashToBirthNumber(fixture.birthNumber)
+      const birthNumber = birthNumberWithSlash(fixture.birthNumber)
       await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
         { year: YEAR, taxType: TaxType.DZN, birthNumbers: [birthNumber] },
@@ -2340,7 +2342,7 @@ describe('Admin Noris endpoints', () => {
         '/admin/delete-tax',
         {
           year: YEAR,
-          birthNumber: addSlashToBirthNumber(generateBirthNumber()),
+          birthNumber: birthNumberWithSlash(generateBirthNumber()),
           taxType: TaxType.DZN,
           order: 1,
         },
@@ -2355,7 +2357,7 @@ describe('Admin Noris endpoints', () => {
         year: YEAR,
       })
       const user = addCityAccountUser(fixture)
-      const birthNumber = addSlashToBirthNumber(fixture.birthNumber)
+      const birthNumber = birthNumberWithSlash(fixture.birthNumber)
       await testingApp.axiosClient.post(
         '/admin/create-data-from-noris',
         { year: YEAR, taxType: TaxType.DZN, birthNumbers: [birthNumber] },

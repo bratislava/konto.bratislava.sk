@@ -331,7 +331,6 @@ export class CityAccountMock {
       email: cityAccountUser.email,
       externalId: cityAccountUser.externalId,
       userAttribute: {},
-      cognitoAttributes: {},
       taxDeliveryMethodAtLockDate: user.taxDeliveryMethodAtLockDate,
     }
   }

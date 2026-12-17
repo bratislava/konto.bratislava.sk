@@ -4,9 +4,8 @@ import currency from 'currency.js'
 import { ConnectionPool } from 'mssql'
 
 import { NorisRawRealEstateTaxDetailSchema } from '../../../src/noris/types/noris.schema'
-import { addSlashToBirthNumber } from '../../../src/utils/functions/birthNumber'
 import { toDate } from '../../../src/utils/functions/temporal'
-import { generateBirthNumber } from '../birth-number'
+import { birthNumberWithSlash, generateBirthNumber } from '../birth-number'
 import { NorisTableName, NorisTableRows } from './noris-tables'
 
 export enum NorisTaxType {
@@ -381,7 +380,7 @@ export class NorisFixtureFactory {
       rok: fixture.year,
       forma_uhrady: null,
       rodne_cislo:
-        options.birthNumber ?? addSlashToBirthNumber(fixture.birthNumber),
+        options.birthNumber ?? birthNumberWithSlash(fixture.birthNumber),
     })
     await this.insert('dane_21_sum_dan_prizn_detail', {
       cs_dan_prizn: fixture.podklad,
@@ -449,7 +448,7 @@ export class NorisFixtureFactory {
       titul_za: name.titulZa ?? null,
       forma_uhrady: paymentMethod,
       rodne_cislo:
-        options.birthNumber ?? addSlashToBirthNumber(fixture.birthNumber),
+        options.birthNumber ?? birthNumberWithSlash(fixture.birthNumber),
     })
     await this.insert('dane_21_sum_pko_popl_celkom', {
       cs_dan_prizn: fixture.podklad,

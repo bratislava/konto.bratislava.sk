@@ -1,5 +1,6 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
+import { AccountType, Tier } from '@konto-shared/utils/identity-verification'
 import { Test, TestingModule } from '@nestjs/testing'
 import type { Mocked } from 'vitest'
 
@@ -10,7 +11,6 @@ import {
   IdentityVerificationMethodEnum,
 } from '../generated/prisma/enums'
 import { PrismaService } from '../prisma/prisma.service'
-import { CognitoUserAccountTypesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { IdentityVerificationService } from './identity-verification.service'
 import { IdentityVerificationRevokeReasonEnum } from './identity-verification.types'
@@ -69,19 +69,21 @@ describe('IdentityVerificationService', () => {
     prismaMock.$transaction.mockImplementation(async (fn) => fn(prismaMock))
   })
 
+  it('should store the same tiers as the shared Tier', () => {
+    // schema.prisma lists the tiers again for the database column.
+    expect(CognitoUserAttributesTierEnum).toEqual(Tier)
+  })
+
   describe('getIdentity', () => {
     it('should take the account type from the database, not from Cognito', async () => {
       prismaMock.user.findUnique.mockResolvedValue(null)
       mockLegalPerson(CognitoUserAttributesTierEnum.EID)
       mockActiveMethods(IdentityVerificationMethodEnum.EID)
 
-      const result = await service.getIdentity(
-        EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
-      )
+      const result = await service.getIdentity(EXTERNAL_ID, AccountType.PHYSICAL_ENTITY)
 
       expect(result).toEqual({
-        accountType: CognitoUserAccountTypesEnum.LEGAL_ENTITY,
+        accountType: AccountType.LEGAL_ENTITY,
         tier: CognitoUserAttributesTierEnum.EID,
       })
     })
@@ -91,13 +93,10 @@ describe('IdentityVerificationService', () => {
       mockLegalPerson(CognitoUserAttributesTierEnum.EID)
       mockActiveMethods(IdentityVerificationMethodEnum.IDENTITY_CARD)
 
-      const result = await service.getIdentity(
-        EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
-      )
+      const result = await service.getIdentity(EXTERNAL_ID, AccountType.PHYSICAL_ENTITY)
 
       expect(result).toEqual({
-        accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        accountType: AccountType.PHYSICAL_ENTITY,
         tier: CognitoUserAttributesTierEnum.IDENTITY_CARD,
       })
       expect(prismaMock.identityVerification.findMany).toHaveBeenCalledWith(
@@ -109,13 +108,10 @@ describe('IdentityVerificationService', () => {
       mockUser(CognitoUserAttributesTierEnum.EID)
       mockActiveMethods(IdentityVerificationMethodEnum.MANUAL, IdentityVerificationMethodEnum.EID)
 
-      const result = await service.getIdentity(
-        EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.LEGAL_ENTITY
-      )
+      const result = await service.getIdentity(EXTERNAL_ID, AccountType.LEGAL_ENTITY)
 
       expect(result).toEqual({
-        accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        accountType: AccountType.PHYSICAL_ENTITY,
         tier: CognitoUserAttributesTierEnum.EID,
       })
     })
@@ -124,10 +120,7 @@ describe('IdentityVerificationService', () => {
       mockUser(CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD, null)
       mockActiveMethods()
 
-      const result = await service.getIdentity(
-        EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
-      )
+      const result = await service.getIdentity(EXTERNAL_ID, AccountType.PHYSICAL_ENTITY)
 
       expect(result.tier).toBe(CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD)
     })
@@ -137,10 +130,7 @@ describe('IdentityVerificationService', () => {
       // Revoked, but the cache wasn't synced.
       mockActiveMethods()
 
-      const result = await service.getIdentity(
-        EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
-      )
+      const result = await service.getIdentity(EXTERNAL_ID, AccountType.PHYSICAL_ENTITY)
 
       expect(result.tier).toBe(CognitoUserAttributesTierEnum.NEW)
       expect(cognitoSubservice.getDataFromCognito).not.toHaveBeenCalled()
@@ -150,10 +140,7 @@ describe('IdentityVerificationService', () => {
       mockUser(CognitoUserAttributesTierEnum.NEW, null)
       mockActiveMethods(IdentityVerificationMethodEnum.EID)
 
-      const result = await service.getIdentity(
-        EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
-      )
+      const result = await service.getIdentity(EXTERNAL_ID, AccountType.PHYSICAL_ENTITY)
 
       expect(result.tier).toBe(CognitoUserAttributesTierEnum.NEW)
     })
@@ -169,7 +156,7 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.recordVerification(
         EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        AccountType.PHYSICAL_ENTITY,
         IdentityVerificationMethodEnum.IDENTITY_CARD
       )
 
@@ -198,7 +185,7 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.setUnverifiedTier(
         EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        AccountType.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
       )
 
@@ -215,7 +202,7 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.setUnverifiedTier(
         EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        AccountType.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD
       )
 
@@ -228,7 +215,7 @@ describe('IdentityVerificationService', () => {
 
       const tier = await service.setUnverifiedTier(
         EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        AccountType.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
       )
 
@@ -249,7 +236,7 @@ describe('IdentityVerificationService', () => {
 
       const removed = await service.revokeVerifications(
         EXTERNAL_ID,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        AccountType.PHYSICAL_ENTITY,
         IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
         removeIdentifiers
       )

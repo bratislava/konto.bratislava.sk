@@ -1,8 +1,8 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 import { IsBoolean, IsEnum, IsOptional, IsString } from 'class-validator'
 
 import { CognitoUserAttributesTierEnum } from '../../generated/prisma/enums'
-import { CognitoUserAccountTypesEnum } from '../../utils/global-dtos/cognito.dto'
 
 export class UserVerifyState {
   @ApiPropertyOptional({
@@ -14,13 +14,13 @@ export class UserVerifyState {
 
   @ApiPropertyOptional({
     description: 'Type of user.',
-    example: CognitoUserAccountTypesEnum.LEGAL_ENTITY,
-    enum: CognitoUserAccountTypesEnum,
+    example: AccountType.LEGAL_ENTITY,
+    enum: AccountType,
     enumName: 'CognitoUserAccountTypesEnum',
   })
-  @IsEnum(CognitoUserAccountTypesEnum)
+  @IsEnum(AccountType)
   @IsOptional()
-  type?: CognitoUserAccountTypesEnum
+  type?: AccountType
 
   @ApiProperty({
     description: 'Marks if the user with given email is in database.',

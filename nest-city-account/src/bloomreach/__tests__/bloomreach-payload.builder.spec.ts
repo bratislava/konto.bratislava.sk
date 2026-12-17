@@ -1,4 +1,5 @@
 import { createMock } from '@golevelup/ts-vitest'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Test, TestingModule } from '@nestjs/testing'
 import type { Mocked } from 'vitest'
 
@@ -6,10 +7,7 @@ import { cognitoUserDataFactory } from '../../__tests__/factories/cognitoUserDat
 import { CognitoUserAttributesTierEnum, ConsentEnum } from '../../generated/prisma/enums'
 import { IdentityVerificationService } from '../../identity-verification/identity-verification.service'
 import { UserOfficialCorrespondenceChannelEnum } from '../../user/dtos/gdpr.user.dto'
-import {
-  CognitoUserAccountTypesEnum,
-  CognitoUserAttributesEnum,
-} from '../../utils/global-dtos/cognito.dto'
+import { CognitoUserAttributesEnum } from '../../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../../utils/subservices/cognito.subservice'
 import { UserIdentitySubservice } from '../../utils/subservices/user-identity.subservice'
 import {
@@ -64,7 +62,7 @@ describe('BloomreachPayloadBuilder', () => {
     userIdentitySubservice = module.get(UserIdentitySubservice)
     identityVerificationService = module.get(IdentityVerificationService)
     identityVerificationService.getIdentity.mockResolvedValue({
-      accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      accountType: AccountType.PHYSICAL_ENTITY,
       tier: CognitoUserAttributesTierEnum.NEW,
     })
   })
@@ -97,7 +95,7 @@ describe('BloomreachPayloadBuilder', () => {
     it('should include contact_id for identity-verified users with birth number', async () => {
       cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
       identityVerificationService.getIdentity.mockResolvedValue({
-        accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        accountType: AccountType.PHYSICAL_ENTITY,
         tier: CognitoUserAttributesTierEnum.IDENTITY_CARD,
       })
       userIdentitySubservice.getVerifiedIdentifiers.mockResolvedValue({
@@ -124,7 +122,7 @@ describe('BloomreachPayloadBuilder', () => {
     it('should add phone to contact database when contact_id and phone are provided', async () => {
       cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
       identityVerificationService.getIdentity.mockResolvedValue({
-        accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        accountType: AccountType.PHYSICAL_ENTITY,
         tier: CognitoUserAttributesTierEnum.EID,
       })
       userIdentitySubservice.getVerifiedIdentifiers.mockResolvedValue({
@@ -164,7 +162,7 @@ describe('BloomreachPayloadBuilder', () => {
     it('should not fetch correspondence channel for non-physical entities', async () => {
       cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
       identityVerificationService.getIdentity.mockResolvedValue({
-        accountType: CognitoUserAccountTypesEnum.LEGAL_ENTITY,
+        accountType: AccountType.LEGAL_ENTITY,
         tier: CognitoUserAttributesTierEnum.NEW,
       })
 
@@ -177,7 +175,7 @@ describe('BloomreachPayloadBuilder', () => {
     it('should take the account type and tier from the database, not from Cognito', async () => {
       cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
       identityVerificationService.getIdentity.mockResolvedValue({
-        accountType: CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY,
+        accountType: AccountType.SELF_EMPLOYED_ENTITY,
         tier: CognitoUserAttributesTierEnum.EID,
       })
       userIdentitySubservice.getVerifiedIdentifiers.mockResolvedValue({
@@ -190,11 +188,9 @@ describe('BloomreachPayloadBuilder', () => {
 
       expect(identityVerificationService.getIdentity).toHaveBeenCalledWith(
         externalId,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+        AccountType.PHYSICAL_ENTITY
       )
-      expect(result.commandData.properties.person_type).toBe(
-        CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY
-      )
+      expect(result.commandData.properties.person_type).toBe(AccountType.SELF_EMPLOYED_ENTITY)
       expect(result.commandData.properties.is_identity_verified).toBe(true)
     })
   })

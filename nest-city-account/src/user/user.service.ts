@@ -1,5 +1,6 @@
 // TODO - communication state to LEGAL_ENTITY
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { AdminErrorsEnum, AdminErrorsResponseEnum } from '../admin/admin.errors.enum'
@@ -29,7 +30,6 @@ import { getTaxDeadlineDate } from '../utils/constants/tax-deadline'
 import {
   CognitoGetUserData,
   CognitoGetUserDataWithTier,
-  CognitoUserAccountTypesEnum,
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
@@ -103,7 +103,7 @@ export class UserService {
     const consents = await this.userDataSubservice.getUserConsents(user.id)
     return {
       ...user,
-      accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      accountType: AccountType.PHYSICAL_ENTITY,
       tier,
       officialCorrespondenceChannel,
       showEmailCommunicationBanner,
@@ -164,14 +164,14 @@ export class UserService {
   async removeBirthNumber(id: string): Promise<ResponseUserDataDto> {
     const user = await this.identityVerificationService.revokeVerifications(
       id,
-      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      AccountType.PHYSICAL_ENTITY,
       IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
       async (tx) => this.userDataSubservice.removeUserBirthNumber(id, tx)
     )
     return await this.convertUserToResponseUserData(user, CognitoUserAttributesTierEnum.NEW)
   }
 
-  async removeLegalPersonBirthNumber(id: string, accountType: CognitoUserAccountTypesEnum) {
+  async removeLegalPersonBirthNumber(id: string, accountType: AccountType) {
     const user = await this.identityVerificationService.revokeVerifications(
       id,
       accountType,
@@ -259,11 +259,11 @@ export class UserService {
       cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     )
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         return this.userDataSubservice.upsertUser(cognitoUserData, true)
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY: {
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY: {
         return this.userDataSubservice.upsertLegalPerson(cognitoUserData)
       }
       default:
@@ -284,10 +284,10 @@ export class UserService {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
 
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
+      case AccountType.PHYSICAL_ENTITY:
         return this.upsertUserData(cognitoUserData)
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
         return this.upsertLegalPersonData(cognitoUserData)
       default:
         throw this.errorFactoryService.UnprocessableEntityException({
@@ -310,11 +310,11 @@ export class UserService {
     const externalId = cognitoUserData.idUser
 
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
+      case AccountType.PHYSICAL_ENTITY:
         await this.recordUserLoginClient(externalId, loginClient)
         return
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
         await this.recordLegalPersonLoginClient(externalId, loginClient)
         return
       default:
@@ -341,7 +341,7 @@ export class UserService {
     )
 
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         // Get user from database
         const user = await this.userDataSubservice.getUserByExternalId(externalId)
         if (!user) {
@@ -361,8 +361,8 @@ export class UserService {
           birthNumber: user.birthNumber ?? undefined,
         }
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY: {
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY: {
         // Get legal person from database
         const legalPerson = await this.userDataSubservice.getLegalPersonByExternalId(externalId)
         if (!legalPerson) {
@@ -647,15 +647,15 @@ export class UserService {
   ) {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         await this.userDataSubservice.setDeliveryMethodPreference(
           cognitoUserData.sub,
           deliveryMethod
         )
         break
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
       default: {
         throw this.errorFactoryService.UnprocessableEntityException({
           errorEnum: UserErrorsEnum.COGNITO_TYPE_ERROR,
@@ -682,13 +682,13 @@ export class UserService {
     // Resolve the right entity, persist the consent, and capture what the
     // single Bloomreach call below needs (id / externalId / isLegalPerson).
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         const user = await this.userDataSubservice.getOrFallbackCreateUser(cognitoUserData)
         await this.userDataSubservice.setUserConsents(user.id, user.externalId, consents)
         break
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY: {
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY: {
         const legalPerson =
           await this.userDataSubservice.getOrFallbackCreateLegalPerson(cognitoUserData)
         await this.userDataSubservice.setLegalPersonConsents(

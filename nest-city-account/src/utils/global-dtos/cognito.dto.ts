@@ -1,15 +1,10 @@
 import { UserStatusType } from '@aws-sdk/client-cognito-identity-provider'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 import { IsDefined, IsEnum, IsOptional, IsString } from 'class-validator'
 
 import { CognitoUserAttributesTierEnum } from '../../generated/prisma/enums'
 import { OAuth2ClientName } from '../../oauth2/oauth2-client-name.enum'
-
-export enum CognitoUserAccountTypesEnum {
-  PHYSICAL_ENTITY = 'fo', // fyzicka osoba
-  LEGAL_ENTITY = 'po', // pravnicka osoba
-  SELF_EMPLOYED_ENTITY = 'fo-p', // fyzicka osoba - podnikatel
-}
 
 export enum CognitoUserAttributesEnum {
   TIER = 'custom:tier',
@@ -48,13 +43,13 @@ export class CognitoGetUserAttributesData {
 
   @ApiProperty({
     description: 'Which type of account it is?',
-    enum: CognitoUserAccountTypesEnum,
+    enum: AccountType,
     enumName: 'CognitoUserAccountTypesEnum',
-    default: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+    default: AccountType.PHYSICAL_ENTITY,
   })
-  @IsEnum(CognitoUserAccountTypesEnum)
+  @IsEnum(AccountType)
   @IsDefined()
-  [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum;
+  [CognitoUserAttributesEnum.ACCOUNT_TYPE]: AccountType;
 
   @ApiPropertyOptional({
     description: 'client_id of the oAuth origin',

@@ -1,8 +1,8 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty } from '@nestjs/swagger'
 import { IsBoolean, IsEmail, IsEnum } from 'class-validator'
 
 import { CognitoUserAttributesTierEnum, ConsentEnum } from '../../generated/prisma/enums'
-import { CognitoUserAccountTypesEnum } from '../../utils/global-dtos/cognito.dto'
 
 export class ResponseConsentDto {
   @ApiProperty({
@@ -109,11 +109,11 @@ export class ResponseUserDataDto extends ResponseUserDataBasicDto {
   @ApiProperty({
     description:
       'Account type from the database. Authorize by this, not by Cognito `custom:account_type`, which users can change.',
-    enum: CognitoUserAccountTypesEnum,
+    enum: AccountType,
     enumName: 'CognitoUserAccountTypesEnum',
-    example: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+    example: AccountType.PHYSICAL_ENTITY,
   })
-  accountType!: CognitoUserAccountTypesEnum
+  accountType!: AccountType
 
   @ApiProperty({
     description:

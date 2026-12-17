@@ -1,6 +1,6 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { AmqpConnection, Nack, RabbitRPC } from '@golevelup/nestjs-rabbitmq'
-import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
+import { AccountType, hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 import { Channel, ConsumeMessage } from 'amqplib'
 
@@ -30,7 +30,6 @@ import { decryptData, encryptData } from '../utils/crypto'
 import {
   CognitoGetUserData,
   CognitoGetUserDataWithTier,
-  CognitoUserAccountTypesEnum,
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { CustomErrorEnums } from '../utils/guards/dtos/error.dto'
@@ -82,9 +81,7 @@ export class VerificationService {
     user: CognitoGetUserDataWithTier,
     data: RequestBodyVerifyIdentityCardDto
   ): Promise<ResponseVerificationIdentityCardToQueueDto> {
-    if (
-      user[CognitoUserAttributesEnum.ACCOUNT_TYPE] !== CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
-    ) {
+    if (user[CognitoUserAttributesEnum.ACCOUNT_TYPE] !== AccountType.PHYSICAL_ENTITY) {
       throw this.errorFactoryService.UnprocessableEntityException({
         errorEnum: VerificationErrorsEnum.IDENTITY_CARD_VERIFICATION_NOT_ALLOWED,
         message: VerificationErrorsResponseEnum.IDENTITY_CARD_VERIFICATION_NOT_ALLOWED,
@@ -102,7 +99,7 @@ export class VerificationService {
     try {
       await this.identityVerificationService.setUnverifiedTier(
         user.idUser,
-        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        AccountType.PHYSICAL_ENTITY,
         CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD
       )
       await this.bloomreachOutboxService.trackCustomer(user.idUser)
@@ -165,7 +162,7 @@ export class VerificationService {
         )
         await identityVerificationService.setUnverifiedTier(
           data.msg.user.idUser,
-          CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+          AccountType.PHYSICAL_ENTITY,
           CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
         )
 
@@ -231,7 +228,7 @@ export class VerificationService {
   private async handleVerificationSuccess(data: IdentityCardVerificationQueueMessage) {
     const tier = await this.identityVerificationService.recordVerification(
       data.msg.user.idUser,
-      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      AccountType.PHYSICAL_ENTITY,
       IdentityVerificationMethodEnum.IDENTITY_CARD
     )
     await this.bloomreachOutboxService.trackCustomer(data.msg.user.idUser)
@@ -279,7 +276,7 @@ export class VerificationService {
   ) {
     const tier = await this.identityVerificationService.setUnverifiedTier(
       data.msg.user.idUser,
-      CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      AccountType.PHYSICAL_ENTITY,
       CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
     )
     if (hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
@@ -407,7 +404,7 @@ export class VerificationService {
       })
     }
 
-    if (accountType === CognitoUserAccountTypesEnum.PHYSICAL_ENTITY && type !== 'rc') {
+    if (accountType === AccountType.PHYSICAL_ENTITY && type !== 'rc') {
       throw this.errorFactoryService.UnprocessableEntityException({
         errorEnum: VerificationErrorsEnum.VERIFY_EID_ERROR,
         message: VerificationErrorsResponseEnum.BIRTH_NUMBER_NOT_PROVIDED,
@@ -415,8 +412,8 @@ export class VerificationService {
       })
     }
     if (
-      (accountType === CognitoUserAccountTypesEnum.LEGAL_ENTITY ||
-        accountType === CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY) &&
+      (accountType === AccountType.LEGAL_ENTITY ||
+        accountType === AccountType.SELF_EMPLOYED_ENTITY) &&
       type !== 'ico'
     ) {
       throw this.errorFactoryService.UnprocessableEntityException({
@@ -738,9 +735,7 @@ export class VerificationService {
 
     await this.identityVerificationService.recordVerification(
       user.externalId,
-      isLegalPerson
-        ? CognitoUserAccountTypesEnum.LEGAL_ENTITY
-        : CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      isLegalPerson ? AccountType.LEGAL_ENTITY : AccountType.PHYSICAL_ENTITY,
       IdentityVerificationMethodEnum.MANUAL
     )
     await this.bloomreachOutboxService.trackCustomer(user.externalId)

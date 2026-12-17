@@ -1,5 +1,6 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { HttpStatus } from '@nestjs/common'
 import { Test, TestingModule } from '@nestjs/testing'
 import type { Mocked, MockedFunction } from 'vitest'
@@ -20,10 +21,7 @@ import { NorisDeliveryMethodService } from '../noris/services/noris-delivery-met
 import { PrismaService } from '../prisma/prisma.service'
 import alertReporting from '../utils/constants/error.alerts'
 import { getTaxDeadlineDate } from '../utils/constants/tax-deadline'
-import {
-  CognitoUserAccountTypesEnum,
-  CognitoUserAttributesEnum,
-} from '../utils/global-dtos/cognito.dto'
+import { CognitoUserAttributesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
 import { UserService } from './user.service'
@@ -193,7 +191,7 @@ describe('UserService', () => {
   describe('updateGdprConsent', () => {
     it('should persist a user consent for a physical entity', async () => {
       const cognitoUserData = cognitoUserDataWithTierFactory({
-        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: AccountType.PHYSICAL_ENTITY,
       })
       userDataSubservice.getOrFallbackCreateUser.mockResolvedValue({
         id: 'user-id',
@@ -212,7 +210,7 @@ describe('UserService', () => {
 
     it('should persist a revoked consent for a physical entity', async () => {
       const cognitoUserData = cognitoUserDataWithTierFactory({
-        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: AccountType.PHYSICAL_ENTITY,
       })
       userDataSubservice.getOrFallbackCreateUser.mockResolvedValue({
         id: 'user-id',
@@ -226,36 +224,35 @@ describe('UserService', () => {
       ])
     })
 
-    it.each([
-      CognitoUserAccountTypesEnum.LEGAL_ENTITY,
-      CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY,
-    ])('should persist a legal person consent for account type %s', async (accountType) => {
-      const cognitoUserData = cognitoUserDataWithTierFactory({
-        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType,
-      })
-      userDataSubservice.getOrFallbackCreateLegalPerson.mockResolvedValue({
-        id: 'legal-person-id',
-        externalId: 'external-id',
-      } as never)
+    it.each([AccountType.LEGAL_ENTITY, AccountType.SELF_EMPLOYED_ENTITY])(
+      'should persist a legal person consent for account type %s',
+      async (accountType) => {
+        const cognitoUserData = cognitoUserDataWithTierFactory({
+          [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType,
+        })
+        userDataSubservice.getOrFallbackCreateLegalPerson.mockResolvedValue({
+          id: 'legal-person-id',
+          externalId: 'external-id',
+        } as never)
 
-      await service.updateGdprConsent(cognitoUserData, ConsentEnum.MARKETING, true)
+        await service.updateGdprConsent(cognitoUserData, ConsentEnum.MARKETING, true)
 
-      expect(userDataSubservice.getOrFallbackCreateLegalPerson).toHaveBeenCalledWith(
-        cognitoUserData
-      )
-      expect(userDataSubservice.setLegalPersonConsents).toHaveBeenCalledWith(
-        'legal-person-id',
-        'external-id',
-        [{ consentType: ConsentEnum.MARKETING, isGranted: true }]
-      )
-      expect(userDataSubservice.getOrFallbackCreateUser).not.toHaveBeenCalled()
-      expect(userDataSubservice.setUserConsents).not.toHaveBeenCalled()
-    })
+        expect(userDataSubservice.getOrFallbackCreateLegalPerson).toHaveBeenCalledWith(
+          cognitoUserData
+        )
+        expect(userDataSubservice.setLegalPersonConsents).toHaveBeenCalledWith(
+          'legal-person-id',
+          'external-id',
+          [{ consentType: ConsentEnum.MARKETING, isGranted: true }]
+        )
+        expect(userDataSubservice.getOrFallbackCreateUser).not.toHaveBeenCalled()
+        expect(userDataSubservice.setUserConsents).not.toHaveBeenCalled()
+      }
+    )
 
     it('should throw for an unknown account type', async () => {
       const cognitoUserData = cognitoUserDataWithTierFactory({
-        [CognitoUserAttributesEnum.ACCOUNT_TYPE]:
-          'unknown' as unknown as CognitoUserAccountTypesEnum,
+        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: 'unknown' as unknown as AccountType,
       })
 
       await expect(
@@ -281,7 +278,7 @@ describe('UserService', () => {
   describe('setDeliveryMethodPreference', () => {
     it('should delegate to the subservice for a physical entity', async () => {
       const cognitoUserData = cognitoUserDataWithTierFactory({
-        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: AccountType.PHYSICAL_ENTITY,
         sub: 'cognito-sub-id',
       })
 
@@ -297,9 +294,9 @@ describe('UserService', () => {
     })
 
     it.each([
-      CognitoUserAccountTypesEnum.LEGAL_ENTITY,
-      CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY,
-      'unknown' as unknown as CognitoUserAccountTypesEnum,
+      AccountType.LEGAL_ENTITY,
+      AccountType.SELF_EMPLOYED_ENTITY,
+      'unknown' as unknown as AccountType,
     ])('should reject account type %s', async (accountType) => {
       const cognitoUserData = cognitoUserDataWithTierFactory({
         [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType,

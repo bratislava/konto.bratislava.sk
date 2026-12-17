@@ -1,12 +1,9 @@
-import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
+import { AccountType, hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { CognitoUserAttributesTierEnum } from '../generated/prisma/enums'
 import { IdentityVerificationService } from '../identity-verification/identity-verification.service'
-import {
-  CognitoUserAccountTypesEnum,
-  CognitoUserAttributesEnum,
-} from '../utils/global-dtos/cognito.dto'
+import { CognitoUserAttributesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { UserIdentitySubservice } from '../utils/subservices/user-identity.subservice'
 import {
@@ -69,7 +66,7 @@ export class BloomreachPayloadBuilder {
     }
 
     const correspondenceChannel =
-      accountType === CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+      accountType === AccountType.PHYSICAL_ENTITY
         ? await this.userIdentitySubservice.getActiveDeliveryMethod({
             externalId,
           })
@@ -105,7 +102,7 @@ export class BloomreachPayloadBuilder {
   private async resolveContactId(
     externalId: string,
     email: string,
-    accountType: CognitoUserAccountTypesEnum,
+    accountType: AccountType,
     isIdentityVerified: boolean
   ): Promise<string | undefined> {
     if (!isIdentityVerified) {

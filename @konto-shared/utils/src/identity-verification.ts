@@ -1,7 +1,18 @@
-export type Tier =
-  'NEW' | 'QUEUE_IDENTITY_CARD' | 'NOT_VERIFIED_IDENTITY_CARD' | 'IDENTITY_CARD' | 'EID'
+export const Tier = {
+  NEW: 'NEW',
+  QUEUE_IDENTITY_CARD: 'QUEUE_IDENTITY_CARD',
+  NOT_VERIFIED_IDENTITY_CARD: 'NOT_VERIFIED_IDENTITY_CARD',
+  IDENTITY_CARD: 'IDENTITY_CARD',
+  EID: 'EID',
+} as const
+export type Tier = (typeof Tier)[keyof typeof Tier]
 
-export type AccountType = 'fo' | 'po' | 'fo-p'
+export const AccountType = {
+  PHYSICAL_ENTITY: 'fo',
+  LEGAL_ENTITY: 'po',
+  SELF_EMPLOYED_ENTITY: 'fo-p',
+} as const
+export type AccountType = (typeof AccountType)[keyof typeof AccountType]
 
 export const VERIFIED_TIERS_ASCENDING = ['IDENTITY_CARD', 'EID'] as const satisfies readonly Tier[]
 export type VerifiedTier = (typeof VERIFIED_TIERS_ASCENDING)[number]

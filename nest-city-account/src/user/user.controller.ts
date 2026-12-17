@@ -1,4 +1,5 @@
 import { ErrorFactoryService, LogAllowList } from '@bratislava/log-nest'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common'
 import {
   ApiBearerAuth,
@@ -15,7 +16,6 @@ import { BloomreachOutboxService } from '../bloomreach/bloomreach-outbox.service
 import { User } from '../utils/decorators/request.decorator'
 import {
   CognitoGetUserDataWithTier,
-  CognitoUserAccountTypesEnum,
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { ResponseInternalServerErrorDto } from '../utils/guards/dtos/error.dto'
@@ -162,10 +162,10 @@ export class UserController {
   async removeBirthNumber(@User() user: CognitoGetUserDataWithTier): Promise<ResponseUserDataDto> {
     const accountType = user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
+      case AccountType.PHYSICAL_ENTITY:
         return this.userService.removeBirthNumber(user.idUser)
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
         return this.userService.removeLegalPersonBirthNumber(user.idUser, accountType)
       default:
         throw this.errorFactoryService.UnprocessableEntityException({
@@ -204,11 +204,11 @@ export class UserController {
     const accountType = user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     let result: ResponseUserDataBasicDto | ResponseLegalPersonDataSimpleDto
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
+      case AccountType.PHYSICAL_ENTITY:
         result = await this.userService.changeUserEmail(user.sub, body.newEmail)
         break
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
         result = await this.userService.changeLegalPersonEmail(user.sub, body.newEmail)
         break
       default:

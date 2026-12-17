@@ -1,5 +1,6 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
 import {
+  AccountType,
   hasMinimumTier,
   VERIFIED_TIERS_ASCENDING,
   VerifiedTier,
@@ -13,7 +14,6 @@ import {
 } from '../generated/prisma/enums'
 import { PrismaService } from '../prisma/prisma.service'
 import { UserErrorsEnum, UserErrorsResponseEnum } from '../user/user.error.enum'
-import { CognitoUserAccountTypesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { IdentityVerificationRevokeReasonEnum, UnverifiedTier } from './identity-verification.types'
 
@@ -34,15 +34,15 @@ interface Account {
 }
 
 export interface AccountIdentity {
-  accountType: CognitoUserAccountTypesEnum
+  accountType: AccountType
   tier: CognitoUserAttributesTierEnum
 }
 
 const ownerWhere = (account: Account) =>
   account.kind === 'USER' ? { userId: account.id } : { legalPersonId: account.id }
 
-const preferredKind = (accountType: CognitoUserAccountTypesEnum): Account['kind'] =>
-  accountType === CognitoUserAccountTypesEnum.PHYSICAL_ENTITY ? 'USER' : 'LEGAL_PERSON'
+const preferredKind = (accountType: AccountType): Account['kind'] =>
+  accountType === AccountType.PHYSICAL_ENTITY ? 'USER' : 'LEGAL_PERSON'
 
 /**
  * Source of truth for the tier: the active `IdentityVerification` records. Cognito
@@ -63,10 +63,7 @@ export class IdentityVerificationService {
    * A `User` is `fo` and a `LegalPerson` is `po` or `fo-p`, whatever `custom:account_type` says.
    * An account not in the database yet gets the Cognito type and `NEW`.
    */
-  async getIdentity(
-    externalId: string,
-    cognitoAccountType: CognitoUserAccountTypesEnum
-  ): Promise<AccountIdentity> {
+  async getIdentity(externalId: string, cognitoAccountType: AccountType): Promise<AccountIdentity> {
     const account = await this.findAccount(this.prisma, externalId, cognitoAccountType)
     if (!account) {
       return { accountType: cognitoAccountType, tier: CognitoUserAttributesTierEnum.NEW }
@@ -81,7 +78,7 @@ export class IdentityVerificationService {
 
   async recordVerification(
     externalId: string,
-    accountType: CognitoUserAccountTypesEnum,
+    accountType: AccountType,
     method: IdentityVerificationMethodEnum
   ): Promise<CognitoUserAttributesTierEnum> {
     return this.prisma.$transaction(
@@ -109,7 +106,7 @@ export class IdentityVerificationService {
    */
   async revokeVerifications<T>(
     externalId: string,
-    accountType: CognitoUserAccountTypesEnum,
+    accountType: AccountType,
     reason: IdentityVerificationRevokeReasonEnum,
     removeIdentifiers: (tx: Prisma.TransactionClient) => Promise<T>
   ): Promise<T> {
@@ -163,7 +160,7 @@ export class IdentityVerificationService {
   /** Doesn't change the tier of a verified account, so a late queue message can't lower it. */
   async setUnverifiedTier(
     externalId: string,
-    accountType: CognitoUserAccountTypesEnum,
+    accountType: AccountType,
     tier: UnverifiedTier
   ): Promise<CognitoUserAttributesTierEnum> {
     return this.prisma.$transaction(
@@ -221,22 +218,19 @@ export class IdentityVerificationService {
       : cognitoTier
   }
 
-  private accountTypeOf(
-    account: Account,
-    cognitoAccountType: CognitoUserAccountTypesEnum
-  ): CognitoUserAccountTypesEnum {
+  private accountTypeOf(account: Account, cognitoAccountType: AccountType): AccountType {
     if (account.kind === 'USER') {
-      return CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+      return AccountType.PHYSICAL_ENTITY
     }
-    return cognitoAccountType === CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY
-      ? CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY
-      : CognitoUserAccountTypesEnum.LEGAL_ENTITY
+    return cognitoAccountType === AccountType.SELF_EMPLOYED_ENTITY
+      ? AccountType.SELF_EMPLOYED_ENTITY
+      : AccountType.LEGAL_ENTITY
   }
 
   private async findAccount(
     client: Prisma.TransactionClient,
     externalId: string,
-    accountType: CognitoUserAccountTypesEnum
+    accountType: AccountType
   ): Promise<Account | null> {
     const user = await client.user.findUnique({
       where: { externalId },
@@ -273,7 +267,7 @@ export class IdentityVerificationService {
   private async lockAccount(
     tx: Prisma.TransactionClient,
     externalId: string,
-    accountType: CognitoUserAccountTypesEnum
+    accountType: AccountType
   ): Promise<Account | null> {
     await this.lock(tx, externalId)
     return this.findAccount(tx, externalId, accountType)

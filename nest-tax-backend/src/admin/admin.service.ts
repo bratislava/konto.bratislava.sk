@@ -3,6 +3,7 @@ import {
   ErrorFactoryService,
   LineLoggerService,
 } from '@bratislava/log-nest'
+import { addSlashToBirthNumber } from '@konto-shared/utils/birth-number'
 import { Injectable } from '@nestjs/common'
 
 import { BloomreachService } from '../bloomreach/bloomreach.service'
@@ -12,7 +13,6 @@ import { NorisService } from '../noris/noris.service'
 import { NorisTaxPayment } from '../noris/types/noris.types'
 import { PrismaService } from '../prisma/prisma.service'
 import { getTaxDefinitionByType } from '../tax-definitions/getTaxDefinitionByType'
-import { addSlashToBirthNumber } from '../utils/functions/birthNumber'
 import { CityAccountSubservice } from '../utils/subservices/cityaccount.subservice'
 import {
   DateRangeDto,
@@ -130,7 +130,7 @@ export class AdminService {
     )
 
     // Process the mock data to create the testing tax
-    await this.norisService.processNorisTaxData(
+    const { birthNumbers } = await this.norisService.processNorisTaxData(
       taxType,
       [mockTaxRecord],
       year,
@@ -140,6 +140,14 @@ export class AdminService {
         suppressEmail: false,
       },
     )
+
+    if (!birthNumbers.includes(norisData.fakeBirthNumber)) {
+      throw this.errorFactoryService.UnprocessableEntityException({
+        errorEnum: ErrorEnum.UNPROCESSABLE_ENTITY_ERROR,
+        message: 'Testing tax was not created.',
+        console: { variableSymbol: norisData.variableSymbol, year, taxType },
+      })
+    }
   }
 
   async deleteTax({
@@ -148,11 +156,15 @@ export class AdminService {
     taxType,
     order,
   }: RequestAdminDeleteTaxDto): Promise<void> {
-    const birthNumberWithSlash = addSlashToBirthNumber(birthNumber, {
-      year,
-      taxType,
-      order,
-    })
+    const birthNumberWithSlash = addSlashToBirthNumber(
+      birthNumber,
+      this.errorFactoryService,
+      {
+        year,
+        taxType,
+        order,
+      },
+    )
     const taxPayer = await this.prismaService.taxPayer.findUnique({
       where: {
         birthNumber: birthNumberWithSlash,

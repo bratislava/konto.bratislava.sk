@@ -61,7 +61,7 @@ async function main() {
       packageJsonPath,
       devEngines: undefined,
       packageManager: undefined,
-      volta: expectedWorkspaceVolta(),
+      volta: expectedWorkspaceVolta(packageJsonPath),
     })),
   ]
 

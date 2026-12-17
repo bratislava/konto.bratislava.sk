@@ -1,4 +1,4 @@
-import { InputUiOptions } from 'forms-shared/generator/uiOptionsTypes'
+import { InputUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 
 import TextField from '@/src/components/fields/TextField'
 import mapRjsfToReactAriaProps, {

@@ -1,7 +1,7 @@
 import { ErrorFactoryService } from '@bratislava/log-nest'
+import { resolveFeedbackLink } from '@konto-shared/forms/form-utils/resolveFeedbackLink'
 import { Injectable } from '@nestjs/common'
 import axios, { AxiosInstance, isAxiosError } from 'axios'
-import { resolveFeedbackLink } from 'forms-shared/form-utils/resolveFeedbackLink'
 import { z } from 'zod'
 
 import BaConfigService from '../config/ba-config.service'

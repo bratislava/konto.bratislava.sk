@@ -1,4 +1,4 @@
-import { WidgetUiOptions } from 'forms-shared/generator/uiOptionsTypes'
+import { WidgetUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { PropsWithChildren } from 'react'
 
 import CustomComponents from '@/src/components/widget-components/CustomComponents/CustomComponents'

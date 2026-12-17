@@ -1,32 +1,20 @@
 'use client'
 
 import { cognitoUserPoolsTokenProvider } from 'aws-amplify/auth/cognito'
-import { useRouter } from 'next/router'
+import { isAxiosError } from 'axios'
 import { ClientInfoResponseDto } from 'openapi-clients/city-account'
 import { createContext, PropsWithChildren, useContext } from 'react'
 
+import { axiosInstance } from '@/src/clients/axios-instance'
 import { cityAccountClient } from '@/src/clients/city-account'
 import { environment } from '@/src/environment'
 import { useOAuthParams } from '@/src/frontend/hooks/useOAuthParams'
-import { GENERIC_ERROR_MESSAGE } from '@/src/frontend/utils/errors'
 import logger from '@/src/frontend/utils/logger'
-import { authRequestIdQueryParam } from '@/src/frontend/utils/queryParamRedirect'
 
 export const useOAuthGetContext = (clientInfo: ClientInfoResponseDto | null) => {
   const { authRequestId, isIdentityVerificationRequired } = useOAuthParams()
-  const router = useRouter()
 
   const isOAuthLogin = !!clientInfo
-
-  // We cannot use GET request due to some cors policy issues. This workaround works, but there may also be a better solution.
-  const getOAuthContinueUrl = () => {
-    const parsedUrl = new URL(`${environment.cityAccountUrl}/oauth2/continue`)
-    if (authRequestId) {
-      parsedUrl.searchParams.set(authRequestIdQueryParam, authRequestId)
-    }
-
-    return parsedUrl
-  }
 
   const handlePostOAuthTokens = async () => {
     logger.info(`[AUTH] Storing tokens to BE`)
@@ -45,10 +33,39 @@ export const useOAuthGetContext = (clientInfo: ClientInfoResponseDto | null) => 
           refreshToken,
           authRequestId,
         },
-        { authStrategy: false },
+        { authStrategy: 'authOnly' },
       )
     } catch (error) {
       logger.error(`[AUTH] Error while storing tokens to BE: ${error}`)
+    }
+  }
+
+  // Uses XMLHttpRequest (XHR) rather than a page navigation, so the request
+  // carries the user's bearer token. The response holds the client redirect URL,
+  // with the code or an OAuth2 error.
+  const continueToClient = async () => {
+    if (!authRequestId) {
+      logger.error(`[AUTH] Missing authRequestId in continueToClient`)
+
+      return
+    }
+
+    try {
+      const { data } = await axiosInstance.get<{ redirectUrl: string }>(
+        `${environment.cityAccountUrl}/oauth2/continue`,
+        { params: { authRequestId }, authStrategy: 'authOnly' },
+      )
+      window.location.assign(data.redirectUrl)
+    } catch (error) {
+      const errorRedirectUrl = isAxiosError<{ redirectUrl?: string } | null>(error)
+        ? error.response?.data?.redirectUrl
+        : undefined
+      if (errorRedirectUrl) {
+        window.location.assign(errorRedirectUrl)
+
+        return
+      }
+      logger.error(`[AUTH] Error while calling Continue endpoint: ${error}`)
     }
   }
 
@@ -56,9 +73,7 @@ export const useOAuthGetContext = (clientInfo: ClientInfoResponseDto | null) => 
     await handlePostOAuthTokens()
 
     logger.info(`[AUTH] Calling Continue endpoint`)
-    router
-      .push(getOAuthContinueUrl())
-      .catch(() => logger.error(`${GENERIC_ERROR_MESSAGE} redirect failed`))
+    await continueToClient()
   }
 
   const clientTitle = clientInfo?.clientName

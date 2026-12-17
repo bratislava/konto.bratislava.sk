@@ -1,7 +1,10 @@
+import {
+  defaultFormFields,
+  DefaultFormFieldType,
+} from '@konto-shared/forms/form-utils/defaultFormFields'
+import { BaFieldType, BaWidgetType } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { ThemeProps, withTheme } from '@rjsf/core'
 import { FieldProps, WidgetProps } from '@rjsf/utils'
-import { defaultFormFields, DefaultFormFieldType } from 'forms-shared/form-utils/defaultFormFields'
-import { BaFieldType, BaWidgetType } from 'forms-shared/generator/uiOptionsTypes'
 import { ComponentType } from 'react'
 
 import BAArrayFieldItemTemplate from '@/src/components/widget-wrappers/BAArrayFieldItemTemplate'

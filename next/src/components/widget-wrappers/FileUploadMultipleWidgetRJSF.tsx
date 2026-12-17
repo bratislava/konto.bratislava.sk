@@ -1,5 +1,5 @@
+import { FileUploadUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { WidgetProps } from '@rjsf/utils'
-import { FileUploadUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 import React from 'react'
 
 import { useFormFileUpload } from '@/src/components/forms/useFormFileUpload'

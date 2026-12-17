@@ -5,7 +5,7 @@ import {
   FormDefinitionSlovenskoSkTax,
   FormDefinitionType,
   FormDefinitionWebhook,
-} from 'forms-shared/definitions/formDefinitionTypes'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
 import pick from 'lodash/pick'
 
 /**
@@ -80,8 +80,7 @@ export type ClientFormDefinitionWebhook = Pick<
 >
 
 export type ClientFormDefinitionSlovenskoSk =
-  | ClientFormDefinitionSlovenskoSkGeneric
-  | ClientFormDefinitionSlovenskoSkTax
+  ClientFormDefinitionSlovenskoSkGeneric | ClientFormDefinitionSlovenskoSkTax
 
 export type ClientFormDefinition =
   | ClientFormDefinitionSlovenskoSkGeneric

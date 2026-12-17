@@ -1,10 +1,10 @@
-import { AxiosError, AxiosProgressEvent, AxiosResponse } from 'axios'
 import {
   ClientFileInfo,
   FileStatus,
   FileStatusType,
   UploadClientErrorReasonType,
-} from 'forms-shared/form-files/fileStatus'
+} from '@konto-shared/forms/form-files/fileStatus'
+import { AxiosError, AxiosProgressEvent, AxiosResponse } from 'axios'
 import { extensions } from 'mime-types'
 import {
   GetFileResponseReducedDto,
@@ -40,16 +40,23 @@ export const uploadFile = async ({
   ) => void
 }) => {
   try {
-    const response = await formsClient.filesControllerUploadFile(formId, slotId, file, file.name, id, {
-      onUploadProgress: (progressEvent: AxiosProgressEvent) => {
-        if (progressEvent.total == null) {
-          return
-        }
-        onProgress(Math.round((progressEvent.loaded * 100) / progressEvent.total))
+    const response = await formsClient.filesControllerUploadFile(
+      formId,
+      slotId,
+      file,
+      file.name,
+      id,
+      {
+        onUploadProgress: (progressEvent: AxiosProgressEvent) => {
+          if (progressEvent.total == null) {
+            return
+          }
+          onProgress(Math.round((progressEvent.loaded * 100) / progressEvent.total))
+        },
+        signal: abortController.signal,
+        authStrategy: 'authOrGuestWithToken',
       },
-      signal: abortController.signal,
-      authStrategy: 'authOrGuestWithToken',
-    })
+    )
     onSuccess(response)
   } catch (error: any) {
     // TODO: Error type
@@ -222,7 +229,11 @@ const getStatusForNewFile = (file: File, constraints: FormFileUploadConstraints)
   return { type: FileStatusType.UploadQueued as const }
 }
 
-export const getFileInfoForNewFiles = (files: File[], slotId: string, constraints: FormFileUploadConstraints) =>
+export const getFileInfoForNewFiles = (
+  files: File[],
+  slotId: string,
+  constraints: FormFileUploadConstraints,
+) =>
   files.map((file) => {
     return {
       id: createUuid(),

@@ -5,7 +5,7 @@
     "./nest-city-account",
     "./nest-tax-backend",
     "./nest-clamav-scanner",
-    "./forms-shared"
+    "./@konto-shared/forms"
   ],
   "typescript.tsdk": "./next/node_modules/typescript/lib"
 }

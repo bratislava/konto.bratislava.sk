@@ -1,3 +1,4 @@
+import path from 'node:path'
 import { isExactVersion } from './exact-version.ts'
 import { isRecord, readPackageJson, type PackageJson } from './package-json.ts'
 import { rootPackageJsonPath } from './repository-paths.ts'
@@ -83,6 +84,10 @@ export function expectedRootVolta({ nodeVersion }: ToolchainVersions) {
 }
 
 // Workspaces inherit the root pins instead of repeating them.
-export function expectedWorkspaceVolta() {
-  return { extends: '../package.json' }
+export function expectedWorkspaceVolta(packageJsonPath: string) {
+  return {
+    extends: path.posix.join(
+      ...path.relative(path.dirname(packageJsonPath), rootPackageJsonPath).split(path.sep),
+    ),
+  }
 }

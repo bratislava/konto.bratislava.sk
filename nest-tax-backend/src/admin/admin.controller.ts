@@ -15,6 +15,7 @@ import {
   ApiResponse,
   ApiSecurity,
   ApiTags,
+  ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger'
 
 import { AdminGuard } from '../auth/guards/admin.guard'
@@ -140,6 +141,10 @@ export class AdminController {
   })
   @ApiOkResponse({
     description: 'Testing tax record created successfully',
+  })
+  @ApiUnprocessableEntityResponse({
+    description:
+      'Testing tax was not created, e.g. the birth number has no city account user',
   })
   @ApiInternalServerErrorResponse({
     description: 'Internal server error',

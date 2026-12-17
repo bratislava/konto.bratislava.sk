@@ -1,4 +1,4 @@
-import { ExtractJsonFromSlovenskoSkXmlErrorType } from 'forms-shared/slovensko-sk/extractJson'
+import { ExtractJsonFromSlovenskoSkXmlErrorType } from '@konto-shared/forms/slovensko-sk/extractJson'
 
 import {
   ConvertErrorsEnum,

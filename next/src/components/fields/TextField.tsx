@@ -1,4 +1,4 @@
-import { InputWidthType } from 'forms-shared/generator/uiOptionsTypes'
+import { InputWidthType } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { forwardRef, Ref } from 'react'
 import { Input as RACInput, InputProps as RACInputProps } from 'react-aria-components/Input'
 import {

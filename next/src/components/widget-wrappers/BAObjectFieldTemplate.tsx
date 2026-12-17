@@ -1,7 +1,7 @@
 import { Typography } from '@bratislava/component-library'
+import { getObjectFieldInfo } from '@konto-shared/forms/form-utils/getObjectFieldInfo'
+import { ObjectFieldUiOptions } from '@konto-shared/forms/generator/uiOptionsTypes'
 import { getUiOptions, ObjectFieldTemplateProps } from '@rjsf/utils'
-import { getObjectFieldInfo } from 'forms-shared/form-utils/getObjectFieldInfo'
-import { ObjectFieldUiOptions } from 'forms-shared/generator/uiOptionsTypes'
 
 import ConditionalFormMarkdown from '@/src/components/formatting/FormMarkdown/ConditionalFormMarkdown'
 import WidgetWrapper from '@/src/components/widget-wrappers/WidgetWrapper'

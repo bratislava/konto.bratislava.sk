@@ -3,19 +3,19 @@ import {
   HandleErrors,
   LineLoggerService,
 } from '@bratislava/log-nest'
-import { Injectable } from '@nestjs/common'
-import { Cron, CronExpression } from '@nestjs/schedule'
-import { isAxiosError } from 'axios'
-import { formDefinitions } from 'forms-shared/definitions/formDefinitions'
+import { formDefinitions } from '@konto-shared/forms/definitions/formDefinitions'
 import {
   FormDefinitionSlovenskoSk,
   isSlovenskoSkFormDefinition,
-} from 'forms-shared/definitions/formDefinitionTypes'
+} from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { ClusterEnv } from '@konto-shared/utils/env'
+import { Injectable } from '@nestjs/common'
+import { Cron, CronExpression } from '@nestjs/schedule'
+import { isAxiosError } from 'axios'
 
 import ApiJwtTokensService from '../../api-jwt-tokens/api-jwt-tokens.service'
 import ClientsService from '../../clients/clients.service'
 import BaConfigService from '../../config/ba-config.service'
-import { ClusterEnv } from '../../config/environment-variables'
 import { ValidateFormRegistrationsResultDto } from '../dtos/responses.dto'
 import { NasesErrorsEnum, NasesErrorsResponseEnum } from '../nases.errors.enum'
 import FormRegistrationStatusRepository from '../repositories/form-registration-status.repository'

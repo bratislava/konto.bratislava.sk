@@ -1,4 +1,5 @@
 import { ErrorEnum, ErrorFactoryService } from '@bratislava/log-nest'
+import { addSlashToBirthNumber } from '@konto-shared/utils/birth-number'
 import {
   createParamDecorator,
   ExecutionContext,
@@ -11,7 +12,6 @@ import express from 'express'
 
 import ClientsService from '../../clients/clients.service'
 import alertReporting from '../../utils/constants/error.alerts'
-import { addSlashToBirthNumber } from '../../utils/functions/birthNumber'
 
 @Injectable()
 export class UserInfoPipe implements PipeTransform {
@@ -22,6 +22,7 @@ export class UserInfoPipe implements PipeTransform {
       return null
     }
 
+    const errorFactoryService = new ErrorFactoryService({ alertReporting })
     let userId: string | undefined
     let externalId: string | null | undefined
     try {
@@ -38,13 +39,13 @@ export class UserInfoPipe implements PipeTransform {
       if (user.birthNumber) {
         const birthNumberWithSlash: string = addSlashToBirthNumber(
           user.birthNumber,
+          errorFactoryService,
           { userId: user.id, externalId: user.externalId },
         )
         return { ...user, birthNumber: birthNumberWithSlash }
       }
       throw new Error('Birth number is missing')
     } catch (error) {
-      const errorFactoryService = new ErrorFactoryService({ alertReporting })
       if (!isAxiosError(error)) {
         throw errorFactoryService.InternalServerErrorException({
           errorEnum: ErrorEnum.INTERNAL_SERVER_ERROR,

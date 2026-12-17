@@ -223,6 +223,15 @@ export class RequestAdminCreateTestingTaxNorisData {
   })
   @IsBoolean()
   isCancelled: boolean
+
+  @ApiPropertyOptional({
+    description:
+      'Create the tax with a single installment (Noris SPL1) instead of multiple installments',
+    default: false,
+  })
+  @IsBoolean()
+  @IsOptional()
+  singleInstallment?: boolean
 }
 
 export class RequestAdminCreateTestingTaxDto {
@@ -238,6 +247,7 @@ export class RequestAdminCreateTestingTaxDto {
   })
   @IsObject()
   @ValidateNested()
+  @Type(() => RequestAdminCreateTestingTaxNorisData)
   norisData: RequestAdminCreateTestingTaxNorisData
 }
 

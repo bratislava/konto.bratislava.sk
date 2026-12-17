@@ -21,7 +21,11 @@
       "dependsOn": ["^build"],
       "outputs": []
     },
-    "forms-shared#build": {
+    "@konto-shared/forms#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "@konto-shared/utils#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"]
     },

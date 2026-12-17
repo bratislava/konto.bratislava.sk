@@ -1,9 +1,9 @@
 import { ParsedUrlQuery } from 'node:querystring'
 
+import { FormDefinition } from '@konto-shared/forms/definitions/formDefinitionTypes'
+import { createSingleUseValidatorRegistry } from '@konto-shared/forms/form-utils/validatorRegistry'
+import { getSummaryJsonNode } from '@konto-shared/forms/summary-json/getSummaryJsonNode'
 import { GenericObjectType } from '@rjsf/utils'
-import { FormDefinition } from 'forms-shared/definitions/formDefinitionTypes'
-import { createSingleUseValidatorRegistry } from 'forms-shared/form-utils/validatorRegistry'
-import { getSummaryJsonNode } from 'forms-shared/summary-json/getSummaryJsonNode'
 
 import { STEP_QUERY_PARAM_KEY } from '@/src/components/forms/useFormCurrentStepIndex'
 import { STEP_QUERY_PARAM_VALUE_SUMMARY } from '@/src/frontend/utils/formState'

@@ -1,12 +1,12 @@
-import { GenericObjectType } from '@rjsf/utils'
 import {
   calculateFormCalculatorExpression,
   getFormCalculatorExpression,
-} from 'forms-shared/form-calculators/calculators'
+} from '@konto-shared/forms/form-calculators/calculators'
 import {
   CustomComponentCalculator,
   CustomComponentCalculatorProps,
-} from 'forms-shared/generator/uiOptionsTypes'
+} from '@konto-shared/forms/generator/uiOptionsTypes'
+import { GenericObjectType } from '@rjsf/utils'
 import get from 'lodash/get'
 import { useMemo } from 'react'
 import { useNumberFormatter } from 'react-aria/useNumberFormatter'

@@ -1,18 +1,16 @@
 name: E2E tests
 
 on:
-  pull_request:
-    branches:
-      - master
-
-  push:
-    tags:
-      - "dev**"
-      - "staging**"
-      - "prod**"
-    branches:
-      - master
-  workflow_dispatch:
+  workflow_call:
+    secrets:
+      DOCKER_REGISTRY_USERNAME:
+        required: true
+      DOCKER_REGISTRY_PASSWORD:
+        required: true
+      HARBOR_REGISTRY_PASSWORD:
+        required: true
+      TURBOREPO_CACHE_MINIO_SECRET_KEY:
+        required: true
 
 permissions:
   contents: read
@@ -29,17 +27,7 @@ env:
   E2E_PACKAGE: city-account-e2e-tests
 
 jobs:
-  renovate-approval:
-    if: github.event_name == 'pull_request' && github.actor == 'bratislava-renovates[bot]'
-    runs-on: ubuntu-latest
-    environment: renovate
-    steps:
-      - name: Wait for approval
-        run: echo "Approved to run E2E tests for Renovate PR"
-
   e2e-tests:
-    needs: [ renovate-approval ]
-    if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 25
 

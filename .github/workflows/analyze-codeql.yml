@@ -12,27 +12,10 @@
 name: "CodeQL"
 
 on:
-  push:
-    branches: ["master"]
-  pull_request:
-    # The branches below must be a subset of the branches above
-    branches: ["master"]
-  schedule:
-    - cron: "22 4 * * 3"
-  workflow_dispatch:
+  workflow_call:
 
 jobs:
-  renovate-approval:
-    if: github.event_name == 'pull_request' && github.actor == 'bratislava-renovates[bot]'
-    runs-on: ubuntu-latest
-    environment: renovate
-    steps:
-      - name: Wait for approval
-        run: echo "Approved to run CodeQL analysis for Renovate PR"
-
   analyze:
-    needs: [renovate-approval]
-    if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
     name: Analyze
     runs-on: ubuntu-latest
     permissions:
@@ -80,3 +63,11 @@ jobs:
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@1190a975f95ce23525efb6a3fc21ea29567c1b52 # v3.38.2
+        with:
+          # pull-request.yml and deploy.yml each call this, and each would give
+          # their runs a default category of their own. The PR check compares
+          # against master's analysis of the same category, so pin the one
+          # master's analyses have always had, from when this file was
+          # codeql-analysis.yml.
+          # https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options#analysis-category
+          category: .github/workflows/codeql-analysis.yml:analyze/language:${{ matrix.language }}

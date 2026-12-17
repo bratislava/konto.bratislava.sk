@@ -586,7 +586,7 @@ importers:
         version: 3.1159.0
       '@bratislava/log-nest':
         specifier: 'catalog:'
-        version: 2.2.0(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(@vitest/coverage-v8@5.0.5)(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(express@5.3.0(supports-color@10.2.2))(reflect-metadata@0.2.2)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
+        version: 2.2.0(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(@vitest/coverage-v8@5.0.5)(axios@1.21.1(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(express@5.3.0(supports-color@10.2.2))(reflect-metadata@0.2.2)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
       '@golevelup/nestjs-rabbitmq':
         specifier: 9.1.1
         version: 9.1.1(@nestjs/common@12.3.2(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@10.2.2))(@nestjs/core@12.3.2)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -707,10 +707,10 @@ importers:
     devDependencies:
       '@bratislava/eslint-config-nest':
         specifier: 0.21.0
-        version: 0.21.0(@typescript-eslint/eslint-plugin@8.72.1(@typescript-eslint/parser@8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/parser@8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@vitest/coverage-v8@5.0.5)(class-validator@0.15.1)(eslint-import-resolver-node@0.3.10(supports-color@10.2.2))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-eslint@8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
+        version: 0.21.0(@typescript-eslint/eslint-plugin@8.72.1(@typescript-eslint/parser@8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/parser@8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@vitest/coverage-v8@5.0.5)(class-validator@0.15.1)(eslint-import-resolver-node@0.3.10(supports-color@10.2.2))(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript-eslint@8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(typescript@6.0.3)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
       '@golevelup/ts-vitest':
         specifier: 4.0.1
-        version: 4.0.1(@vitest/coverage-v8@5.0.5)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
+        version: 4.0.1(@vitest/coverage-v8@5.0.5)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
       '@nestjs/cli':
         specifier: 'catalog:'
         version: 12.0.11(@swc/core@1.16.22(@swc/helpers@0.5.23))(@types/node@26.6.12)(prettier@3.9.10)(tsconfig-paths-webpack-plugin@4.2.0)(webpack@5.109.2(@swc/core@1.16.22(@swc/helpers@0.5.23))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.1)(html-minifier-terser@6.1.0)(lightningcss@1.32.0)(postcss@8.5.33)(sharp@0.35.5(@types/node@26.6.12))(svgo@3.3.3)(uglify-js@3.19.3))
@@ -743,7 +743,7 @@ importers:
         version: 8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       '@vitest/coverage-v8':
         specifier: 5.0.5
-        version: 5.0.5(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
+        version: 5.0.5(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
       dotenv:
         specifier: 18.0.9
         version: 18.0.9
@@ -769,14 +769,14 @@ importers:
         specifier: 8.72.1
         version: 8.72.1(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
       vite:
-        specifier: 8.3.5
-        version: 8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
+        specifier: 8.3.7
+        version: 8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)
       vitest:
         specifier: 5.0.5
-        version: 5.0.5(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+        version: 5.0.5(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
       vitest-mock-extended:
         specifier: 5.1.1
-        version: 5.1.1(@vitest/coverage-v8@5.0.5)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
+        version: 5.1.1(@vitest/coverage-v8@5.0.5)(typescript@6.0.3)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)
 
   nest-clamav-scanner:
     dependencies:
@@ -1303,8 +1303,8 @@ importers:
         specifier: 5.0.6
         version: 5.0.6
       '@types/lodash':
-        specifier: 4.17.27
-        version: 4.17.27
+        specifier: 4.17.28
+        version: 4.17.28
       '@types/mssql':
         specifier: 12.3.0
         version: 12.3.0(supports-color@10.2.2)
@@ -8394,6 +8394,9 @@ packages:
 
   '@types/lodash@4.17.27':
     resolution: {integrity: sha512-VenMRv/eKNrspX9v3H4dbmjsrnCOYdYBG3kxXKk3dG6X+urBGcj2Prww3xw1U5K4FV/mE4h5GbWd0szEKf+9ew==}
+
+  '@types/lodash@4.17.28':
+    resolution: {integrity: sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA==}
 
   '@types/long@4.0.2':
     resolution: {integrity: sha512-MqTGEo5bj5t157U6fA/BiDynNkn0YknVdh48CMPkTSpFTVmvao5UQmm7uEF6xBEo7qIMAlY/JSleYaE6VOdpaA==}
@@ -20162,6 +20165,13 @@ snapshots:
       - '@vitest/coverage-v8'
       - vite
 
+  '@golevelup/ts-vitest@4.0.1(@vitest/coverage-v8@5.0.5)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5)':
+    dependencies:
+      vitest: 5.0.5(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@vitest/coverage-v8'
+      - vite
+
   '@grafana/faro-core@2.14.0':
     dependencies:
       '@opentelemetry/api': 1.9.1
@@ -24937,7 +24947,7 @@ snapshots:
       '@strapi/permissions': 5.63.0(ts-toolbelt@9.6.0)
       '@strapi/utils': 5.63.0(ts-toolbelt@9.6.0)
       '@types/json-logic-js': 2.0.8
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       commander: 8.3.0
       croner: 10.0.1
       json-logic-js: 2.0.5
@@ -25751,6 +25761,8 @@ snapshots:
       '@types/node': 26.6.12
 
   '@types/lodash@4.17.27': {}
+
+  '@types/lodash@4.17.28': {}
 
   '@types/long@4.0.2': {}
 
@@ -34322,7 +34334,7 @@ snapshots:
     dependencies:
       '@juggle/resize-observer': 3.4.0
       '@types/is-hotkey': 0.1.10
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       direction: 1.0.4
       is-hotkey: 0.1.8
       is-plain-object: 5.0.0
@@ -35643,6 +35655,15 @@ snapshots:
       - '@vitest/coverage-v8'
       - vite
 
+  vitest-mock-extended@5.1.1(@vitest/coverage-v8@5.0.5)(typescript@6.0.3)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.0.5):
+    dependencies:
+      ts-essentials: 10.2.1(typescript@6.0.3)
+      typescript: 6.0.3
+      vitest: 5.0.5(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@vitest/coverage-v8'
+      - vite
+
   vitest@5.0.5(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
@@ -36160,7 +36181,7 @@ snapshots:
   yup@0.32.9:
     dependencies:
       '@babel/runtime': 7.29.7
-      '@types/lodash': 4.17.27
+      '@types/lodash': 4.17.28
       lodash: 4.18.1
       lodash-es: 4.18.1
       nanoclone: 0.2.1

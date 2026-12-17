@@ -32,3 +32,24 @@ jobs:
       DOCKER_REGISTRY_PASSWORD: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
       HARBOR_REGISTRY_PASSWORD: ${{ secrets.HARBOR_REGISTRY_PASSWORD }}
       TURBOREPO_CACHE_MINIO_SECRET_KEY: ${{ secrets.TURBOREPO_CACHE_MINIO_SECRET_KEY }}
+
+  e2e-tests:
+    if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
+    needs: [ renovate-approval ]
+    name: E2E tests
+    uses: ./.github/workflows/e2e-tests.yaml
+    secrets:
+      DOCKER_REGISTRY_USERNAME: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
+      DOCKER_REGISTRY_PASSWORD: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
+      HARBOR_REGISTRY_PASSWORD: ${{ secrets.HARBOR_REGISTRY_PASSWORD }}
+      TURBOREPO_CACHE_MINIO_SECRET_KEY: ${{ secrets.TURBOREPO_CACHE_MINIO_SECRET_KEY }}
+
+  codeql:
+    if: always() && (needs.renovate-approval.result == 'success' || needs.renovate-approval.result == 'skipped')
+    needs: [ renovate-approval ]
+    name: CodeQL
+    uses: ./.github/workflows/codeql-analysis.yml
+    permissions:
+      actions: read
+      contents: read
+      security-events: write

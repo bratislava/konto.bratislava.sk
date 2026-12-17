@@ -16,6 +16,8 @@ import {
   LoginClientEnum,
   User,
 } from '../generated/prisma/client'
+import { IdentityVerificationService } from '../identity-verification/identity-verification.service'
+import { IdentityVerificationRevokeReasonEnum } from '../identity-verification/identity-verification.types'
 import {
   GetNewVerifiedUsersBirthNumbersResponseDto,
   ResponseUserByBirthNumberDto,
@@ -26,6 +28,7 @@ import { ACTIVE_USER_FILTER, PrismaService } from '../prisma/prisma.service'
 import { getTaxDeadlineDate } from '../utils/constants/tax-deadline'
 import {
   CognitoGetUserData,
+  CognitoGetUserDataWithTier,
   CognitoUserAccountTypesEnum,
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
@@ -44,8 +47,6 @@ import {
   DeactivateAccountResponseDto,
   MarkDeceasedAccountResponseDto,
 } from './dtos/user-modification-response.dto'
-import { IdentityVerificationService } from './identity-verification.service'
-import { IdentityVerificationRevokeReasonEnum } from './identity-verification.types'
 import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
 import { UserDataSubservice } from './utils/subservice/user-data.subservice'
 
@@ -114,24 +115,21 @@ export class UserService {
   }
 
   // CognitoStrategy has set the tier and account type from the database.
-  async upsertUserData(cognitoUserData: CognitoGetUserData): Promise<ResponseUserDataDto> {
+  async upsertUserData(cognitoUserData: CognitoGetUserDataWithTier): Promise<ResponseUserDataDto> {
     const user = await this.userDataSubservice.upsertUser(cognitoUserData)
-    return await this.convertUserToResponseUserData(
-      user,
-      cognitoUserData[CognitoUserAttributesEnum.TIER] ?? CognitoUserAttributesTierEnum.NEW
-    )
+    return await this.convertUserToResponseUserData(user, cognitoUserData.tier)
   }
 
   // CognitoStrategy has set the tier and account type from the database.
   async upsertLegalPersonData(
-    cognitoUserData: CognitoGetUserData
+    cognitoUserData: CognitoGetUserDataWithTier
   ): Promise<ResponseLegalPersonDataDto> {
     const user = await this.userDataSubservice.upsertLegalPerson(cognitoUserData)
     const consents = await this.userDataSubservice.getLegalPersonConsents(user.id)
     return {
       ...user,
       accountType: cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-      tier: cognitoUserData[CognitoUserAttributesEnum.TIER] ?? CognitoUserAttributesTierEnum.NEW,
+      tier: cognitoUserData.tier,
       consents,
     }
   }
@@ -275,14 +273,13 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
           },
         })
     }
   }
 
   async upsertUserOrLegalPerson(
-    cognitoUserData: CognitoGetUserData
+    cognitoUserData: CognitoGetUserDataWithTier
   ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
 
@@ -299,14 +296,14 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
           },
         })
     }
   }
 
   async recordLoginClient(
-    cognitoUserData: CognitoGetUserData,
+    cognitoUserData: CognitoGetUserDataWithTier,
     loginClient: LoginClientEnum
   ): Promise<void> {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
@@ -327,7 +324,7 @@ export class UserService {
           console: {
             externalId,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
           },
         })
     }
@@ -351,7 +348,7 @@ export class UserService {
           throw this.errorFactoryService.NotFoundException({
             errorEnum: UserErrorsEnum.USER_NOT_FOUND,
             message: `User not found for external ID: ${externalId}`,
-            console: { accountType, tier: cognitoData[CognitoUserAttributesEnum.TIER] },
+            console: { accountType },
           })
         }
 
@@ -372,7 +369,7 @@ export class UserService {
           throw this.errorFactoryService.NotFoundException({
             errorEnum: UserErrorsEnum.USER_NOT_FOUND,
             message: `Legal person not found for external ID: ${externalId}`,
-            console: { accountType, tier: cognitoData[CognitoUserAttributesEnum.TIER] },
+            console: { accountType },
           })
         }
 
@@ -391,7 +388,6 @@ export class UserService {
           console: {
             externalId,
             accountType,
-            tier: cognitoData[CognitoUserAttributesEnum.TIER],
           },
         })
     }
@@ -457,7 +453,7 @@ export class UserService {
     await this.cognitoSubservice.cognitoDeactivateUser(externalId)
     await this.cognitoSubservice.deactivateCognitoMail(externalId, cognitoUser.email)
 
-    // Both the User and the LegalPerson, if the account has both (see IdentityVerificationService).
+    // Both the User and the LegalPerson, just in case the account has both.
     const removedUser = await this.identityVerificationService.revokeAllVerifications(
       externalId,
       IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED,
@@ -646,7 +642,7 @@ export class UserService {
   }
 
   async setDeliveryMethodPreference(
-    cognitoUserData: CognitoGetUserData,
+    cognitoUserData: CognitoGetUserDataWithTier,
     deliveryMethod: DeliveryMethodUserPreferenceEnum
   ) {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
@@ -667,7 +663,7 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
             deliveryMethod,
           },
         })
@@ -676,7 +672,7 @@ export class UserService {
   }
 
   async updateGdprConsent(
-    cognitoUserData: CognitoGetUserData,
+    cognitoUserData: CognitoGetUserDataWithTier,
     consentType: ConsentEnum,
     isGranted: boolean
   ): Promise<void> {
@@ -709,7 +705,7 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
             consentType,
           },
         })

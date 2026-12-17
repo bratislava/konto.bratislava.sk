@@ -89,7 +89,6 @@ export class UserDataSubservice {
       `Requested user does not exist. Creating the user as a fallback option. externalId: ${cognitoUserData.idUser}`,
       {
         accountType: cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-        tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
       }
     )
 
@@ -198,7 +197,6 @@ export class UserDataSubservice {
       `Requested legalPerson does not exist. Creating the legalPerson as a fallback option. externalId: ${cognitoLegalPersonData.idUser}`,
       {
         accountType: cognitoLegalPersonData[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-        tier: cognitoLegalPersonData[CognitoUserAttributesEnum.TIER],
       }
     )
 

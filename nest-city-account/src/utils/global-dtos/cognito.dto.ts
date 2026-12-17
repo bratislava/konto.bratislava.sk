@@ -46,15 +46,6 @@ export class CognitoGetUserAttributesData {
   @IsOptional()
   name?: string;
 
-  @ApiPropertyOptional({
-    description: 'Which type of verified tier it is?',
-    enum: CognitoUserAttributesTierEnum,
-    default: CognitoUserAttributesTierEnum.IDENTITY_CARD,
-  })
-  @IsEnum(CognitoUserAttributesTierEnum)
-  @IsOptional()
-  [CognitoUserAttributesEnum.TIER]?: CognitoUserAttributesTierEnum;
-
   @ApiProperty({
     description: 'Which type of account it is?',
     enum: CognitoUserAccountTypesEnum,
@@ -137,6 +128,20 @@ export class CognitoGetUserData extends CognitoGetUserAttributesData {
     default: UserStatusType.CONFIRMED,
   })
   UserStatus?: UserStatusType
+}
+
+/**
+ * The user `CognitoStrategy` puts on the request: Cognito's data, with the account type and the tier
+ * from the database. Cognito `custom:tier` is only a cache that city-account writes; never read it.
+ */
+export class CognitoGetUserDataWithTier extends CognitoGetUserData {
+  @ApiProperty({
+    description: 'Verification tier from the database.',
+    enum: CognitoUserAttributesTierEnum,
+    enumName: 'CognitoUserAttributesTierEnum',
+    default: CognitoUserAttributesTierEnum.IDENTITY_CARD,
+  })
+  tier!: CognitoUserAttributesTierEnum
 }
 
 export interface CognitoAccessTokenDto {

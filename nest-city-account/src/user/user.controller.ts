@@ -14,7 +14,7 @@ import { CognitoGuard } from '../auth/guards/cognito.guard'
 import { BloomreachOutboxService } from '../bloomreach/bloomreach-outbox.service'
 import { User } from '../utils/decorators/request.decorator'
 import {
-  CognitoGetUserData,
+  CognitoGetUserDataWithTier,
   CognitoUserAccountTypesEnum,
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
@@ -89,7 +89,7 @@ export class UserController {
   @UseGuards(CognitoGuard)
   @Post('upsert')
   async upsertUser(
-    @User() user: CognitoGetUserData
+    @User() user: CognitoGetUserDataWithTier
   ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
     return this.userService.upsertUserOrLegalPerson(user)
   }
@@ -122,7 +122,7 @@ export class UserController {
   @UseGuards(CognitoGuard)
   @Post('upsert-user-record-client')
   async upsertUserAndRecordClient(
-    @User() user: CognitoGetUserData,
+    @User() user: CognitoGetUserDataWithTier,
     @Body() body: UpsertUserRecordClientRequestDto
   ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
     const userData = await this.userService.upsertUserOrLegalPerson(user)
@@ -149,7 +149,7 @@ export class UserController {
   })
   @UseGuards(CognitoGuard)
   @Post('update-or-create-bloomreach-customer')
-  async updateOrCreateBloomreachCustomer(@User() user: CognitoGetUserData): Promise<void> {
+  async updateOrCreateBloomreachCustomer(@User() user: CognitoGetUserDataWithTier): Promise<void> {
     //there is no way to track user attributes change in cognito, so for now, this solution is needed https://github.com/aws-amplify/amplify-js/issues/9391
     await this.bloomreachOutboxService.trackCustomer(user.idUser)
   }
@@ -159,7 +159,7 @@ export class UserController {
     type: ResponseUserDataDto,
   })
   @Post('remove-birthnumber')
-  async removeBirthNumber(@User() user: CognitoGetUserData): Promise<ResponseUserDataDto> {
+  async removeBirthNumber(@User() user: CognitoGetUserDataWithTier): Promise<ResponseUserDataDto> {
     const accountType = user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     switch (accountType) {
       case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
@@ -174,7 +174,7 @@ export class UserController {
           console: {
             userSub: user.sub,
             accountType,
-            tier: user[CognitoUserAttributesEnum.TIER],
+            tier: user.tier,
           },
         })
     }
@@ -198,7 +198,7 @@ export class UserController {
   @UseGuards(CognitoGuard)
   @Post('change-email')
   async changeEmail(
-    @User() user: CognitoGetUserData,
+    @User() user: CognitoGetUserDataWithTier,
     @Body() body: ChangeEmailRequestDto
   ): Promise<ResponseUserDataBasicDto | ResponseLegalPersonDataSimpleDto> {
     const accountType = user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
@@ -218,7 +218,7 @@ export class UserController {
           console: {
             userSub: user.sub,
             accountType,
-            tier: user[CognitoUserAttributesEnum.TIER],
+            tier: user.tier,
           },
         })
     }
@@ -236,7 +236,7 @@ export class UserController {
   @UseGuards(CognitoGuard)
   @Post('gdpr-consent')
   async updateGdprConsent(
-    @User() user: CognitoGetUserData,
+    @User() user: CognitoGetUserDataWithTier,
     @Body() body: UpdateGdprConsentRequestDto
   ): Promise<void> {
     await this.userService.updateGdprConsent(user, body.consentType, body.grant)
@@ -252,7 +252,7 @@ export class UserController {
   @UseGuards(CognitoGuard)
   @Post('set-delivery-method-preference')
   async setDeliveryMethodPreference(
-    @User() user: CognitoGetUserData,
+    @User() user: CognitoGetUserDataWithTier,
     @Body() body: SetDeliveryMethodPreferenceDto
   ): Promise<void> {
     await this.userService.setDeliveryMethodPreference(user, body.deliveryMethod)

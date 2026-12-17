@@ -6,7 +6,10 @@ import { BloomreachOutboxService } from '../../bloomreach/bloomreach-outbox.serv
 import { BloomreachContactDatabaseService } from '../../bloomreach/contact-database/bloomreach-contact-database.service'
 import { CognitoUserAttributesTierEnum } from '../../generated/prisma/enums'
 import { PrismaService } from '../../prisma/prisma.service'
-import { CognitoGetUserData, CognitoUserAttributesEnum } from '../../utils/global-dtos/cognito.dto'
+import {
+  CognitoGetUserDataWithTier,
+  CognitoUserAttributesEnum,
+} from '../../utils/global-dtos/cognito.dto'
 import { UserIdentitySubservice } from '../../utils/subservices/user-identity.subservice'
 import { PaasMpaRegisterResponseDto, PaasMpaRegisterStatusEnum } from './dtos/paas-mpa.dto'
 
@@ -22,7 +25,7 @@ export class PaasMpaService {
   ) {}
 
   private async upsertBloomreachContactAndHandleError(
-    user: CognitoGetUserData,
+    user: CognitoGetUserDataWithTier,
     birthNumber: string,
     ico?: string
   ): Promise<string | undefined> {
@@ -44,7 +47,7 @@ export class PaasMpaService {
             hasIco: !!ico,
             hasEmail: !!user.email,
             accountType: user[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-            tier: user[CognitoUserAttributesEnum.TIER],
+            tier: user.tier,
           },
           error,
         })
@@ -58,10 +61,10 @@ export class PaasMpaService {
   }
 
   private async handleRegisterPhoneAndGetContactId(
-    user: CognitoGetUserData,
+    user: CognitoGetUserDataWithTier,
     phoneNumber: string
   ): Promise<PaasMpaRegisterResponseDto> {
-    const verificationState = user[CognitoUserAttributesEnum.TIER]
+    const verificationState = user.tier
 
     if (!hasMinimumTier(verificationState, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
       return {
@@ -105,7 +108,7 @@ export class PaasMpaService {
   }
 
   async registerPhoneAndGetContactId(
-    user: CognitoGetUserData,
+    user: CognitoGetUserDataWithTier,
     phoneNumber: string
   ): Promise<PaasMpaRegisterResponseDto> {
     try {
@@ -120,7 +123,7 @@ export class PaasMpaService {
             hasPhoneNumber: !!phoneNumber,
             hasEmail: !!user.email,
             accountType: user[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-            tier: user[CognitoUserAttributesEnum.TIER],
+            tier: user.tier,
           },
           error,
         })
@@ -128,7 +131,7 @@ export class PaasMpaService {
 
       return {
         status: PaasMpaRegisterStatusEnum.UNEXPECTED_ERROR,
-        verificationState: user[CognitoUserAttributesEnum.TIER],
+        verificationState: user.tier,
       }
     }
   }

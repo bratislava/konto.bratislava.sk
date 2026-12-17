@@ -4,10 +4,10 @@ import { passportJwtSecret } from 'jwks-rsa'
 import { ExtractJwt, Strategy } from 'passport-jwt'
 
 import BaConfigService from '../../config/ba-config.service'
-import { IdentityVerificationService } from '../../user/identity-verification.service'
+import { IdentityVerificationService } from '../../identity-verification/identity-verification.service'
 import {
   CognitoAccessTokenDto,
-  CognitoGetUserData,
+  CognitoGetUserDataWithTier,
   CognitoUserAttributesEnum,
 } from '../../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../../utils/subservices/cognito.subservice'
@@ -34,14 +34,12 @@ export class CognitoStrategy extends PassportStrategy(Strategy, 'cognito-strateg
   }
 
   // From the database: users can change `custom:account_type`, `custom:tier` is only a cache.
-  async validate(payload: CognitoAccessTokenDto): Promise<CognitoGetUserData> {
+  async validate(payload: CognitoAccessTokenDto): Promise<CognitoGetUserDataWithTier> {
     const data = await this.cognitoSubservice.getDataFromCognito(payload.sub)
     const { accountType, tier } = await this.identityVerificationService.getIdentity(
       data.idUser,
       data[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     )
-    data[CognitoUserAttributesEnum.ACCOUNT_TYPE] = accountType
-    data[CognitoUserAttributesEnum.TIER] = tier
-    return data
+    return Object.assign(data, { [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType, tier })
   }
 }

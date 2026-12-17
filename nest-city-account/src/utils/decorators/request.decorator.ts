@@ -1,10 +1,10 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common'
 
-import { CognitoGetUserData } from '../global-dtos/cognito.dto'
+import { CognitoGetUserDataWithTier } from '../global-dtos/cognito.dto'
 
 export const User = createParamDecorator(
-  (data: keyof CognitoGetUserData | undefined, ctx: ExecutionContext): unknown => {
-    const request = ctx.switchToHttp().getRequest<{ user: CognitoGetUserData }>()
+  (data: keyof CognitoGetUserDataWithTier | undefined, ctx: ExecutionContext): unknown => {
+    const request = ctx.switchToHttp().getRequest<{ user: CognitoGetUserDataWithTier }>()
     const user = request.user
     return data ? user[data] : user
   }

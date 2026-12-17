@@ -63,7 +63,7 @@ export interface ClientInfoResponseDto {
    */
   clientName: string
 }
-export interface CognitoGetUserData {
+export interface CognitoGetUserDataWithTier {
   /**
    * Id from cognito
    */
@@ -76,10 +76,6 @@ export interface CognitoGetUserData {
    * Usually name of the company
    */
   name?: string
-  /**
-   * Which type of verified tier it is?
-   */
-  'custom:tier'?: CognitoGetUserDataCustomTierEnum
   /**
    * Which type of account it is?
    */
@@ -124,18 +120,11 @@ export interface CognitoGetUserData {
    * Cognito confirmation statue
    */
   UserStatus?: CognitoUserStatusEnum
+  /**
+   * Verification tier from the database.
+   */
+  tier: CognitoUserAttributesTierEnum
 }
-
-export const CognitoGetUserDataCustomTierEnum = {
-  New: 'NEW',
-  QueueIdentityCard: 'QUEUE_IDENTITY_CARD',
-  NotVerifiedIdentityCard: 'NOT_VERIFIED_IDENTITY_CARD',
-  IdentityCard: 'IDENTITY_CARD',
-  Eid: 'EID',
-} as const
-
-export type CognitoGetUserDataCustomTierEnum =
-  (typeof CognitoGetUserDataCustomTierEnum)[keyof typeof CognitoGetUserDataCustomTierEnum]
 
 /**
  * Which type of account it is?
@@ -1125,7 +1114,7 @@ export interface UserVerifyState {
    */
   isInCognito: boolean
   /**
-   * Current cognito tier, marks the status of verifying.
+   * Current tier, computed from the active identity verifications, or the ID card check state if there is none. Marks the status of verifying.
    */
   cognitoTier?: CognitoUserAttributesTierEnum
   /**
@@ -1942,7 +1931,9 @@ export const AuthApiFp = function (configuration?: Configuration) {
      */
     async authControllerLogin(
       options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CognitoGetUserData>> {
+    ): Promise<
+      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<CognitoGetUserDataWithTier>
+    > {
       const localVarAxiosArgs = await localVarAxiosParamCreator.authControllerLogin(options)
       const localVarOperationServerIndex = configuration?.serverIndex ?? 0
       const localVarOperationServerBasePath =
@@ -1974,7 +1965,7 @@ export const AuthApiFactory = function (
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    authControllerLogin(options?: RawAxiosRequestConfig): AxiosPromise<CognitoGetUserData> {
+    authControllerLogin(options?: RawAxiosRequestConfig): AxiosPromise<CognitoGetUserDataWithTier> {
       return localVarFp.authControllerLogin(options).then((request) => request(axios, basePath))
     },
   }

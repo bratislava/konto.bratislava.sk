@@ -12,7 +12,7 @@ Where a user's verification is stored, how its tier is computed, and which flows
 | `custom:tier`                             | Cognito                                                          | Cache, the same value as `cognitoTier`. Read by next for the UI only.                                                                                        |
 | `custom:account_type`                     | Cognito                                                          | Chosen by the user at registration, never checked. Used only to tell `po` from `fo-p` for a legal person, and for an account not in the database yet.        |
 
-Everything lives in `src/user/identity-verification.service.ts`. Its `syncTier` is the only writer of both caches: it computes the
+Everything lives in `src/identity-verification/identity-verification.service.ts`. Its `syncTier` is the only writer of both caches: it computes the
 tier from the rows and writes `cognitoTier`, then `custom:tier`, in one transaction under a per-account advisory lock. If
 Cognito fails, the database write rolls back.
 

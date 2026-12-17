@@ -2,6 +2,7 @@ import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { CognitoUserAttributesTierEnum } from '../generated/prisma/enums'
+import { IdentityVerificationService } from '../identity-verification/identity-verification.service'
 import {
   CognitoUserAccountTypesEnum,
   CognitoUserAttributesEnum,
@@ -31,7 +32,8 @@ export class BloomreachPayloadBuilder {
   constructor(
     private readonly cognitoSubservice: CognitoSubservice,
     private readonly bloomreachContactDatabaseService: BloomreachContactDatabaseService,
-    private readonly userIdentitySubservice: UserIdentitySubservice
+    private readonly userIdentitySubservice: UserIdentitySubservice,
+    private readonly identityVerificationService: IdentityVerificationService
   ) {}
 
   async buildCustomerCommand(
@@ -44,15 +46,16 @@ export class BloomreachPayloadBuilder {
       family_name: lastName,
       name,
       UserCreateDate: registrationDate,
-      [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType,
       [CognitoUserAttributesEnum.OAUTH_ORIGIN_CLIENT_NAME]: oAuthOriginClientName,
       email,
     } = user
 
-    const isIdentityVerified = hasMinimumTier(
-      user[CognitoUserAttributesEnum.TIER],
-      CognitoUserAttributesTierEnum.IDENTITY_CARD
+    // From the database: users can change `custom:account_type`, `custom:tier` is only a cache.
+    const { accountType, tier } = await this.identityVerificationService.getIdentity(
+      externalId,
+      user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     )
+    const isIdentityVerified = hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)
 
     const contactId = await this.resolveContactId(
       externalId,

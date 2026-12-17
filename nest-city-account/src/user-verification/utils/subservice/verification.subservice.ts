@@ -8,7 +8,7 @@ import { RfoIdentityListElement } from '../../../rfo-by-birthnumber/dtos/rfoSche
 import { isValidBirthNumber } from '../../../utils/birthNumbers'
 import {
   CognitoGetUserData,
-  CognitoUserAttributesEnum,
+  CognitoGetUserDataWithTier,
 } from '../../../utils/global-dtos/cognito.dto'
 import { IdentityCardVerificationRequest } from '../../dtos/identity-card-verification-queue.dto'
 import { RequestBodyVerifyIdentityCardDto } from '../../dtos/requests.verification.dto'
@@ -185,7 +185,7 @@ export class VerificationSubservice {
   private findMatchingRfoEntry(
     rfoEntries: RfoIdentityListElement[],
     identityCard: string,
-    user: CognitoGetUserData
+    user: CognitoGetUserDataWithTier
   ): { firstMatchingRfo: RfoIdentityListElement | null; birthNumberNotExistCounter: number } {
     let birthNumberNotExistCounter = 0
 
@@ -209,7 +209,7 @@ export class VerificationSubservice {
           hasFamilyName: !!user.family_name,
           source: 'RFO_LIST',
           rfoEntryCount: rfoEntries.length,
-          tier: user[CognitoUserAttributesEnum.TIER],
+          tier: user.tier,
         })
         continue
       }
@@ -233,7 +233,7 @@ export class VerificationSubservice {
   }
 
   private async verifyIdentityCardViaDcom(
-    user: CognitoGetUserData,
+    user: CognitoGetUserDataWithTier,
     data: RequestBodyVerifyIdentityCardDto
   ): Promise<VerificationReturnType> {
     const rfoDataDcom = await this.magproxyService.rfoBirthNumberDcom(data.birthNumber)
@@ -258,7 +258,7 @@ export class VerificationSubservice {
         hasGivenName: !!user.given_name,
         hasFamilyName: !!user.family_name,
         source: 'DCOM',
-        tier: user[CognitoUserAttributesEnum.TIER],
+        tier: user.tier,
       })
       return { success: false, reason: VerificationErrorsEnum.NAMES_NOT_MATCHING }
     }

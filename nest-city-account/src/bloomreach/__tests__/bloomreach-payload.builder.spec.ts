@@ -4,6 +4,7 @@ import type { Mocked } from 'vitest'
 
 import { cognitoUserDataFactory } from '../../__tests__/factories/cognitoUserData.factory'
 import { CognitoUserAttributesTierEnum, ConsentEnum } from '../../generated/prisma/enums'
+import { IdentityVerificationService } from '../../identity-verification/identity-verification.service'
 import { UserOfficialCorrespondenceChannelEnum } from '../../user/dtos/gdpr.user.dto'
 import {
   CognitoUserAccountTypesEnum,
@@ -24,6 +25,7 @@ describe('BloomreachPayloadBuilder', () => {
   let cognitoSubservice: Mocked<CognitoSubservice>
   let contactDbService: Mocked<BloomreachContactDatabaseService>
   let userIdentitySubservice: Mocked<UserIdentitySubservice>
+  let identityVerificationService: Mocked<IdentityVerificationService>
 
   const externalId = 'test-cognito-id'
 
@@ -36,7 +38,6 @@ describe('BloomreachPayloadBuilder', () => {
     email: 'john@example.com',
     UserCreateDate: new Date('2025-01-15T10:00:00Z'),
     UserLastModifiedDate: new Date('2025-06-01T12:00:00Z'),
-    [CognitoUserAttributesEnum.TIER]: CognitoUserAttributesTierEnum.NEW,
     [CognitoUserAttributesEnum.OAUTH_ORIGIN_CLIENT_NAME]: undefined,
   })
 
@@ -50,6 +51,10 @@ describe('BloomreachPayloadBuilder', () => {
           useValue: createMock<BloomreachContactDatabaseService>(),
         },
         { provide: UserIdentitySubservice, useValue: createMock<UserIdentitySubservice>() },
+        {
+          provide: IdentityVerificationService,
+          useValue: createMock<IdentityVerificationService>(),
+        },
       ],
     }).compile()
 
@@ -57,6 +62,11 @@ describe('BloomreachPayloadBuilder', () => {
     cognitoSubservice = module.get(CognitoSubservice)
     contactDbService = module.get(BloomreachContactDatabaseService)
     userIdentitySubservice = module.get(UserIdentitySubservice)
+    identityVerificationService = module.get(IdentityVerificationService)
+    identityVerificationService.getIdentity.mockResolvedValue({
+      accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+      tier: CognitoUserAttributesTierEnum.NEW,
+    })
   })
 
   describe('buildCustomerCommand', () => {
@@ -85,11 +95,11 @@ describe('BloomreachPayloadBuilder', () => {
     })
 
     it('should include contact_id for identity-verified users with birth number', async () => {
-      const verifiedUser = {
-        ...baseCognitoUser,
-        [CognitoUserAttributesEnum.TIER]: CognitoUserAttributesTierEnum.IDENTITY_CARD,
-      }
-      cognitoSubservice.getDataFromCognito.mockResolvedValue(verifiedUser)
+      cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
+      identityVerificationService.getIdentity.mockResolvedValue({
+        accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        tier: CognitoUserAttributesTierEnum.IDENTITY_CARD,
+      })
       userIdentitySubservice.getVerifiedIdentifiers.mockResolvedValue({
         birthNumber: '9001011234',
         ico: undefined,
@@ -112,11 +122,11 @@ describe('BloomreachPayloadBuilder', () => {
     })
 
     it('should add phone to contact database when contact_id and phone are provided', async () => {
-      const verifiedUser = {
-        ...baseCognitoUser,
-        [CognitoUserAttributesEnum.TIER]: CognitoUserAttributesTierEnum.EID,
-      }
-      cognitoSubservice.getDataFromCognito.mockResolvedValue(verifiedUser)
+      cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
+      identityVerificationService.getIdentity.mockResolvedValue({
+        accountType: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+        tier: CognitoUserAttributesTierEnum.EID,
+      })
       userIdentitySubservice.getVerifiedIdentifiers.mockResolvedValue({
         birthNumber: '9001011234',
       })
@@ -152,16 +162,40 @@ describe('BloomreachPayloadBuilder', () => {
     })
 
     it('should not fetch correspondence channel for non-physical entities', async () => {
-      const legalUser = {
-        ...baseCognitoUser,
-        [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.LEGAL_ENTITY,
-      }
-      cognitoSubservice.getDataFromCognito.mockResolvedValue(legalUser)
+      cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
+      identityVerificationService.getIdentity.mockResolvedValue({
+        accountType: CognitoUserAccountTypesEnum.LEGAL_ENTITY,
+        tier: CognitoUserAttributesTierEnum.NEW,
+      })
 
       const result = await builder.buildCustomerCommand(externalId)
 
       expect(userIdentitySubservice.getActiveDeliveryMethod).not.toHaveBeenCalled()
       expect(result.commandData.properties.current_tax_correspondence_channel).toBeUndefined()
+    })
+
+    it('should take the account type and tier from the database, not from Cognito', async () => {
+      cognitoSubservice.getDataFromCognito.mockResolvedValue(baseCognitoUser)
+      identityVerificationService.getIdentity.mockResolvedValue({
+        accountType: CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY,
+        tier: CognitoUserAttributesTierEnum.EID,
+      })
+      userIdentitySubservice.getVerifiedIdentifiers.mockResolvedValue({
+        birthNumber: '9001011234',
+        ico: '12345678',
+      })
+      contactDbService.upsert.mockResolvedValue('contact-789')
+
+      const result = await builder.buildCustomerCommand(externalId)
+
+      expect(identityVerificationService.getIdentity).toHaveBeenCalledWith(
+        externalId,
+        CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+      )
+      expect(result.commandData.properties.person_type).toBe(
+        CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY
+      )
+      expect(result.commandData.properties.is_identity_verified).toBe(true)
     })
   })
 

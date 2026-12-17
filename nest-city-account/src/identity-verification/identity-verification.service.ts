@@ -12,10 +12,10 @@ import {
   IdentityVerificationMethodEnum,
 } from '../generated/prisma/enums'
 import { PrismaService } from '../prisma/prisma.service'
+import { UserErrorsEnum, UserErrorsResponseEnum } from '../user/user.error.enum'
 import { CognitoUserAccountTypesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { IdentityVerificationRevokeReasonEnum, UnverifiedTier } from './identity-verification.types'
-import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
 
 const IDENTITY_VERIFICATION_TRANSACTION_TIMEOUT_MS = 15_000
 
@@ -48,10 +48,8 @@ const preferredKind = (accountType: CognitoUserAccountTypesEnum): Account['kind'
  * Source of truth for the tier: the active `IdentityVerification` records. Cognito
  * `custom:tier` and the `cognitoTier` columns are only a cache, written by `syncTier`.
  *
- * Old code picked the table by `custom:account_type`, which users can change, so one Cognito
- * account can have both a `User` and a `LegalPerson`. The methods for one of them take the account
- * type to pick it (`fo` the `User`, otherwise the `LegalPerson`). When the account has only one of
- * them, the database decides.
+ * A Cognito account has a `User` or a `LegalPerson`. Just in case it has both, the methods for one
+ * of them take the account type to pick it: `fo` the `User`, otherwise the `LegalPerson`.
  */
 @Injectable()
 export class IdentityVerificationService {

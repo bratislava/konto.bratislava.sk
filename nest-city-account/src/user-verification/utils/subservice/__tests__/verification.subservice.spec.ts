@@ -3,7 +3,7 @@ import { createMock } from '@golevelup/ts-vitest'
 import { Test, TestingModule } from '@nestjs/testing'
 import type { Mocked } from 'vitest'
 
-import { cognitoUserDataFactory } from '../../../../__tests__/factories/cognitoUserData.factory'
+import { cognitoUserDataWithTierFactory } from '../../../../__tests__/factories/cognitoUserData.factory'
 import { userFactory } from '../../../../__tests__/factories/user.factory'
 import { expectObjectContaining } from '../../../../__tests__/matchers'
 import { MagproxyService } from '../../../../magproxy/magproxy.service'
@@ -347,7 +347,7 @@ describe('VerificationSubservice', () => {
     const dbUser = userFactory()
 
     const request: IdentityCardVerificationRequest = {
-      user: cognitoUserDataFactory({ given_name: 'Ján', family_name: 'Novák' }),
+      user: cognitoUserDataWithTierFactory({ given_name: 'Ján', family_name: 'Novák' }),
       data: { birthNumber: BIRTH_NUMBER, identityCard: IDENTITY_CARD_NUMBER, turnstileToken: '' },
     }
 

@@ -4,7 +4,7 @@ import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagg
 
 import { CognitoGuard } from '../auth/guards/cognito.guard'
 import { User } from '../utils/decorators/request.decorator'
-import { CognitoGetUserData } from '../utils/global-dtos/cognito.dto'
+import { CognitoGetUserDataWithTier } from '../utils/global-dtos/cognito.dto'
 import { ResponseInternalServerErrorDto } from '../utils/guards/dtos/error.dto'
 import { TurnstileSubservice } from '../utils/subservices/turnstile.subservice'
 import {
@@ -62,7 +62,7 @@ export class VerificationController {
   @UseGuards(CognitoGuard)
   @Post('identity-card')
   async verifyBirthNumberAndIdentityCard(
-    @User() user: CognitoGetUserData,
+    @User() user: CognitoGetUserDataWithTier,
     @Body() data: RequestBodyVerifyIdentityCardDto
   ): Promise<ResponseVerificationIdentityCardToQueueDto> {
     await this.turnstileSubservice.validateToken(data.turnstileToken)
@@ -94,7 +94,7 @@ export class VerificationController {
   @UseGuards(CognitoGuard)
   @Post('eid')
   async verifyWithEid(
-    @User() user: CognitoGetUserData,
+    @User() user: CognitoGetUserDataWithTier,
     @Body() data: RequestBodyVerifyWithEidDto
   ): Promise<ResponseVerificationDto> {
     const result = await this.verificationService.verifyUserWithEid(user, data.oboToken)

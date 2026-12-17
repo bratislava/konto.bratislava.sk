@@ -5,7 +5,7 @@ import { Test, TestingModule } from '@nestjs/testing'
 import type { Mocked, MockedFunction } from 'vitest'
 
 import prismaMock from '../../test/singleton'
-import { cognitoUserDataFactory } from '../__tests__/factories/cognitoUserData.factory'
+import { cognitoUserDataWithTierFactory } from '../__tests__/factories/cognitoUserData.factory'
 import { userFactory } from '../__tests__/factories/user.factory'
 import { expectObjectContaining } from '../__tests__/matchers'
 import { AdminErrorsEnum, AdminErrorsResponseEnum } from '../admin/admin.errors.enum'
@@ -15,6 +15,7 @@ import {
   DeliveryMethodEnum,
   DeliveryMethodUserPreferenceEnum,
 } from '../generated/prisma/enums'
+import { IdentityVerificationService } from '../identity-verification/identity-verification.service'
 import { NorisDeliveryMethodService } from '../noris/services/noris-delivery-method.service'
 import { PrismaService } from '../prisma/prisma.service'
 import alertReporting from '../utils/constants/error.alerts'
@@ -24,7 +25,6 @@ import {
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
-import { IdentityVerificationService } from './identity-verification.service'
 import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
 import { UserService } from './user.service'
 import { UserDataSubservice } from './utils/subservice/user-data.subservice'
@@ -192,7 +192,7 @@ describe('UserService', () => {
 
   describe('updateGdprConsent', () => {
     it('should persist a user consent for a physical entity', async () => {
-      const cognitoUserData = cognitoUserDataFactory({
+      const cognitoUserData = cognitoUserDataWithTierFactory({
         [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
       })
       userDataSubservice.getOrFallbackCreateUser.mockResolvedValue({
@@ -211,7 +211,7 @@ describe('UserService', () => {
     })
 
     it('should persist a revoked consent for a physical entity', async () => {
-      const cognitoUserData = cognitoUserDataFactory({
+      const cognitoUserData = cognitoUserDataWithTierFactory({
         [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
       })
       userDataSubservice.getOrFallbackCreateUser.mockResolvedValue({
@@ -230,7 +230,7 @@ describe('UserService', () => {
       CognitoUserAccountTypesEnum.LEGAL_ENTITY,
       CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY,
     ])('should persist a legal person consent for account type %s', async (accountType) => {
-      const cognitoUserData = cognitoUserDataFactory({
+      const cognitoUserData = cognitoUserDataWithTierFactory({
         [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType,
       })
       userDataSubservice.getOrFallbackCreateLegalPerson.mockResolvedValue({
@@ -253,7 +253,7 @@ describe('UserService', () => {
     })
 
     it('should throw for an unknown account type', async () => {
-      const cognitoUserData = cognitoUserDataFactory({
+      const cognitoUserData = cognitoUserDataWithTierFactory({
         [CognitoUserAttributesEnum.ACCOUNT_TYPE]:
           'unknown' as unknown as CognitoUserAccountTypesEnum,
       })
@@ -267,6 +267,7 @@ describe('UserService', () => {
         console: {
           userSub: cognitoUserData.sub,
           accountType: 'unknown',
+          tier: cognitoUserData.tier,
           consentType: ConsentEnum.MARKETING,
         },
         alert: true,
@@ -279,7 +280,7 @@ describe('UserService', () => {
 
   describe('setDeliveryMethodPreference', () => {
     it('should delegate to the subservice for a physical entity', async () => {
-      const cognitoUserData = cognitoUserDataFactory({
+      const cognitoUserData = cognitoUserDataWithTierFactory({
         [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
         sub: 'cognito-sub-id',
       })
@@ -300,7 +301,7 @@ describe('UserService', () => {
       CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY,
       'unknown' as unknown as CognitoUserAccountTypesEnum,
     ])('should reject account type %s', async (accountType) => {
-      const cognitoUserData = cognitoUserDataFactory({
+      const cognitoUserData = cognitoUserDataWithTierFactory({
         [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType,
       })
 
@@ -316,6 +317,7 @@ describe('UserService', () => {
         console: {
           userSub: cognitoUserData.sub,
           accountType,
+          tier: cognitoUserData.tier,
           deliveryMethod: DeliveryMethodUserPreferenceEnum.CITY_ACCOUNT,
         },
         alert: true,

@@ -37,7 +37,8 @@ export class UserVerifyState {
   isInCognito!: boolean
 
   @ApiPropertyOptional({
-    description: 'Current cognito tier, marks the status of verifying.',
+    description:
+      'Current tier, computed from the active identity verifications, or the ID card check state if there is none. Marks the status of verifying.',
     example: CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD,
     enum: CognitoUserAttributesTierEnum,
     enumName: 'CognitoUserAttributesTierEnum',

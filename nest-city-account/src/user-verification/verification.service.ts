@@ -20,15 +20,16 @@ import {
   LegalPerson,
   User,
 } from '../generated/prisma/client'
+import { IdentityVerificationService } from '../identity-verification/identity-verification.service'
 import { MailgunService } from '../mailgun/mailgun.service'
 import { NasesService } from '../nases/nases.service'
 import { ACTIVE_USER_FILTER, PrismaService } from '../prisma/prisma.service'
-import { IdentityVerificationService } from '../user/identity-verification.service'
 import { UserErrorsEnum, UserErrorsResponseEnum } from '../user/user.error.enum'
 import alertReporting from '../utils/constants/error.alerts'
 import { decryptData, encryptData } from '../utils/crypto'
 import {
   CognitoGetUserData,
+  CognitoGetUserDataWithTier,
   CognitoUserAccountTypesEnum,
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
@@ -78,7 +79,7 @@ export class VerificationService {
   ) {}
 
   async sendToQueue(
-    user: CognitoGetUserData,
+    user: CognitoGetUserDataWithTier,
     data: RequestBodyVerifyIdentityCardDto
   ): Promise<ResponseVerificationIdentityCardToQueueDto> {
     if (
@@ -91,12 +92,7 @@ export class VerificationService {
       })
     }
 
-    if (
-      hasMinimumTier(
-        user[CognitoUserAttributesEnum.TIER],
-        CognitoUserAttributesTierEnum.IDENTITY_CARD
-      )
-    ) {
+    if (hasMinimumTier(user.tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
       return {
         statusCode: 200,
         status: 'OK',
@@ -116,7 +112,7 @@ export class VerificationService {
         message: SendToQueueErrorsResponseEnum.COGNITO_CHANGE_TIER_ERROR,
         console: {
           userSub: user.sub,
-          tier: user[CognitoUserAttributesEnum.TIER],
+          tier: user.tier,
           targetTier: CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD,
         },
         error,
@@ -183,7 +179,8 @@ export class VerificationService {
         const bloomreachPayloadBuilder = new BloomreachPayloadBuilder(
           cognitoSubservice,
           bloomreachContactDatabaseService,
-          userIdentitySubservice
+          userIdentitySubservice,
+          identityVerificationService
         )
 
         const bloomreachOutboxWriterService = new BloomreachOutboxWriterService(
@@ -232,40 +229,19 @@ export class VerificationService {
   }
 
   private async handleVerificationSuccess(data: IdentityCardVerificationQueueMessage) {
-    await this.identityVerificationService.recordVerification(
+    const tier = await this.identityVerificationService.recordVerification(
       data.msg.user.idUser,
       CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
       IdentityVerificationMethodEnum.IDENTITY_CARD
     )
     await this.bloomreachOutboxService.trackCustomer(data.msg.user.idUser)
-    const newUserData = await this.cognitoSubservice.getDataFromCognito(data.msg.user.idUser)
-    if (
-      newUserData[CognitoUserAttributesEnum.TIER] ===
-      CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD
-    ) {
-      this.logger.error('COGNITO_ERROR - WRITE TIER IDENTITY_CARD', {
-        userSub: data.msg.user.sub,
-        oldTier: data.msg.user[CognitoUserAttributesEnum.TIER],
-        newTier: newUserData[CognitoUserAttributesEnum.TIER],
-      })
-      const userFromDb = await this.verificationDataSubservice.requeuedInVerificationIncrement(
-        data.msg.user
-      )
-      const delay = rabbitmqRequeueDelay(userFromDb.requeuedInVerification)
-      await this.amqpConnection.publish(RABBIT_MQ.EXCHANGE, RABBIT_MQ.QUEUE, data, {
-        headers: {
-          'x-delay': delay,
-        },
-      })
-      return new Nack()
-    }
     try {
       const firstName = data.msg.user.given_name
       const email = data.msg.user.email
       if (!email) {
         this.logger.error("Error - no email sent, couldn't find email in user object", {
           userSub: data.msg.user.sub,
-          tier: newUserData[CognitoUserAttributesEnum.TIER],
+          tier,
         })
       } else {
         await this.mailgunService.sendEmail(
@@ -284,7 +260,7 @@ export class VerificationService {
         'Error while sending verification success email: ',
         {
           userSub: data.msg.user.sub,
-          tier: newUserData[CognitoUserAttributesEnum.TIER],
+          tier,
         },
         error
       )
@@ -292,7 +268,7 @@ export class VerificationService {
     this.logger.log({
       type: 'ALL GOOD - 200',
       userSub: data.msg.user.sub,
-      cognitoData: newUserData[CognitoUserAttributesEnum.TIER],
+      tier,
     })
     return new Nack()
   }
@@ -316,35 +292,13 @@ export class VerificationService {
       return new Nack()
     }
     await this.bloomreachOutboxService.trackCustomer(data.msg.user.idUser)
-    const newUserData = await this.cognitoSubservice.getDataFromCognito(data.msg.user.idUser)
-    if (
-      newUserData[CognitoUserAttributesEnum.TIER] ===
-      CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD
-    ) {
-      this.logger.error('COGNITO_ERROR - WRITE TIER NOT_VERIFIED', {
-        userSub: data.msg.user.sub,
-        oldTier: data.msg.user[CognitoUserAttributesEnum.TIER],
-        newTier: newUserData[CognitoUserAttributesEnum.TIER],
-        reason: verification.reason,
-      })
-      const userFromDb = await this.verificationDataSubservice.requeuedInVerificationIncrement(
-        data.msg.user
-      )
-      const delay = rabbitmqRequeueDelay(userFromDb.requeuedInVerification)
-      await this.amqpConnection.publish(RABBIT_MQ.EXCHANGE, RABBIT_MQ.QUEUE, data, {
-        headers: {
-          'x-delay': delay,
-        },
-      })
-      return new Nack()
-    }
     try {
       const firstName = data.msg.user.given_name
       const email = data.msg.user.email
       if (!email) {
         this.logger.error("Error - no email sent, couldn't find email in user object", {
           userSub: data.msg.user.sub,
-          tier: newUserData[CognitoUserAttributesEnum.TIER],
+          tier,
         })
       } else {
         await this.mailgunService.sendEmail(
@@ -364,7 +318,7 @@ export class VerificationService {
         'Error while sending verification failed email: ',
         {
           userSub: data.msg.user.sub,
-          tier: newUserData[CognitoUserAttributesEnum.TIER],
+          tier,
           reason: verification.reason,
         },
         error
@@ -374,7 +328,7 @@ export class VerificationService {
       type: 'Not Verified without error - 200',
       userSub: data.msg.user.sub,
       reason: verification.reason,
-      cognitoData: newUserData[CognitoUserAttributesEnum.TIER],
+      tier,
     })
     return new Nack()
   }
@@ -393,7 +347,7 @@ export class VerificationService {
         reason: options.reason,
         userSub: options.data.msg.user.sub,
         // tier when the message was queued, i.e. before QUEUE_IDENTITY_CARD was set
-        tierBeforeQueue: options.data.msg.user[CognitoUserAttributesEnum.TIER],
+        tierBeforeQueue: options.data.msg.user.tier,
       },
       options.error
     )
@@ -410,7 +364,7 @@ export class VerificationService {
   }
 
   async verifyUserWithEid(
-    user: CognitoGetUserData,
+    user: CognitoGetUserDataWithTier,
     oboToken: string
   ): Promise<ResponseVerificationDto> {
     const jwtToken = this.apiJwtTokensService.createUserJwtToken(
@@ -421,7 +375,7 @@ export class VerificationService {
     const eidLogContext = {
       userSub: user.sub,
       accountType,
-      tier: user[CognitoUserAttributesEnum.TIER],
+      tier: user.tier,
     }
     try {
       // we do this only to verify that the token is valid, we don't need the result
@@ -527,24 +481,6 @@ export class VerificationService {
     )
     await this.bloomreachOutboxService.trackCustomer(user.idUser)
 
-    const newUserData = await this.cognitoSubservice.getDataFromCognito(user.idUser)
-    if (
-      !hasMinimumTier(
-        newUserData[CognitoUserAttributesEnum.TIER],
-        CognitoUserAttributesTierEnum.EID
-      )
-    ) {
-      throw this.errorFactoryService.UnprocessableEntityException({
-        errorEnum: SendToQueueErrorsEnum.COGNITO_CHANGE_TIER_ERROR,
-        message: SendToQueueErrorsResponseEnum.COGNITO_CHANGE_TIER_ERROR,
-        console: {
-          ...eidLogContext,
-          targetTier: CognitoUserAttributesTierEnum.EID,
-          tierAfterUpdate: newUserData[CognitoUserAttributesEnum.TIER],
-        },
-      })
-    }
-
     return {
       statusCode: 200,
       status: 'OK',
@@ -620,12 +556,12 @@ export class VerificationService {
         try {
           const cognitoUser = await this.cognitoSubservice.getDataFromCognito(user.externalId)
           result.isInCognito = true
-          result.cognitoTier = cognitoUser['custom:tier']
           const identity = await this.identityVerificationService.getIdentity(
             cognitoUser.idUser,
             cognitoUser['custom:account_type']
           )
           result.type = identity.accountType
+          result.cognitoTier = identity.tier
           result.isVerified = hasMinimumTier(
             identity.tier,
             CognitoUserAttributesTierEnum.IDENTITY_CARD
@@ -667,12 +603,12 @@ export class VerificationService {
             legalPerson.externalId
           )
           result.isInCognito = true
-          result.cognitoTier = cognitoUser['custom:tier']
           const identity = await this.identityVerificationService.getIdentity(
             cognitoUser.idUser,
             cognitoUser['custom:account_type']
           )
           result.type = identity.accountType
+          result.cognitoTier = identity.tier
           result.isVerified = hasMinimumTier(
             identity.tier,
             CognitoUserAttributesTierEnum.IDENTITY_CARD

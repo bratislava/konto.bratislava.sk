@@ -44,11 +44,11 @@ const MunicipalServiceRowCard = ({ service, highlight }: Props) => {
           {categories.length > 0 || highlight ? (
             <div className="flex flex-wrap gap-2">
               {categories.map((category) => (
-                <Tag key={category.documentId} text={category.title} size="tiny" />
+                <Tag key={category.documentId} text={category.title} size="small" />
               ))}
 
               {highlight ? (
-                <Tag text={highlight.text} variant={highlight.variant} size="tiny" />
+                <Tag text={highlight.text} variant={highlight.variant} size="small" />
               ) : null}
             </div>
           ) : null}

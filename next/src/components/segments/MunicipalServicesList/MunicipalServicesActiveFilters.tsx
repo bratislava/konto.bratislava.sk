@@ -1,6 +1,5 @@
 import { Button, Typography } from '@bratislava/component-library'
 import { useTranslation } from 'next-i18next/pages'
-import { Button as RACButton } from 'react-aria-components/Button'
 
 import { MunicipalServiceCategoryEntityFragment } from '@/src/clients/graphql-strapi/api'
 import Icon from '@/src/components/icon-components/Icon'
@@ -27,12 +26,12 @@ const MunicipalServicesActiveFilters = ({
     <ul className="flex flex-wrap items-center gap-3">
       {selectedCategories.map((category) => (
         <li key={category.documentId}>
-          <RACButton
+          <Button
             onPress={() => onRemoveCategory(category.slug)}
-            aria-label={t('MunicipalServicesPageContent.activeFilters.remove', {
+            aria-label={t('MunicipalServicesPageContent.activeFilters.aria.remove', {
               label: category.title,
             })}
-            className="flex h-10 items-center rounded-lg bg-background-passive-secondary pl-3 text-content-active-primary-default base-focus-ring"
+            className="flex h-10 items-center rounded-lg bg-background-passive-secondary pl-3 text-content-active-primary-default"
           >
             <Typography variant="p-small" as="span" className="font-medium">
               {category.title}
@@ -41,7 +40,7 @@ const MunicipalServicesActiveFilters = ({
             <span className="p-2.5">
               <Icon name="close" className="size-5" />
             </span>
-          </RACButton>
+          </Button>
         </li>
       ))}
 

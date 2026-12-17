@@ -104,7 +104,7 @@
     "@types/node": "catalog:",
     "@types/passport-http": "0.3.11",
     "@types/passport-http-bearer": "1.0.42",
-    "@types/passport-jwt": "4.0.1",
+    "@types/passport-jwt": "4.0.2",
     "@types/xml2js": "0.4.14",
     "@typescript-eslint/parser": "8.72.1",
     "@vitest/coverage-v8": "5.0.5",

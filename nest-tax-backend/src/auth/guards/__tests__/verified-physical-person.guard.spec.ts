@@ -1,13 +1,17 @@
 import { ErrorEnum } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
-import { HttpStatus } from '@nestjs/common'
+import { ExecutionContext, HttpStatus } from '@nestjs/common'
 import {
   CognitoUserAccountTypesEnum,
   CognitoUserAttributesTierEnum,
 } from 'openapi-clients/city-account'
 
 import ClientsService from '../../../clients/clients.service'
-import { UserInfoPipe, VERIFIED_PHYSICAL_PERSON } from '../user-info.decorator'
+import { RequestWithBratislavaUser } from '../../../utils/global-dtos/city-account.dto'
+import {
+  VERIFIED_PHYSICAL_PERSON,
+  VerifiedPhysicalPersonGuard,
+} from '../verified-physical-person.guard'
 
 const AUTHORIZATION = 'Bearer token'
 
@@ -27,7 +31,7 @@ const forbiddenTierError = (
   },
 })
 
-const makePipe = (user: {
+const makeGuard = (user: {
   tier: CognitoUserAttributesTierEnum
   accountType: CognitoUserAccountTypesEnum
 }) => {
@@ -42,39 +46,51 @@ const makePipe = (user: {
   } as Awaited<
     ReturnType<ClientsService['cityAccountApi']['userControllerUpsertUser']>
   >)
-  return new UserInfoPipe(clientsService)
+  return new VerifiedPhysicalPersonGuard(clientsService)
 }
 
-describe('UserInfoPipe', () => {
+const makeContext = () => {
+  const request = {
+    headers: { authorization: AUTHORIZATION },
+  } as RequestWithBratislavaUser
+  const context = createMock<ExecutionContext>()
+  context.switchToHttp().getRequest.mockReturnValue(request)
+  return { request, context }
+}
+
+describe('VerifiedPhysicalPersonGuard', () => {
   it.each([
     CognitoUserAttributesTierEnum.IdentityCard,
     CognitoUserAttributesTierEnum.Eid,
-  ])('should return a fo user verified by %s', async (tier) => {
-    const pipe = makePipe({ tier, accountType: CognitoUserAccountTypesEnum.Fo })
+  ])(
+    'should let in a fo user verified by %s and put them on the request',
+    async (tier) => {
+      const guard = makeGuard({
+        tier,
+        accountType: CognitoUserAccountTypesEnum.Fo,
+      })
+      const { request, context } = makeContext()
 
-    const result = await pipe.transform({
-      authorization: AUTHORIZATION,
-      requirement: VERIFIED_PHYSICAL_PERSON,
-    })
+      await expect(guard.canActivate(context)).resolves.toBe(true)
 
-    expect(result).toEqual(
-      expect.objectContaining({ id: 'user-id', birthNumber: '010101/0000' }),
-    )
-  })
+      expect(request.bratislavaUser).toEqual(
+        expect.objectContaining({ id: 'user-id', birthNumber: '010101/0000' }),
+      )
+    },
+  )
 
   it.each([
     CognitoUserAttributesTierEnum.New,
     CognitoUserAttributesTierEnum.QueueIdentityCard,
     CognitoUserAttributesTierEnum.NotVerifiedIdentityCard,
   ])('should forbid a fo user with tier %s', async (tier) => {
-    const pipe = makePipe({ tier, accountType: CognitoUserAccountTypesEnum.Fo })
+    const guard = makeGuard({
+      tier,
+      accountType: CognitoUserAccountTypesEnum.Fo,
+    })
+    const { context } = makeContext()
 
-    await expect(
-      pipe.transform({
-        authorization: AUTHORIZATION,
-        requirement: VERIFIED_PHYSICAL_PERSON,
-      }),
-    ).rejects.toThrowEqualLogNestError(
+    await expect(guard.canActivate(context)).rejects.toThrowEqualLogNestError(
       forbiddenTierError(tier, CognitoUserAccountTypesEnum.Fo),
     )
   })
@@ -82,17 +98,13 @@ describe('UserInfoPipe', () => {
   it.each([CognitoUserAccountTypesEnum.Po, CognitoUserAccountTypesEnum.FoP])(
     'should forbid a verified %s account, it must not see the personal taxes of its representative',
     async (accountType) => {
-      const pipe = makePipe({
+      const guard = makeGuard({
         tier: CognitoUserAttributesTierEnum.Eid,
         accountType,
       })
+      const { context } = makeContext()
 
-      await expect(
-        pipe.transform({
-          authorization: AUTHORIZATION,
-          requirement: VERIFIED_PHYSICAL_PERSON,
-        }),
-      ).rejects.toThrowEqualLogNestError(
+      await expect(guard.canActivate(context)).rejects.toThrowEqualLogNestError(
         forbiddenTierError(CognitoUserAttributesTierEnum.Eid, accountType),
       )
     },

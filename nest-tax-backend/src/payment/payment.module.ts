@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common'
 
-import UserInfoPipeModule from '../auth/decorators/user-info-pipe.module'
 import { BloomreachModule } from '../bloomreach/bloomreach.module'
 import ClientsModule from '../clients/clients.module'
 import { PrismaModule } from '../prisma/prisma.module'
@@ -15,7 +14,6 @@ import { GpWebpaySubservice } from './subservices/gpwebpay.subservice'
     PrismaModule,
     BloomreachModule,
     ClientsModule,
-    UserInfoPipeModule,
     TaxModule,
     UtilsModule,
   ],

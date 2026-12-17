@@ -19,10 +19,8 @@ import {
 } from '@nestjs/swagger'
 import { AuthenticationGuard } from '@nestjs-cognito/auth'
 
-import {
-  BratislavaUser,
-  VERIFIED_PHYSICAL_PERSON,
-} from '../auth/decorators/user-info.decorator'
+import { BratislavaUser } from '../auth/decorators/user-info.decorator'
+import { VerifiedPhysicalPersonGuard } from '../auth/guards/verified-physical-person.guard'
 import { TaxType } from '../generated/prisma/client'
 import { BratislavaUserDto } from '../utils/global-dtos/city-account.dto'
 import {
@@ -66,10 +64,10 @@ export class PaymentController {
     type: ResponseInternalServerErrorDto,
   })
   @ApiBearerAuth()
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Post('cardpay/full-payment/:year/:type/:order')
   async generateFullPaymentLink(
-    @BratislavaUser(VERIFIED_PHYSICAL_PERSON) baUser: BratislavaUserDto,
+    @BratislavaUser() baUser: BratislavaUserDto,
     @Param('year', ParseIntPipe) year: number,
     @Param('type', new ParseEnumPipe(TaxType)) type: TaxType,
     @Param('order', ParseIntPipe) order: number,
@@ -108,10 +106,10 @@ export class PaymentController {
     type: ResponseInternalServerErrorDto,
   })
   @ApiBearerAuth()
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Post('cardpay/installment-payment/:year/:type/:order')
   async generateInstallmentPaymentLink(
-    @BratislavaUser(VERIFIED_PHYSICAL_PERSON) baUser: BratislavaUserDto,
+    @BratislavaUser() baUser: BratislavaUserDto,
     @Param('year', ParseIntPipe) year: number,
     @Param('type', new ParseEnumPipe(TaxType)) type: TaxType,
     @Param('order', ParseIntPipe) order: number,

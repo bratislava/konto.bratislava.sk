@@ -17,10 +17,8 @@ import {
 } from '@nestjs/swagger'
 import { AuthenticationGuard } from '@nestjs-cognito/auth'
 
-import {
-  BratislavaUser,
-  VERIFIED_PHYSICAL_PERSON,
-} from '../auth/decorators/user-info.decorator'
+import { BratislavaUser } from '../auth/decorators/user-info.decorator'
+import { VerifiedPhysicalPersonGuard } from '../auth/guards/verified-physical-person.guard'
 import { TaxType } from '../generated/prisma/client'
 import { BratislavaUserDto } from '../utils/global-dtos/city-account.dto'
 import {
@@ -75,10 +73,10 @@ export class TaxControllerV2 {
     description: 'Internal server error',
     type: ResponseInternalServerErrorDto,
   })
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Get('get-tax-detail-by-year-and-type')
   async getTaxDetailByYear(
-    @BratislavaUser(VERIFIED_PHYSICAL_PERSON) baUser: BratislavaUserDto,
+    @BratislavaUser() baUser: BratislavaUserDto,
     @Query('year', ParseIntPipe) year: number,
     @Query('order', ParseIntPipe) order: number,
     @Query('type', new ParseEnumPipe(TaxType)) type: TaxType,
@@ -108,10 +106,10 @@ export class TaxControllerV2 {
     description: 'Internal server error',
     type: ResponseInternalServerErrorDto,
   })
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Get('taxes')
   async getTaxesList(
-    @BratislavaUser(VERIFIED_PHYSICAL_PERSON) baUser: BratislavaUserDto,
+    @BratislavaUser() baUser: BratislavaUserDto,
     @Query('type', new ParseEnumPipe(TaxType)) type: TaxType,
   ): Promise<ResponseGetTaxesListDto> {
     // TODO - pagination - but it will be issue after in year 2040 :D

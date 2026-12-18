@@ -118,8 +118,8 @@ const IdentityVerificationPage = ({ general, clientInfo }: AuthPageCommonProps) 
         handleErrorChange(error)
       } else {
         logger.error(
+          { err: error },
           `${GENERIC_ERROR_MESSAGE} - unexpected object thrown in verifyIdentityAndRefreshUserData:`,
-          error,
         )
         handleErrorChange(new Error('Unknown error'))
       }

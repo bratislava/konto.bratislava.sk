@@ -158,7 +158,7 @@ const LoginPage = ({ general, clientInfo }: AuthPageCommonProps) => {
         throw new Error(`Unknown "nextStep" after trying to sign in: ${JSON.stringify(nextStep)}`)
       }
     } catch (error) {
-      logger.error(`[AUTH] Failed to sign in for email ${email}`, error)
+      logger.error({ err: error }, `[AUTH] Failed to sign in for email ${email}`)
       if (error instanceof AuthError && error.name === 'UnexpectedSignInInterruptionException') {
         removeAllCookiesAndClearLocalStorage()
         logger.info(`[AUTH] Removed all cookies and cleared local storage for email ${email}`)

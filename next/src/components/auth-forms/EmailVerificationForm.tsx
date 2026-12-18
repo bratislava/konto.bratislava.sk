@@ -83,7 +83,7 @@ const EmailVerificationForm = ({ onSubmit, error, onResend, lastEmail }: Props) 
         setLastVerificationCode(data.verificationCode)
 
         return onSubmit(data.verificationCode).catch((error_) =>
-          logger.error('Submit failed', error_),
+          logger.error({ err: error_ }, 'Submit failed'),
         )
       })}
     >

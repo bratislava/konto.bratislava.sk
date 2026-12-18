@@ -3,11 +3,17 @@ import React, { createContext, Fragment, PropsWithChildren, useContext, useState
 
 import { useFormContext } from '@/src/components/forms/useFormContext'
 
+/**
+ * - `inactive`: the form is not signed or is read-only, the signer is not loaded.
+ * - `loading`: the signer scripts are loading or the supported platforms are being detected.
+ * - `failed`: a signer script could not be loaded, the loading can be retried.
+ * - `notSupported`: the signer does not support the user's platform (e.g. D.Bridge is not installed).
+ * - `ready`: the signer can be used.
+ */
+export type FormSignerStatus = 'inactive' | 'loading' | 'failed' | 'notSupported' | 'ready'
+
 type FormSignerLoaderContextType = {
-  isError: boolean
-  isLoading: boolean
-  isReady: boolean
-  isNotSupported: boolean
+  status: FormSignerStatus
   retry: () => void
   platforms: string[] | null
 }
@@ -35,6 +41,32 @@ type SupportedStatus =
       platforms: string[]
     }
 
+const getSignerStatus = (
+  loadingStatuses: LoadedStatus[],
+  supportedStatus: SupportedStatus,
+): Exclude<FormSignerStatus, 'inactive'> => {
+  if (loadingStatuses.includes(LoadedStatus.Error)) {
+    return 'failed'
+  }
+  // The supported platforms are detected only after all the scripts are loaded.
+  if (!loadingStatuses.every((status) => status === LoadedStatus.True)) {
+    return 'loading'
+  }
+
+  switch (supportedStatus.status) {
+    case SupportedStatusType.Unknown:
+      return 'loading'
+    case SupportedStatusType.NotSupported:
+      return 'notSupported'
+    case SupportedStatusType.Supported:
+      return 'ready'
+    default: {
+      const unhandled: never = supportedStatus
+      throw new Error(`Unhandled supported status: ${JSON.stringify(unhandled)}`)
+    }
+  }
+}
+
 /**
  * This provider is responsible for loading the signer scripts and detecting whether the user's has installed all the
  * necessary parts for the signer to work.
@@ -58,10 +90,7 @@ export const FormSignerLoaderProvider = ({
     return (
       <FormSignerLoaderContext.Provider
         value={{
-          isError: false,
-          isLoading: false,
-          isReady: false,
-          isNotSupported: false,
+          status: 'inactive',
           platforms: null,
           retry: () => {},
         }}
@@ -104,15 +133,7 @@ export const FormSignerLoaderProvider = ({
     setLoadingStatuses(newLoadingStatuses)
   }
 
-  const isError = Object.values(loadingStatuses).includes(LoadedStatus.Error)
-  const isLoading =
-    (Object.values(loadingStatuses).includes(LoadedStatus.False) ||
-      supportedStatus.status === SupportedStatusType.Unknown) &&
-    !isError
-  const isReady =
-    Object.values(loadingStatuses).every((status) => status === LoadedStatus.True) &&
-    supportedStatus.status === SupportedStatusType.Supported
-  const isNotSupported = supportedStatus.status === SupportedStatusType.NotSupported
+  const status = getSignerStatus(Object.values(loadingStatuses), supportedStatus)
   const platforms =
     supportedStatus.status === SupportedStatusType.Supported ? supportedStatus.platforms : null
 
@@ -132,9 +153,7 @@ export const FormSignerLoaderProvider = ({
   const getUrl = (path: string) => (retryTimestamp ? `${path}?${retryTimestamp}` : path)
 
   return (
-    <FormSignerLoaderContext.Provider
-      value={{ isError, isLoading, isReady, isNotSupported, retry, platforms }}
-    >
+    <FormSignerLoaderContext.Provider value={{ status, retry, platforms }}>
       {/* Also a custom fragment key is needed to retry the library load. */}
       <Fragment key={retryTimestamp}>
         <Script

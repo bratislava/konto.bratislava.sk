@@ -1,7 +1,7 @@
 import { PropsWithChildren } from 'react'
 
 /**
- * Bordered box that groups `MunicipalServiceListItem` rows.
+ * Bordered box that groups `MunicipalServiceRowCard` rows.
  *
  * Figma: https://www.figma.com/design/0VrrvwWs7n3T8YFzoHe92X/BK--Dizajn--DEV-?node-id=19888-12746
  */

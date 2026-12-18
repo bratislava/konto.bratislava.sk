@@ -46,13 +46,11 @@ const MunicipalServicesEmptyState = ({ search, hasCategoryFilter, onClearAll }: 
       </Typography>
 
       <div>
-        <Typography variant="p-default">
-          <Markdown
-            content={t(translationTextMap[variant], {
-              search: search.trim(),
-            })}
-          />
-        </Typography>
+        <Markdown
+          content={t(translationTextMap[variant], {
+            search: search.trim(),
+          })}
+        />
 
         <Typography variant="p-default">{t(translationHintMap[variant])}</Typography>
       </div>

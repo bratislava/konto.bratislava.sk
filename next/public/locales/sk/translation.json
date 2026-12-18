@@ -342,7 +342,7 @@
   "MunicipalServicesPageContent.filterModal.showResults_other": "Zobraziť {{count}} výsledkov",
   "MunicipalServicesPageContent.filterModal.title": "Filter",
   "MunicipalServicesPageContent.foundServices": "Nájdené služby",
-  "MunicipalServicesPageContent.notFound": "Nenašli ste službu, ktorú hľadáte? [Dajte nám vedieť](/pomoc)",
+  "MunicipalServicesPageContent.notFound": "Nenašli ste službu, ktorú hľadáte? [Dajte nám vedieť]({{contact}})",
   "MunicipalServicesPageContent.pageRange": "Zobrazujeme záznamy {{from}} – {{to}} z {{total}}",
   "MunicipalServicesPageContent.pinnedServices": "Vybrané služby",
   "MunicipalServicesPageContent.resultsCount_one": "Zobrazujeme {{count}} výsledok z {{total}}",

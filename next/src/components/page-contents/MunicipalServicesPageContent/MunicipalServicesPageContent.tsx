@@ -1,5 +1,6 @@
 import { Typography } from '@bratislava/component-library'
-import { Trans, useTranslation } from 'next-i18next/pages'
+import { useTranslation } from 'next-i18next/pages'
+import { Fragment } from 'react'
 
 import {
   MunicipalServiceCategoryEntityFragment,
@@ -14,7 +15,7 @@ import {
   getCategoryCounts,
 } from '@/src/components/page-contents/MunicipalServicesPageContent/filterMunicipalServices'
 import { useMunicipalServicesFilters } from '@/src/components/page-contents/MunicipalServicesPageContent/useMunicipalServicesFilters'
-import MunicipalServiceListItem from '@/src/components/segments/MunicipalServicesList/MunicipalServiceListItem'
+import MunicipalServiceRowCard from '@/src/components/segments/MunicipalServicesList/MunicipalServiceRowCard'
 import MunicipalServicesActiveFilters from '@/src/components/segments/MunicipalServicesList/MunicipalServicesActiveFilters'
 import MunicipalServicesCategoryFacet from '@/src/components/segments/MunicipalServicesList/MunicipalServicesCategoryFacet'
 import MunicipalServicesEmptyState from '@/src/components/segments/MunicipalServicesList/MunicipalServicesEmptyState'
@@ -25,6 +26,7 @@ import HorizontalDivider from '@/src/components/simple-components/HorizontalDivi
 import Pagination from '@/src/components/simple-components/Pagination/Pagination'
 import { useSsrAuth } from '@/src/frontend/hooks/useSsrAuth'
 import { isDefined } from '@/src/frontend/utils/general'
+import { ROUTES } from '@/src/utils/routes'
 
 export type MunicipalServicesPageContentProps = {
   services: MunicipalServiceListItemEntityFragment[]
@@ -141,11 +143,10 @@ const MunicipalServicesPageContent = ({
 
                     <MunicipalServicesRowGroup>
                       {pins.map((pin, index) => (
-                        <>
+                        <Fragment key={pin.id}>
                           {index > 0 && <HorizontalDivider asListItem />}
 
-                          <MunicipalServiceListItem
-                            key={pin.id}
+                          <MunicipalServiceRowCard
                             service={pin.service}
                             highlight={
                               pin.highlightText
@@ -153,7 +154,7 @@ const MunicipalServicesPageContent = ({
                                 : null
                             }
                           />
-                        </>
+                        </Fragment>
                       ))}
                     </MunicipalServicesRowGroup>
                   </section>
@@ -208,11 +209,11 @@ const MunicipalServicesPageContent = ({
                   {filteredServices.length > 0 ? (
                     <MunicipalServicesRowGroup>
                       {servicesOnPage.map((service, index) => (
-                        <MunicipalServiceListItem
-                          key={service.documentId}
-                          service={service}
-                          hasDivider={index < servicesOnPage.length - 1}
-                        />
+                        <Fragment key={service.documentId}>
+                          {index > 0 && <HorizontalDivider asListItem />}
+
+                          <MunicipalServiceRowCard service={service} />
+                        </Fragment>
                       ))}
                     </MunicipalServicesRowGroup>
                   ) : (
@@ -233,9 +234,11 @@ const MunicipalServicesPageContent = ({
                 ) : null}
               </div>
 
-              <Typography variant="p-small" className="text-center">
-                <Markdown variant="small" content={t('MunicipalServicesPageContent.notFound')} />
-              </Typography>
+              <Markdown
+                variant="small"
+                className="text-center"
+                content={t('MunicipalServicesPageContent.notFound', { contact: ROUTES.HELP })}
+              />
             </div>
           </div>
         </div>

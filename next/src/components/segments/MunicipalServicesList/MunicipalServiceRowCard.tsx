@@ -12,7 +12,7 @@ import { isDefined } from '@/src/frontend/utils/general'
 import { getLinkProps } from '@/src/utils/getLinkProps'
 import { ROUTES } from '@/src/utils/routes'
 
-export type MunicipalServiceListItemHighlight = {
+export type MunicipalServiceRowCardHighlight = {
   text: string
   variant: Enum_Componentblockspinnedmunicipalservice_Highlightvariant
 }
@@ -20,7 +20,7 @@ export type MunicipalServiceListItemHighlight = {
 type Props = {
   service: MunicipalServiceListItemEntityFragment
   /** Extra colored tag, used for pinned services */
-  highlight?: MunicipalServiceListItemHighlight | null
+  highlight?: MunicipalServiceRowCardHighlight | null
 }
 
 /**
@@ -66,11 +66,7 @@ const MunicipalServiceRowCard = ({ service, highlight }: Props) => {
           </Typography>
 
           {service.form?.isTemporarilyDisabled ? (
-            <Tag
-              text={t('MunicipalServiceCard.temporarilyDisabledBadge')}
-              variant="warning"
-              size="tiny"
-            />
+            <Tag text={t('MunicipalServiceCard.temporarilyDisabledBadge')} variant="warning" />
           ) : null}
 
           <Typography variant="p-small">{service.description}</Typography>

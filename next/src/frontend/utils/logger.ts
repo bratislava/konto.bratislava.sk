@@ -23,6 +23,13 @@ const sendLogsToFaro = isProductionDeployment()
 // logs must be serialized when pushed to faro
 const serializeLogs = isProductionDeployment()
 const mutableLogger = pino({
+  // Errors are logged under `err`, e.g. `logger.error({ err: error }, 'message')`. Node pino
+  // serializes `err` by default, but the browser build serializes only an Error passed as a whole
+  // argument, so `transmit` would send Faro `{}` instead of its message and stack. Other values
+  // pass through as they are: the browser serializer would split a thrown string into characters.
+  serializers: {
+    err: (value: unknown) => (value instanceof Error ? pino.stdSerializers.err(value) : value),
+  },
   browser: {
     asObject: serializeLogs,
     transmit: sendLogsToFaro
@@ -55,17 +62,3 @@ const logger = mutableLogger
 export const faro = mutableFaro
 
 export default logger
-
-export const developmentLog = (message: string, data: object = {}, isError?: boolean) => {
-  if (environment.nodeEnv === 'development') {
-    let dataString = ''
-    Object.entries(data).forEach(([key, value]: [string, unknown]) => {
-      dataString += `\n${key}: ${String(value)}`
-    })
-    if (isError) {
-      logger.error(`\n${message}:`, dataString)
-    } else {
-      logger.info(`\n${message}:`, dataString)
-    }
-  }
-}

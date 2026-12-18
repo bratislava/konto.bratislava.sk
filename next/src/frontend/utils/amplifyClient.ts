@@ -52,7 +52,7 @@ export const useSignOut = () => {
       queryClient.removeQueries()
       await router.push(getRouteWithRedirect(ROUTES.LOGIN))
     } catch (error) {
-      logger.error(`[AUTH] Failed to sign out email ${userAttributes?.email}`, error)
+      logger.error({ err: error }, `[AUTH] Failed to sign out email ${userAttributes?.email}`)
       // Rethrow the error to be handled by the caller.
       throw error
     }

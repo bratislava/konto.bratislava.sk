@@ -34,8 +34,8 @@ const PhoneNumberModal = () => {
       } catch (error) {
         // We want to fail silently here, as this is not a critical operation
         logger.error(
+          { err: error },
           `${GENERIC_ERROR_MESSAGE} - unexpected object thrown in handleOpenChange:`,
-          error,
         )
       }
     }
@@ -58,8 +58,8 @@ const PhoneNumberModal = () => {
         setPhoneNumberError(error)
       } else {
         logger.error(
+          { err: error },
           `${GENERIC_ERROR_MESSAGE} - unexpected object thrown in onSubmitPhoneNumber:`,
-          error,
         )
         setPhoneNumberError(new Error('Unknown error'))
       }

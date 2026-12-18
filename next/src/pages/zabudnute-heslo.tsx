@@ -71,7 +71,7 @@ const ForgottenPasswordPage = ({ general, clientInfo }: AuthPageCommonProps) => 
   const onConfirm = async () => {
     await router
       .push(getRouteWithRedirect(ROUTES.LOGIN))
-      .catch((error) => logger.error('Failed redirect', error))
+      .catch((error) => logger.error({ err: error }, 'Failed redirect'))
   }
 
   const forgotPassword = async (email: string) => {
@@ -88,7 +88,7 @@ const ForgottenPasswordPage = ({ general, clientInfo }: AuthPageCommonProps) => 
         )
       }
     } catch (error) {
-      logger.error(`[AUTH] Failed to request password reset for email ${email}`, error)
+      logger.error({ err: error }, `[AUTH] Failed to request password reset for email ${email}`)
       if (isError(error)) {
         handleErrorChange(error)
       } else {
@@ -108,7 +108,7 @@ const ForgottenPasswordPage = ({ general, clientInfo }: AuthPageCommonProps) => 
       logger.info(`[AUTH] Successfully reset password for email ${lastEmail}`)
       setForgotPasswordStatus(ForgotPasswordStatus.NEW_PASSWORD_SUCCESS)
     } catch (error) {
-      logger.error(`[AUTH] Failed to reset password for email ${lastEmail}`, error)
+      logger.error({ err: error }, `[AUTH] Failed to reset password for email ${lastEmail}`)
       if (isError(error)) {
         handleErrorChange(error)
       } else {

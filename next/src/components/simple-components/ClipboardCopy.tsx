@@ -21,7 +21,7 @@ const ClipboardCopy = ({ copyText }: { copyText: string }) => {
           duration: 3000,
         }),
       )
-      .catch((error_) => logger.error('Submit failed', error_))
+      .catch((error_) => logger.error({ err: error_ }, 'Submit failed'))
   }
 
   return (

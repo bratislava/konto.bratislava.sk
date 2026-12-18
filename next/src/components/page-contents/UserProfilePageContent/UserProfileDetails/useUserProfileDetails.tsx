@@ -54,11 +54,11 @@ export const useUserProfileDetails = () => {
 
       setIsEditing(false)
     } catch (error) {
-      logger.error('Update User Data failed', error)
+      logger.error({ err: error }, 'Update User Data failed')
       if (!isError(error)) {
         logger.error(
+          { err: error },
           `${GENERIC_ERROR_MESSAGE} - unexpected object thrown in handleOnSubmitEditing:`,
-          error,
         )
       }
 

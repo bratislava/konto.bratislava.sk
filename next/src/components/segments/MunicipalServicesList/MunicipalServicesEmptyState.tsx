@@ -1,7 +1,6 @@
 import { Button, Typography } from '@bratislava/component-library'
-import { useTranslation } from 'next-i18next/pages'
+import { Trans, useTranslation } from 'next-i18next/pages'
 
-import Markdown from '@/src/components/formatting/Markdown'
 import Icon from '@/src/components/icon-components/Icon'
 
 type Props = {
@@ -46,11 +45,15 @@ const MunicipalServicesEmptyState = ({ search, hasCategoryFilter, onClearAll }: 
       </Typography>
 
       <div>
-        <Markdown
-          content={t(translationTextMap[variant], {
-            search: search.trim(),
-          })}
-        />
+        {/* Trans, not Markdown: the search comes from the URL (`?hladat=`), and Trans escapes
+            interpolated values, so a crafted link cannot inject links or other markup. */}
+        <Typography variant="p-default">
+          <Trans
+            i18nKey={translationTextMap[variant]}
+            values={{ search: search.trim() }}
+            components={{ strong: <strong className="font-semibold" /> }}
+          />
+        </Typography>
 
         <Typography variant="p-default">{t(translationHintMap[variant])}</Typography>
       </div>

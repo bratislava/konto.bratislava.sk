@@ -32,14 +32,11 @@ const MunicipalServicesActiveFilters = ({
               label: category.title,
             })}
             className="flex h-10 items-center rounded-lg bg-background-passive-secondary pl-3 text-content-active-primary-default"
+            endIcon={<Icon name="close" className="m-2.5 size-5" />}
           >
             <Typography variant="p-small" as="span" className="font-medium">
               {category.title}
             </Typography>
-
-            <span className="p-2.5">
-              <Icon name="close" className="size-5" />
-            </span>
           </Button>
         </li>
       ))}

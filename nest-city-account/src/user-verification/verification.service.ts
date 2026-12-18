@@ -1,7 +1,7 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { AmqpConnection, Nack, RabbitRPC } from '@golevelup/nestjs-rabbitmq'
 import { AccountType, hasMinimumTier } from '@konto-shared/utils/identity-verification'
-import { Injectable } from '@nestjs/common'
+import { HttpException, Injectable } from '@nestjs/common'
 import { Channel, ConsumeMessage } from 'amqplib'
 
 import { ManuallyVerifyUserRequestDto } from '../admin/dtos/requests.admin.dto'
@@ -57,6 +57,19 @@ import {
 } from './verification.errors.enum'
 
 const NAME_NOT_SET = 'not-set'
+
+const isCognitoChangeTierError = (error: unknown): boolean => {
+  if (!(error instanceof HttpException)) {
+    return false
+  }
+  const response = error.getResponse()
+  return (
+    typeof response === 'object' &&
+    'errorName' in response &&
+    response.errorName === SendToQueueErrorsEnum.COGNITO_CHANGE_TIER_ERROR
+  )
+}
+
 const decryptName = (value: string): string => (value === NAME_NOT_SET ? value : decryptData(value))
 
 @Injectable()
@@ -226,11 +239,24 @@ export class VerificationService {
   }
 
   private async handleVerificationSuccess(data: IdentityCardVerificationQueueMessage) {
-    const tier = await this.identityVerificationService.recordVerification(
-      data.msg.user.idUser,
-      AccountType.PHYSICAL_ENTITY,
-      IdentityVerificationMethodEnum.IDENTITY_CARD
-    )
+    let tier: CognitoUserAttributesTierEnum
+    try {
+      tier = await this.identityVerificationService.recordVerification(
+        data.msg.user.idUser,
+        AccountType.PHYSICAL_ENTITY,
+        IdentityVerificationMethodEnum.IDENTITY_CARD
+      )
+    } catch (error) {
+      if (!isCognitoChangeTierError(error)) {
+        throw error
+      }
+      // Retry, the ID card matched; the RabbitMQ error handler would set NOT_VERIFIED_IDENTITY_CARD.
+      return await this.handleVerificationError({
+        data,
+        error,
+        message: 'Failed to record the identity card verification',
+      })
+    }
     await this.bloomreachOutboxService.trackCustomer(data.msg.user.idUser)
     try {
       const firstName = data.msg.user.given_name
@@ -274,11 +300,25 @@ export class VerificationService {
     data: IdentityCardVerificationQueueMessage,
     verification: { success: false; reason: CustomErrorEnums }
   ) {
-    const tier = await this.identityVerificationService.setUnverifiedTier(
-      data.msg.user.idUser,
-      AccountType.PHYSICAL_ENTITY,
-      CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
-    )
+    let tier: CognitoUserAttributesTierEnum
+    try {
+      tier = await this.identityVerificationService.setUnverifiedTier(
+        data.msg.user.idUser,
+        AccountType.PHYSICAL_ENTITY,
+        CognitoUserAttributesTierEnum.NOT_VERIFIED_IDENTITY_CARD
+      )
+    } catch (error) {
+      if (!isCognitoChangeTierError(error)) {
+        throw error
+      }
+      // Retry, so the tier doesn't stay QUEUE_IDENTITY_CARD.
+      return await this.handleVerificationError({
+        data,
+        error,
+        reason: verification.reason,
+        message: 'Failed to record the failed identity card verification',
+      })
+    }
     if (hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
       // Verified another way (eID, manually) while the message waited.
       this.logger.log('Ignoring failed ID card verification of a verified user', {

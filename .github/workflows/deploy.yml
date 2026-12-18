@@ -102,6 +102,12 @@ jobs:
     with:
       image: harbor.bratislava.sk/standalone/konto-shared-forms
 
+  test-konto-shared-utils:
+    name: Test @konto-shared/utils
+    needs: resolve
+    if: needs.resolve.outputs.nest-forms-backend == 'true' || needs.resolve.outputs.nest-clamav-scanner == 'true' || needs.resolve.outputs.nest-tax-backend == 'true' || needs.resolve.outputs.nest-city-account == 'true'
+    uses: ./.github/workflows/test-konto-shared-utils.yml
+
   # ---- Build & push per-cluster service images ----
   # Each build job builds the deployable image, pushes it, and re-tags it for
   # the cluster. The matching deploy-* job below then triggers the infra deploy.
@@ -222,13 +228,14 @@ jobs:
 
   # ---- Gate + trigger infrastructure deploys ----
   # builds-complete is the gate: nothing deploys until every in-scope build (and
-  # the @konto-shared/forms test) has finished and none failed. It does no work of its own.
+  # the @konto-shared tests) has finished and none failed. It does no work of its own.
   builds-complete:
     name: All builds completed
     needs:
       [
         resolve,
         test-konto-shared-forms,
+        test-konto-shared-utils,
         build-strapi,
         build-cvdmirror,
         build-clamav,
@@ -265,7 +272,7 @@ jobs:
 
   deploy-nest-clamav-scanner:
     name: Deploy nest-clamav-scanner
-    needs: [resolve, build-nest-clamav-scanner, deploy-clamav, builds-complete]
+    needs: [resolve, build-nest-clamav-scanner, test-konto-shared-utils, deploy-clamav, builds-complete]
     if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-clamav-scanner == 'true' }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
@@ -275,7 +282,7 @@ jobs:
 
   deploy-nest-forms-backend:
     name: Deploy nest-forms-backend
-    needs: [ resolve, build-nest-forms-backend, test-konto-shared-forms, builds-complete ]
+    needs: [ resolve, build-nest-forms-backend, test-konto-shared-forms, test-konto-shared-utils, builds-complete ]
     if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-forms-backend == 'true' }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
@@ -285,7 +292,7 @@ jobs:
 
   deploy-nest-tax-backend:
     name: Deploy nest-tax-backend
-    needs: [resolve, build-nest-tax-backend, builds-complete]
+    needs: [resolve, build-nest-tax-backend, test-konto-shared-utils, builds-complete]
     if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-tax-backend == 'true' }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit
@@ -295,7 +302,7 @@ jobs:
 
   deploy-nest-city-account:
     name: Deploy nest-city-account
-    needs: [resolve, build-nest-city-account, builds-complete]
+    needs: [resolve, build-nest-city-account, test-konto-shared-utils, builds-complete]
     if: ${{ !failure() && !cancelled() && needs.resolve.outputs.nest-city-account == 'true' }}
     uses: bratislava/github-actions/.github/workflows/trigger-infra-deploy.yml@v3.0.1
     secrets: inherit

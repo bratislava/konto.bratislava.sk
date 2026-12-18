@@ -88,7 +88,7 @@ const NewPasswordForm = ({ onSubmit, error, onResend, lastEmail, fromMigration }
         setLastVerificationCode(data.verificationCode)
 
         return onSubmit(data.verificationCode, data.password).catch((error_) =>
-          logger.error('Submit failed', error_),
+          logger.error({ err: error_ }, 'Submit failed'),
         )
       })}
     >

@@ -212,7 +212,7 @@ const IdentityVerificationOfPhysicalEntityForm = ({
                 onChange(token)
               }}
               onError={(error) => {
-                logger.error('Turnstile error:', error)
+                logger.error({ err: error }, 'Turnstile error:')
                 setCaptchaWarning('show')
 
                 return onChange(null)

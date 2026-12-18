@@ -108,7 +108,7 @@ const PaymentResultPageContent = () => {
 
   useEffect(() => {
     if (status === PaymentRedirectStateEnum.FailedToVerify) {
-      logger.error('Failed to verify payment', router.query)
+      logger.error({ query: router.query }, 'Failed to verify payment')
     }
   }, [router.query, status])
 

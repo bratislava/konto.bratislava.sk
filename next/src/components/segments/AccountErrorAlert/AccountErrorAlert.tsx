@@ -23,8 +23,8 @@ const AccountErrorAlert = ({ error, close, solid, args = {} }: Props) => {
     // typescript should guard this mostly, but we're also passing in error from 3rd parties
     if (!isError(error)) {
       logger.error(
+        { err: stringifyForLog(error) },
         `${GENERIC_ERROR_MESSAGE} - something not error-like passed into AccountErrorAlert: `,
-        stringifyForLog(error),
       )
 
       return t('AccountErrorAlert.errors.unknown')
@@ -32,9 +32,8 @@ const AccountErrorAlert = ({ error, close, solid, args = {} }: Props) => {
     if (isErrorWithoutName(error)) {
       // JSON.stringify here because amplify returns custom errors which pino tries to serialize but fails (they either don't have 'message' attribute or have it as private)
       logger.error(
+        { errorMessage: error.message, err: stringifyForLog(error) },
         `${GENERIC_ERROR_MESSAGE} - unknown error without error code in AccountErrorAlert: `,
-        error.message,
-        stringifyForLog(error),
       )
 
       return t('AccountErrorAlert.errors.unknown')
@@ -85,7 +84,10 @@ const AccountErrorAlert = ({ error, close, solid, args = {} }: Props) => {
     const errorKeyWithMessage = `${error.name} ${error.message}`
     if (errorKeyWithMessage in errorTranslationMap) {
       const formattedMessage = errorTranslationMap[errorKeyWithMessage]
-      logger.info('Known error with message', error.name, error.message, formattedMessage)
+      logger.info(
+        { errorName: error.name, errorMessage: error.message, formattedMessage },
+        'Known error with message',
+      )
 
       return formattedMessage
     }
@@ -93,13 +95,16 @@ const AccountErrorAlert = ({ error, close, solid, args = {} }: Props) => {
     // Then check for error name only
     if (error.name in errorTranslationMap) {
       const formattedMessage = errorTranslationMap[error.name]
-      logger.info('Known error', error.name, error.message, formattedMessage)
+      logger.info(
+        { errorName: error.name, errorMessage: error.message, formattedMessage },
+        'Known error',
+      )
 
       return formattedMessage
     }
 
     // Unknown error
-    logger.error(`${GENERIC_ERROR_MESSAGE} - unknown error with code`, error)
+    logger.error({ err: error }, `${GENERIC_ERROR_MESSAGE} - unknown error with code`)
 
     return t('AccountErrorAlert.errors.unknown')
     // exhaustive-deps disabled because args tend to be passed in as an object re-created on every render

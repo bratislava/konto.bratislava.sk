@@ -5000,8 +5000,16 @@ export const ManipulciaSoSchrnkouApiAxiosParamCreator = function (configuration?
       await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
       if (correlationId !== undefined) {
-        for (const [key, value] of Object.entries(correlationId)) {
-          localVarQueryParameter[key] = value
+        if (
+          typeof correlationId === 'object' &&
+          correlationId !== null &&
+          !Array.isArray(correlationId)
+        ) {
+          for (const [key, value] of Object.entries(correlationId)) {
+            localVarQueryParameter[key] = value
+          }
+        } else {
+          localVarQueryParameter['correlation_id'] = correlationId
         }
       }
 

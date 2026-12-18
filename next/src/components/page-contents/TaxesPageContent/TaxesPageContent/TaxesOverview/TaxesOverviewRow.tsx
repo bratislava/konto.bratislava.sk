@@ -80,7 +80,7 @@ const TaxesOverviewRow = ({ taxData }: Props) => {
             </Typography>
           )}
         </div>
-        <div className="flex w-full items-center gap-18">
+        <div className="grid w-full grid-cols-3 items-center gap-6">
           <div className="flex flex-col">
             <Typography variant="p-tiny" as="span" className="mb-1 font-semibold">
               {t('TaxesOverviewRow.delivered')}

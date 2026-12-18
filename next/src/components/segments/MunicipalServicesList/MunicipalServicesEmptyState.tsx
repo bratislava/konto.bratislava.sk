@@ -9,17 +9,19 @@ type Props = {
   onClearAll: () => void
 }
 
-const translationTextMap: Record<string, string> = {
+type EmptyStateVariant = 'search' | 'filter' | 'searchAndFilter'
+
+const translationTextMap = {
   search: 'MunicipalServicesPageContent.emptyState.search.text',
   filter: 'MunicipalServicesPageContent.emptyState.filter.text',
   searchAndFilter: 'MunicipalServicesPageContent.emptyState.searchAndFilter.text',
-}
+} as const satisfies Record<EmptyStateVariant, string>
 
-const translationHintMap: Record<string, string> = {
+const translationHintMap = {
   search: 'MunicipalServicesPageContent.emptyState.search.hint',
   filter: 'MunicipalServicesPageContent.emptyState.filter.hint',
   searchAndFilter: 'MunicipalServicesPageContent.emptyState.searchAndFilter.hint',
-}
+} as const satisfies Record<EmptyStateVariant, string>
 
 /**
  * Shown when the search and/or category filter return no services. The copy differs for search
@@ -31,7 +33,7 @@ const MunicipalServicesEmptyState = ({ search, hasCategoryFilter, onClearAll }: 
   const { t } = useTranslation()
 
   const hasSearch = search.trim().length > 0
-  const variant =
+  const variant: EmptyStateVariant =
     hasSearch && hasCategoryFilter ? 'searchAndFilter' : hasSearch ? 'search' : 'filter'
 
   return (

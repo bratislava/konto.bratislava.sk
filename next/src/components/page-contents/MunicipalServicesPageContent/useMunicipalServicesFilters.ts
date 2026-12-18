@@ -21,6 +21,7 @@ export const useMunicipalServicesFilters = () => {
 
   const setCategorySlugs = (newCategorySlugs: string[]) => {
     setCurrentPage(1)
+    // eslint-disable-next-line @typescript-eslint/no-floating-promises
     setCategorySlugsQueryParam(newCategorySlugs)
   }
 

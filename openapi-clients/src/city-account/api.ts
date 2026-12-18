@@ -47,12 +47,6 @@ export const AnonymizeResponse = {
 
 export type AnonymizeResponse = (typeof AnonymizeResponse)[keyof typeof AnonymizeResponse]
 
-export interface ChangeEmailRequestDto {
-  /**
-   * New email for a user
-   */
-  newEmail: string
-}
 export interface ClientInfoResponseDto {
   /**
    * Client ID of the oAuth2 client
@@ -607,36 +601,6 @@ export interface ResponseLegalPersonDataDto {
   tier: CognitoUserAttributesTierEnum
 }
 
-export interface ResponseLegalPersonDataSimpleDto {
-  /**
-   * Local ID of user
-   */
-  id: string
-  /**
-   * Created timestamp
-   */
-  createdAt: string
-  /**
-   * Last updated timestamp
-   */
-  updatedAt: string
-  /**
-   * Id from cognito
-   */
-  externalId: string
-  /**
-   * Ico of company, which this user represents
-   */
-  ico: string | null
-  /**
-   * Email
-   */
-  email: string | null
-  /**
-   * Birth number
-   */
-  birthNumber: string | null
-}
 export interface ResponseNotFoundErrorVerificationIdentityCardDto {
   /**
    * status
@@ -682,45 +646,6 @@ export const ResponseUserByBirthNumberDtoTaxDeliveryMethodAtLockDateEnum = {
 
 export type ResponseUserByBirthNumberDtoTaxDeliveryMethodAtLockDateEnum =
   (typeof ResponseUserByBirthNumberDtoTaxDeliveryMethodAtLockDateEnum)[keyof typeof ResponseUserByBirthNumberDtoTaxDeliveryMethodAtLockDateEnum]
-
-export interface ResponseUserDataBasicDto {
-  /**
-   * Local ID of user
-   */
-  id: string
-  /**
-   * Created timestamp
-   */
-  createdAt: string
-  /**
-   * Last updated timestamp
-   */
-  updatedAt: string
-  /**
-   * Id from cognito, it is not required. We can have also only subscribed user, who are not city account users
-   */
-  externalId: string | null
-  /**
-   * Email
-   */
-  email: string | null
-  /**
-   * Birth number
-   */
-  birthNumber: string | null
-  /**
-   * State, if we can communicate user with email, or user have active e-desk slovensko.sk mail or we need to communicate with him with post. First we are looking for edesk, if he has registered edesk communication in NASES use edesk. If not, check if there is subscription for communication through email, use email from city account. Else use Postal communication.
-   */
-  officialCorrespondenceChannel: UserOfficialCorrespondenceChannelEnum | null
-  /**
-   * Can show banner for formal communication through email? If it was shown and clicked, it will not be shown.
-   */
-  showEmailCommunicationBanner: boolean
-  /**
-   * True if user changed delivery method after deadline. This is used to show alert about changed delivery method propagating in the next year.
-   */
-  hasChangedDeliveryMethodAfterDeadline: boolean
-}
 
 export interface ResponseUserDataDto {
   /**
@@ -1063,12 +988,6 @@ export interface UserContactAndIdInfoResponseDto {
    */
   birthNumber?: string
 }
-
-/**
- * @type UserControllerChangeEmail200Response
- */
-export type UserControllerChangeEmail200Response =
-  ResponseLegalPersonDataSimpleDto | ResponseUserDataBasicDto
 
 /**
  * @type UserControllerUpsertUser200Response
@@ -4252,56 +4171,6 @@ export class UserVerificationsApi extends BaseAPI {
 export const UsersManipulationApiAxiosParamCreator = function (configuration?: Configuration) {
   return {
     /**
-     * Change email saved in database for a given cognito user.
-     * @summary Change email of cognito user in database
-     * @param {ChangeEmailRequestDto} changeEmailRequestDto
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    userControllerChangeEmail: async (
-      changeEmailRequestDto: ChangeEmailRequestDto,
-      options: RawAxiosRequestConfig = {},
-    ): Promise<RequestArgs> => {
-      // verify required parameter 'changeEmailRequestDto' is not null or undefined
-      assertParamExists('userControllerChangeEmail', 'changeEmailRequestDto', changeEmailRequestDto)
-      const localVarPath = `/user/change-email`
-      // use dummy base URL string because the URL constructor only accepts absolute URLs.
-      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL)
-      let baseOptions
-      if (configuration) {
-        baseOptions = configuration.baseOptions
-      }
-
-      const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options }
-      const localVarHeaderParameter = {} as any
-      const localVarQueryParameter = {} as any
-
-      // authentication bearer required
-      // http bearer authentication required
-      await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-      localVarHeaderParameter['Content-Type'] = 'application/json'
-      localVarHeaderParameter['Accept'] = 'application/json'
-
-      setSearchParams(localVarUrlObj, localVarQueryParameter)
-      let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {}
-      localVarRequestOptions.headers = {
-        ...localVarHeaderParameter,
-        ...headersFromBaseOptions,
-        ...options.headers,
-      }
-      localVarRequestOptions.data = serializeDataIfNeeded(
-        changeEmailRequestDto,
-        localVarRequestOptions,
-        configuration,
-      )
-
-      return {
-        url: toPathString(localVarUrlObj),
-        options: localVarRequestOptions,
-      }
-    },
-    /**
      *
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4588,39 +4457,6 @@ export const UsersManipulationApiFp = function (configuration?: Configuration) {
   const localVarAxiosParamCreator = UsersManipulationApiAxiosParamCreator(configuration)
   return {
     /**
-     * Change email saved in database for a given cognito user.
-     * @summary Change email of cognito user in database
-     * @param {ChangeEmailRequestDto} changeEmailRequestDto
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    async userControllerChangeEmail(
-      changeEmailRequestDto: ChangeEmailRequestDto,
-      options?: RawAxiosRequestConfig,
-    ): Promise<
-      (
-        axios?: AxiosInstance,
-        basePath?: string,
-      ) => AxiosPromise<UserControllerChangeEmail200Response>
-    > {
-      const localVarAxiosArgs = await localVarAxiosParamCreator.userControllerChangeEmail(
-        changeEmailRequestDto,
-        options,
-      )
-      const localVarOperationServerIndex = configuration?.serverIndex ?? 0
-      const localVarOperationServerBasePath =
-        operationServerMap['UsersManipulationApi.userControllerChangeEmail']?.[
-          localVarOperationServerIndex
-        ]?.url
-      return (axios, basePath) =>
-        createRequestFunction(
-          localVarAxiosArgs,
-          globalAxios,
-          BASE_PATH,
-          configuration,
-        )(axios, localVarOperationServerBasePath || basePath)
-    },
-    /**
      *
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4800,21 +4636,6 @@ export const UsersManipulationApiFactory = function (
   const localVarFp = UsersManipulationApiFp(configuration)
   return {
     /**
-     * Change email saved in database for a given cognito user.
-     * @summary Change email of cognito user in database
-     * @param {ChangeEmailRequestDto} changeEmailRequestDto
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     */
-    userControllerChangeEmail(
-      changeEmailRequestDto: ChangeEmailRequestDto,
-      options?: RawAxiosRequestConfig,
-    ): AxiosPromise<UserControllerChangeEmail200Response> {
-      return localVarFp
-        .userControllerChangeEmail(changeEmailRequestDto, options)
-        .then((request) => request(axios, basePath))
-    },
-    /**
      *
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4904,22 +4725,6 @@ export const UsersManipulationApiFactory = function (
  * UsersManipulationApi - object-oriented interface
  */
 export class UsersManipulationApi extends BaseAPI {
-  /**
-   * Change email saved in database for a given cognito user.
-   * @summary Change email of cognito user in database
-   * @param {ChangeEmailRequestDto} changeEmailRequestDto
-   * @param {*} [options] Override http request option.
-   * @throws {RequiredError}
-   */
-  public userControllerChangeEmail(
-    changeEmailRequestDto: ChangeEmailRequestDto,
-    options?: RawAxiosRequestConfig,
-  ) {
-    return UsersManipulationApiFp(this.configuration)
-      .userControllerChangeEmail(changeEmailRequestDto, options)
-      .then((request) => request(this.axios, this.basePath))
-  }
-
   /**
    *
    * @param {*} [options] Override http request option.

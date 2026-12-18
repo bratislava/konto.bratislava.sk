@@ -62,8 +62,9 @@ export class UserDataSubservice {
    * @private
    */
   private async createUser(userData: CognitoGetUserData) {
-    const user = await this.prisma.user.create({
-      data: this.cognitoDataToDatabaseData(userData),
+    const user = await this.prisma.$transaction(async (tx) => {
+      await this.releaseUserEmail(tx, null, userData)
+      return tx.user.create({ data: this.cognitoDataToDatabaseData(userData) })
     })
 
     return this.postprocessUser(userData.sub, user, true)
@@ -139,9 +140,9 @@ export class UserDataSubservice {
       this.logger.log(`Email changed for user ${userData.externalId} (userId: ${user.id}).`)
     }
 
-    const updatedUser = await this.prisma.user.update({
-      where: { externalId: userData.externalId },
-      data: userData,
+    const updatedUser = await this.prisma.$transaction(async (tx) => {
+      await this.releaseUserEmail(tx, user.id, cognitoUserData)
+      return tx.user.update({ where: { id: user.id }, data: userData })
     })
     return this.postprocessUser(userData.externalId, updatedUser)
   }
@@ -170,8 +171,9 @@ export class UserDataSubservice {
    */
   private async createLegalPerson(legalPersonData: CognitoGetUserData) {
     // legal person not found, create a new one
-    const legalPerson = await this.prisma.legalPerson.create({
-      data: this.cognitoDataToDatabaseData(legalPersonData),
+    const legalPerson = await this.prisma.$transaction(async (tx) => {
+      await this.releaseLegalPersonEmail(tx, null, legalPersonData)
+      return tx.legalPerson.create({ data: this.cognitoDataToDatabaseData(legalPersonData) })
     })
 
     return this.postprocessLegalPerson(legalPersonData.sub, legalPerson, true)
@@ -238,9 +240,9 @@ export class UserDataSubservice {
       )
     }
 
-    const updatedLegalPerson = await this.prisma.legalPerson.update({
-      where: { externalId: legalPersonData.externalId },
-      data: legalPersonData,
+    const updatedLegalPerson = await this.prisma.$transaction(async (tx) => {
+      await this.releaseLegalPersonEmail(tx, legalPerson.id, cognitoLegalPersonData)
+      return tx.legalPerson.update({ where: { id: legalPerson.id }, data: legalPersonData })
     })
     return this.postprocessLegalPerson(legalPersonData.externalId, updatedLegalPerson)
   }
@@ -260,6 +262,51 @@ export class UserDataSubservice {
 
     await this.bloomreachOutboxService.trackCustomer(externalId)
     return legalPerson
+  }
+
+  // ===========================================================================
+  // 2a. Email
+  // ===========================================================================
+
+  /**
+   * Email is the user pool's username attribute, so each email belongs to one Cognito account,
+   * confirmed or not. Another `User` with it has a stale one: its Cognito account changed the
+   * email, but the database didn't. Removes it there, so the account's own `User` (`userId`, or
+   * the one about to be created) can save it.
+   */
+  private async releaseUserEmail(
+    tx: Prisma.TransactionClient,
+    userId: string | null,
+    cognitoUser: CognitoGetUserData
+  ): Promise<void> {
+    const holder = await tx.user.findUnique({
+      where: { email: cognitoUser.email },
+      select: { id: true },
+    })
+    if (holder && holder.id !== userId) {
+      await tx.user.update({ where: { id: holder.id }, data: { email: null } })
+      this.logger.warn(
+        `Removed the stale email of user ${holder.id}, it is the email of ${cognitoUser.idUser} now.`
+      )
+    }
+  }
+
+  /** {@link releaseUserEmail} for a `LegalPerson`. */
+  private async releaseLegalPersonEmail(
+    tx: Prisma.TransactionClient,
+    legalPersonId: string | null,
+    cognitoUser: CognitoGetUserData
+  ): Promise<void> {
+    const holder = await tx.legalPerson.findUnique({
+      where: { email: cognitoUser.email },
+      select: { id: true },
+    })
+    if (holder && holder.id !== legalPersonId) {
+      await tx.legalPerson.update({ where: { id: holder.id }, data: { email: null } })
+      this.logger.warn(
+        `Removed the stale email of legal person ${holder.id}, it is the email of ${cognitoUser.idUser} now.`
+      )
+    }
   }
 
   // ===========================================================================

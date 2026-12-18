@@ -125,10 +125,7 @@ const EmailChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
         userAttributeKey: 'email',
         confirmationCode,
       })
-      await cityAccountClient.userControllerChangeEmail(
-        { newEmail: lastEmail },
-        { authStrategy: 'authOnly' },
-      )
+      await cityAccountClient.userControllerUpsertUser({ authStrategy: 'authOnly' })
       logger.info(
         `[AUTH] Successfully verified new email ${lastEmail} for email ${userAttributes?.email}`,
       )
@@ -160,10 +157,7 @@ const EmailChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
       })
       // In E2E tests, confirmation with code is disabled, so the attribute is updated immediately
       if (result.email?.nextStep.updateAttributeStep === 'DONE') {
-        await cityAccountClient.userControllerChangeEmail(
-          { newEmail },
-          { authStrategy: 'authOnly' },
-        )
+        await cityAccountClient.userControllerUpsertUser({ authStrategy: 'authOnly' })
         logger.info(
           `[AUTH] Successfully changed email to ${newEmail} for email ${userAttributes?.email}`,
         )

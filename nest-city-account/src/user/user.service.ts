@@ -33,11 +33,8 @@ import {
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
-import {
-  ResponseLegalPersonDataDto,
-  ResponseLegalPersonDataSimpleDto,
-} from './dtos/gdpr.legalperson.dto'
-import { ResponseUserDataBasicDto, ResponseUserDataDto } from './dtos/gdpr.user.dto'
+import { ResponseLegalPersonDataDto } from './dtos/gdpr.legalperson.dto'
+import { ResponseUserDataDto } from './dtos/gdpr.user.dto'
 import {
   LegalPersonContactAndIdInfoResponseDto,
   UserContactAndIdInfoResponseDto,
@@ -187,63 +184,6 @@ export class UserService {
       consents,
       showEmailCommunicationBanner: false, // TODO add this for legal persons
       hasChangedDeliveryMethodAfterDeadline: false,
-    }
-  }
-  async changeUserEmail(id: string, newEmail: string): Promise<ResponseUserDataBasicDto> {
-    try {
-      const user = await this.prisma.user.update({
-        where: {
-          externalId: id,
-        },
-        data: {
-          email: newEmail,
-        },
-      })
-      const officialCorrespondenceChannel = await this.userDataSubservice.getActiveDeliveryMethod(
-        user.id
-      )
-      const showEmailCommunicationBanner =
-        await this.userDataSubservice.getShowEmailCommunicationBanner(user.id, !!user.birthNumber)
-      return {
-        ...user,
-        officialCorrespondenceChannel,
-        showEmailCommunicationBanner,
-        hasChangedDeliveryMethodAfterDeadline: await this.hasChangedDeliveryMethodAfterDeadline(
-          user.id
-        ),
-      }
-    } catch (error) {
-      throw this.errorFactoryService.NotFoundException({
-        errorEnum: UserErrorsEnum.USER_NOT_FOUND,
-        message: UserErrorsResponseEnum.USER_NOT_FOUND,
-        console: { externalId: id },
-        error,
-      })
-    }
-  }
-
-  async changeLegalPersonEmail(
-    id: string,
-    newEmail: string
-  ): Promise<ResponseLegalPersonDataSimpleDto> {
-    try {
-      const user = await this.prisma.legalPerson.update({
-        where: {
-          externalId: id,
-        },
-        data: {
-          email: newEmail,
-        },
-      })
-
-      return user
-    } catch (error) {
-      throw this.errorFactoryService.NotFoundException({
-        errorEnum: UserErrorsEnum.USER_NOT_FOUND,
-        message: UserErrorsResponseEnum.USER_NOT_FOUND,
-        console: { externalId: id },
-        error,
-      })
     }
   }
 

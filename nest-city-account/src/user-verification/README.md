@@ -32,7 +32,9 @@ from city-account instead.
 
 The account type is `fo` for a `User`. For a `LegalPerson` it is `fo-p` if Cognito says `fo-p`, otherwise `po`.
 
-A Cognito account finds its `User` and `LegalPerson` only by `externalId`, never by email.
+A Cognito account finds its `User` and `LegalPerson` only by `externalId`, never by email. Email is the user pool's
+username attribute, so each email belongs to one Cognito account, and another row with it has a stale email (its account
+changed the email, but the database didn't): upsert removes it from there.
 
 ## What changes it
 

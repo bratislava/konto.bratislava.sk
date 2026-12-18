@@ -5,9 +5,7 @@ import { isAxiosError } from 'axios'
 import { ClientInfoResponseDto } from 'openapi-clients/city-account'
 import { createContext, PropsWithChildren, useContext } from 'react'
 
-import { axiosInstance } from '@/src/clients/axios-instance'
 import { cityAccountClient } from '@/src/clients/city-account'
-import { environment } from '@/src/environment'
 import { useOAuthParams } from '@/src/frontend/hooks/useOAuthParams'
 import logger from '@/src/frontend/utils/logger'
 
@@ -51,10 +49,9 @@ export const useOAuthGetContext = (clientInfo: ClientInfoResponseDto | null) => 
     }
 
     try {
-      const { data } = await axiosInstance.get<{ redirectUrl: string }>(
-        `${environment.cityAccountUrl}/oauth2/continue`,
-        { params: { authRequestId }, authStrategy: 'authOnly' },
-      )
+      const { data } = await cityAccountClient.oAuth2ControllerContinueComplete(authRequestId, {
+        authStrategy: 'authOnly',
+      })
       window.location.assign(data.redirectUrl)
     } catch (error) {
       const errorRedirectUrl = isAxiosError<{ redirectUrl?: string } | null>(error)

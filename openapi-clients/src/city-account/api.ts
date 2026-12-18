@@ -194,6 +194,12 @@ export const ConsentEnum = {
 
 export type ConsentEnum = (typeof ConsentEnum)[keyof typeof ConsentEnum]
 
+export interface ContinueResponseDto {
+  /**
+   * Client redirect_uri with the authorization code and state (RFC 6749 Section 4.1.2), or with error parameters (Section 4.1.2.1) when the request fails
+   */
+  redirectUrl: string
+}
 export interface DPBUserLoginStatistics {
   /**
    * Number of times the user has logged in
@@ -2816,7 +2822,7 @@ export const OAuth2ApiAxiosParamCreator = function (configuration?: Configuratio
       }
     },
     /**
-     * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID. Checks if tokens are stored, generates authorization grant, and redirects to client redirect_uri with authorization code (HTTP 303 See Other).
+     * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID as the logged-in user whose tokens were stored. Generates authorization grant and returns the client redirect_uri with the authorization code; the frontend navigates there.
      * @summary OAuth2 Continue Endpoint
      * @param {string} authRequestId UUID of the authorization request stored in the database
      * @param {*} [options] Override http request option.
@@ -2840,9 +2846,15 @@ export const OAuth2ApiAxiosParamCreator = function (configuration?: Configuratio
       const localVarHeaderParameter = {} as any
       const localVarQueryParameter = {} as any
 
+      // authentication bearer required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
       if (authRequestId !== undefined) {
         localVarQueryParameter['authRequestId'] = authRequestId
       }
+
+      localVarHeaderParameter['Accept'] = 'application/json'
 
       setSearchParams(localVarUrlObj, localVarQueryParameter)
       let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {}
@@ -2902,7 +2914,7 @@ export const OAuth2ApiAxiosParamCreator = function (configuration?: Configuratio
       }
     },
     /**
-     * Store tokens after user authentication. Called by frontend with tokens and authorization request ID.
+     * Store tokens after user authentication. Called by frontend with tokens and authorization request ID. The tokens must belong to the logged-in user.
      * @summary OAuth2 Store Tokens Endpoint
      * @param {StoreTokensRequestDto} storeTokensRequestDto
      * @param {*} [options] Override http request option.
@@ -2929,6 +2941,10 @@ export const OAuth2ApiAxiosParamCreator = function (configuration?: Configuratio
       const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options }
       const localVarHeaderParameter = {} as any
       const localVarQueryParameter = {} as any
+
+      // authentication bearer required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
       localVarHeaderParameter['Content-Type'] = 'application/json'
 
@@ -3055,7 +3071,7 @@ export const OAuth2ApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath)
     },
     /**
-     * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID. Checks if tokens are stored, generates authorization grant, and redirects to client redirect_uri with authorization code (HTTP 303 See Other).
+     * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID as the logged-in user whose tokens were stored. Generates authorization grant and returns the client redirect_uri with the authorization code; the frontend navigates there.
      * @summary OAuth2 Continue Endpoint
      * @param {string} authRequestId UUID of the authorization request stored in the database
      * @param {*} [options] Override http request option.
@@ -3064,7 +3080,7 @@ export const OAuth2ApiFp = function (configuration?: Configuration) {
     async oAuth2ControllerContinueComplete(
       authRequestId: string,
       options?: RawAxiosRequestConfig,
-    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+    ): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContinueResponseDto>> {
       const localVarAxiosArgs = await localVarAxiosParamCreator.oAuth2ControllerContinueComplete(
         authRequestId,
         options,
@@ -3109,7 +3125,7 @@ export const OAuth2ApiFp = function (configuration?: Configuration) {
         )(axios, localVarOperationServerBasePath || basePath)
     },
     /**
-     * Store tokens after user authentication. Called by frontend with tokens and authorization request ID.
+     * Store tokens after user authentication. Called by frontend with tokens and authorization request ID. The tokens must belong to the logged-in user.
      * @summary OAuth2 Store Tokens Endpoint
      * @param {StoreTokensRequestDto} storeTokensRequestDto
      * @param {*} [options] Override http request option.
@@ -3211,7 +3227,7 @@ export const OAuth2ApiFactory = function (
         .then((request) => request(axios, basePath))
     },
     /**
-     * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID. Checks if tokens are stored, generates authorization grant, and redirects to client redirect_uri with authorization code (HTTP 303 See Other).
+     * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID as the logged-in user whose tokens were stored. Generates authorization grant and returns the client redirect_uri with the authorization code; the frontend navigates there.
      * @summary OAuth2 Continue Endpoint
      * @param {string} authRequestId UUID of the authorization request stored in the database
      * @param {*} [options] Override http request option.
@@ -3220,7 +3236,7 @@ export const OAuth2ApiFactory = function (
     oAuth2ControllerContinueComplete(
       authRequestId: string,
       options?: RawAxiosRequestConfig,
-    ): AxiosPromise<void> {
+    ): AxiosPromise<ContinueResponseDto> {
       return localVarFp
         .oAuth2ControllerContinueComplete(authRequestId, options)
         .then((request) => request(axios, basePath))
@@ -3241,7 +3257,7 @@ export const OAuth2ApiFactory = function (
         .then((request) => request(axios, basePath))
     },
     /**
-     * Store tokens after user authentication. Called by frontend with tokens and authorization request ID.
+     * Store tokens after user authentication. Called by frontend with tokens and authorization request ID. The tokens must belong to the logged-in user.
      * @summary OAuth2 Store Tokens Endpoint
      * @param {StoreTokensRequestDto} storeTokensRequestDto
      * @param {*} [options] Override http request option.
@@ -3315,7 +3331,7 @@ export class OAuth2Api extends BaseAPI {
   }
 
   /**
-   * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID. Checks if tokens are stored, generates authorization grant, and redirects to client redirect_uri with authorization code (HTTP 303 See Other).
+   * Complete authorization flow after tokens are stored via POST /oauth2/store. Called by frontend with authorization request ID as the logged-in user whose tokens were stored. Generates authorization grant and returns the client redirect_uri with the authorization code; the frontend navigates there.
    * @summary OAuth2 Continue Endpoint
    * @param {string} authRequestId UUID of the authorization request stored in the database
    * @param {*} [options] Override http request option.
@@ -3341,7 +3357,7 @@ export class OAuth2Api extends BaseAPI {
   }
 
   /**
-   * Store tokens after user authentication. Called by frontend with tokens and authorization request ID.
+   * Store tokens after user authentication. Called by frontend with tokens and authorization request ID. The tokens must belong to the logged-in user.
    * @summary OAuth2 Store Tokens Endpoint
    * @param {StoreTokensRequestDto} storeTokensRequestDto
    * @param {*} [options] Override http request option.

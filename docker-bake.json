@@ -1,7 +1,7 @@
 {
   "variable": {
     "NODE_VERSION": {
-      "default": "26.15.0"
+      "default": "26.15.1"
     },
     "PNPM_VERSION": {
       "default": "12.28.0"

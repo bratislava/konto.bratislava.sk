@@ -1,6 +1,9 @@
 import { LineLoggerService } from '@bratislava/log-nest'
+import { AccountType, hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
+import { CognitoUserAttributesTierEnum } from '../../../generated/prisma/enums'
+import { IdentityVerificationService } from '../../../identity-verification/identity-verification.service'
 import { MagproxyErrorsEnum } from '../../../magproxy/magproxy.errors.enum'
 import { MagproxyService } from '../../../magproxy/magproxy.service'
 import { PhysicalEntityService } from '../../../physical-entity/physical-entity.service'
@@ -22,6 +25,7 @@ export class VerificationSubservice {
     private magproxyService: MagproxyService,
     private verificationDataSubservice: VerificationDataSubservice,
     private physicalEntityService: PhysicalEntityService,
+    private identityVerificationService: IdentityVerificationService,
     private readonly logger: LineLoggerService
   ) {}
 
@@ -273,6 +277,14 @@ export class VerificationSubservice {
     birthNumber: string,
     oldMagproxyDatabase: number
   ): Promise<VerificationReturnType> {
+    const { tier } = await this.identityVerificationService.getIdentity(
+      user.idUser,
+      AccountType.PHYSICAL_ENTITY
+    )
+    if (hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
+      return { success: false, reason: VerificationErrorsEnum.ALREADY_VERIFIED }
+    }
+
     const databaseResult =
       await this.verificationDataSubservice.checkAndCreateUserIfoAndBirthNumber(
         user,

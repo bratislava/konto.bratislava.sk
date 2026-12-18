@@ -3,6 +3,7 @@ import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common'
 import {
   ApiBearerAuth,
+  ApiExcludeEndpoint,
   ApiExtraModels,
   ApiOkResponse,
   ApiOperation,
@@ -77,6 +78,29 @@ export class UserController {
   @UseGuards(CognitoGuard)
   @Post('upsert')
   async upsertUser(
+    @User() user: CognitoGetUserDataWithTier
+  ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
+    return this.userService.upsertUserOrLegalPerson(user)
+  }
+
+  /**
+   * TODO(#1802 rollout): Remove once next calls `/user/upsert` after an email change on prod. Until
+   * then, the old next calls this after the change is confirmed; its body is ignored.
+   */
+  @ApiExcludeEndpoint()
+  @HttpCode(200)
+  @ApiResponse({
+    status: 200,
+    schema: {
+      oneOf: [
+        { $ref: getSchemaPath(ResponseUserDataDto) },
+        { $ref: getSchemaPath(ResponseLegalPersonDataDto) },
+      ],
+    },
+  })
+  @UseGuards(CognitoGuard)
+  @Post('change-email')
+  async changeEmail(
     @User() user: CognitoGetUserDataWithTier
   ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
     return this.userService.upsertUserOrLegalPerson(user)

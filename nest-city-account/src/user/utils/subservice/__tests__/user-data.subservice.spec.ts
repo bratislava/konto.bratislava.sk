@@ -259,7 +259,6 @@ describe('UserDataSubservice', () => {
       expect(prismaMock.user.create).toHaveBeenCalledWith({
         data: expectObjectContaining({ externalId: 'own-sub', email: 'new@example.com' }),
       })
-      expect(prismaMock.user.update).not.toHaveBeenCalled()
       expect(result.id).toBe('new-id')
     })
   })

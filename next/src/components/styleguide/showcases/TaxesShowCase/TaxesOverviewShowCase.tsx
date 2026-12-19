@@ -1,10 +1,10 @@
+import { Tier } from '@konto-shared/utils/identity-verification'
 import { useMemo, useState } from 'react'
 
 import TaxesPageContent from '@/src/components/page-contents/TaxesPageContent/TaxesPageContent/TaxesPageContent'
 import { StrapiTaxAdministratorProvider } from '@/src/components/page-contents/TaxesPageContent/useStrapiTaxAdministrator'
 import { TaxesDataProvider } from '@/src/components/page-contents/TaxesPageContent/useTaxesData'
 import { SelectOption } from '@/src/components/widget-components/SelectField/SelectField'
-import { Tier } from '@/src/frontend/dtos/accountDto'
 
 import {
   createMockTaxesData,

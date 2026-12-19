@@ -1,3 +1,4 @@
+import { Tier } from '@konto-shared/utils/identity-verification'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactNode } from 'react'
 
@@ -7,7 +8,6 @@ import { StrapiTaxConfigProvider } from '@/src/components/page-contents/TaxesPag
 import SelectField, {
   SelectOption,
 } from '@/src/components/widget-components/SelectField/SelectField'
-import { Tier } from '@/src/frontend/dtos/accountDto'
 
 import { MOCK_STRAPI_TAX_CONFIG, tierToUserAttributes } from './mockData'
 

@@ -1,3 +1,4 @@
+import { Tier } from '@konto-shared/utils/identity-verification'
 import { parseAsStringLiteral, useQueryState } from 'nuqs'
 import { TaxStatusEnum, TaxType } from 'openapi-clients/tax'
 import { useMemo, useState } from 'react'
@@ -6,7 +7,6 @@ import TaxPaymentPageContent from '@/src/components/page-contents/TaxesPageConte
 import { StrapiTaxAdministratorProvider } from '@/src/components/page-contents/TaxesPageContent/useStrapiTaxAdministrator'
 import { TaxDataProvider } from '@/src/components/page-contents/TaxesPageContent/useTaxData'
 import { SelectOption } from '@/src/components/widget-components/SelectField/SelectField'
-import { Tier } from '@/src/frontend/dtos/accountDto'
 import { PaymentMethod } from '@/src/frontend/types/paymentMethodTypes'
 
 import {

@@ -1,4 +1,5 @@
 import { SendAllowedForUserResult } from '@konto-shared/forms/send-policy/sendPolicy'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { useMutation } from '@tanstack/react-query'
 import { AxiosResponse, isAxiosError } from 'axios'
 import { useRouter } from 'next/router'
@@ -28,7 +29,6 @@ import { useFormModals } from '@/src/components/modals/FormModals/useFormModals'
 import { RegistrationModalType } from '@/src/components/modals/RegistrationModal'
 import useToast from '@/src/components/simple-components/Toast/useToast'
 import { environment } from '@/src/environment'
-import { AccountType } from '@/src/frontend/dtos/accountDto'
 import { useSsrAuth } from '@/src/frontend/hooks/useSsrAuth'
 import { isFormSubmitDisabled } from '@/src/frontend/utils/formSummary'
 import {
@@ -318,15 +318,15 @@ const useGetContext = () => {
       return
     }
 
-    if (accountType === AccountType.FyzickaOsoba) {
+    if (accountType === AccountType.PHYSICAL_ENTITY) {
       setSendConfirmationEidModal(modalValue)
 
       return
     }
 
     if (
-      accountType === AccountType.PravnickaOsoba ||
-      accountType === AccountType.FyzickaOsobaPodnikatel
+      accountType === AccountType.LEGAL_ENTITY ||
+      accountType === AccountType.SELF_EMPLOYED_ENTITY
     ) {
       setSendConfirmationEidLegalModal(modalValue)
     }

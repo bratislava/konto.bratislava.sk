@@ -1,6 +1,6 @@
 import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty } from '@nestjs/swagger'
-import { IsBoolean, IsEmail, IsEnum } from 'class-validator'
+import { IsBoolean, IsEnum } from 'class-validator'
 
 import { CognitoUserAttributesTierEnum, ConsentEnum } from '../../generated/prisma/enums'
 
@@ -123,12 +123,4 @@ export class ResponseUserDataDto extends ResponseUserDataBasicDto {
     example: CognitoUserAttributesTierEnum.IDENTITY_CARD,
   })
   tier!: CognitoUserAttributesTierEnum
-}
-export class ChangeEmailRequestDto {
-  @ApiProperty({
-    description: 'New email for a user',
-    default: 'new@email.com',
-  })
-  @IsEmail()
-  newEmail!: string
 }

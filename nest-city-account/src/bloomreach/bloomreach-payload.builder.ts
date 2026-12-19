@@ -1,10 +1,9 @@
+import { AccountType, hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { CognitoUserAttributesTierEnum } from '../generated/prisma/enums'
-import {
-  CognitoUserAccountTypesEnum,
-  CognitoUserAttributesEnum,
-} from '../utils/global-dtos/cognito.dto'
+import { IdentityVerificationService } from '../identity-verification/identity-verification.service'
+import { CognitoUserAttributesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
 import { UserIdentitySubservice } from '../utils/subservices/user-identity.subservice'
 import {
@@ -30,7 +29,8 @@ export class BloomreachPayloadBuilder {
   constructor(
     private readonly cognitoSubservice: CognitoSubservice,
     private readonly bloomreachContactDatabaseService: BloomreachContactDatabaseService,
-    private readonly userIdentitySubservice: UserIdentitySubservice
+    private readonly userIdentitySubservice: UserIdentitySubservice,
+    private readonly identityVerificationService: IdentityVerificationService
   ) {}
 
   async buildCustomerCommand(
@@ -43,14 +43,16 @@ export class BloomreachPayloadBuilder {
       family_name: lastName,
       name,
       UserCreateDate: registrationDate,
-      [CognitoUserAttributesEnum.ACCOUNT_TYPE]: accountType,
       [CognitoUserAttributesEnum.OAUTH_ORIGIN_CLIENT_NAME]: oAuthOriginClientName,
       email,
     } = user
 
-    const isIdentityVerified =
-      user[CognitoUserAttributesEnum.TIER] === CognitoUserAttributesTierEnum.IDENTITY_CARD ||
-      user[CognitoUserAttributesEnum.TIER] === CognitoUserAttributesTierEnum.EID
+    // From the database, not from Cognito: `custom:tier` is only a cache.
+    const { accountType, tier } = await this.identityVerificationService.getIdentity(
+      externalId,
+      user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    )
+    const isIdentityVerified = hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)
 
     const contactId = await this.resolveContactId(
       externalId,
@@ -64,7 +66,7 @@ export class BloomreachPayloadBuilder {
     }
 
     const correspondenceChannel =
-      accountType === CognitoUserAccountTypesEnum.PHYSICAL_ENTITY
+      accountType === AccountType.PHYSICAL_ENTITY
         ? await this.userIdentitySubservice.getActiveDeliveryMethod({
             externalId,
           })
@@ -100,7 +102,7 @@ export class BloomreachPayloadBuilder {
   private async resolveContactId(
     externalId: string,
     email: string,
-    accountType: CognitoUserAccountTypesEnum,
+    accountType: AccountType,
     isIdentityVerified: boolean
   ): Promise<string | undefined> {
     if (!isIdentityVerified) {

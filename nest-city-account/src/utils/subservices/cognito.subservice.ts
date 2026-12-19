@@ -32,7 +32,6 @@ import {
 /**
  * Service responsible for Cognito API interactions only.
  * Does not contain business logic or database operations.
- * For tier management with database synchronization, use UserTierService.
  */
 @Injectable()
 export class CognitoSubservice {
@@ -136,9 +135,7 @@ export class CognitoSubservice {
   }
 
   /**
-   * Updates user tier in Cognito only.
-   * Note: This does NOT update the database. For coordinated tier changes with database sync,
-   * use UserTierService.changeTier() instead.
+   * Only for IdentityVerificationService.syncTier: the tier is a cache of the database.
    */
   async changeTier(externalId: string, newTier: CognitoUserAttributesTierEnum): Promise<void> {
     const inputParams = {

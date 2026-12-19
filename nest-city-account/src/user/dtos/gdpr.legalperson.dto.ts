@@ -1,5 +1,7 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty } from '@nestjs/swagger'
 
+import { CognitoUserAttributesTierEnum } from '../../generated/prisma/enums'
 import { ResponseConsentDto } from './gdpr.user.dto'
 
 export class ResponseLegalPersonDataSimpleDto {
@@ -56,4 +58,22 @@ export class ResponseLegalPersonDataDto extends ResponseLegalPersonDataSimpleDto
     ],
   })
   consents!: ResponseConsentDto[]
+
+  @ApiProperty({
+    description:
+      'Account type from the database. Authorize by this, not by Cognito `custom:account_type`.',
+    enum: AccountType,
+    enumName: 'CognitoUserAccountTypesEnum',
+    example: AccountType.PHYSICAL_ENTITY,
+  })
+  accountType!: AccountType
+
+  @ApiProperty({
+    description:
+      'Verification tier from the database. Authorize by this, not by Cognito `custom:tier`, which is only a cache.',
+    enum: CognitoUserAttributesTierEnum,
+    enumName: 'CognitoUserAttributesTierEnum',
+    example: CognitoUserAttributesTierEnum.IDENTITY_CARD,
+  })
+  tier!: CognitoUserAttributesTierEnum
 }

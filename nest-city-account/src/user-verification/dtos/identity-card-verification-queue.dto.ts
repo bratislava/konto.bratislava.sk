@@ -1,8 +1,8 @@
-import { CognitoGetUserData } from '../../utils/global-dtos/cognito.dto'
+import { CognitoGetUserDataWithTier } from '../../utils/global-dtos/cognito.dto'
 import { RequestBodyVerifyIdentityCardDto } from './requests.verification.dto'
 
 export interface IdentityCardVerificationRequest {
-  user: CognitoGetUserData
+  user: CognitoGetUserDataWithTier
   data: RequestBodyVerifyIdentityCardDto
 }
 

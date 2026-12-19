@@ -1,6 +1,9 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
+
+import { CognitoUserAttributesTierEnum } from '../../generated/prisma/enums'
 import {
   CognitoGetUserData,
-  CognitoUserAccountTypesEnum,
+  CognitoGetUserDataWithTier,
   CognitoUserAttributesEnum,
 } from '../../utils/global-dtos/cognito.dto'
 
@@ -11,6 +14,11 @@ export const cognitoUserDataFactory = (
   idUser: 'sub-id',
   email: 'test@example.com',
   Enabled: true,
-  [CognitoUserAttributesEnum.ACCOUNT_TYPE]: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+  [CognitoUserAttributesEnum.ACCOUNT_TYPE]: AccountType.PHYSICAL_ENTITY,
   ...overrides,
 })
+
+export const cognitoUserDataWithTierFactory = (
+  overrides: Partial<CognitoGetUserDataWithTier> = {}
+): CognitoGetUserDataWithTier =>
+  Object.assign(cognitoUserDataFactory(), { tier: CognitoUserAttributesTierEnum.NEW }, overrides)

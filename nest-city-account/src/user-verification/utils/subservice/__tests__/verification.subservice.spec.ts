@@ -1,11 +1,14 @@
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
 import { createMock } from '@golevelup/ts-vitest'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Test, TestingModule } from '@nestjs/testing'
 import type { Mocked } from 'vitest'
 
-import { cognitoUserDataFactory } from '../../../../__tests__/factories/cognitoUserData.factory'
+import { cognitoUserDataWithTierFactory } from '../../../../__tests__/factories/cognitoUserData.factory'
 import { userFactory } from '../../../../__tests__/factories/user.factory'
 import { expectObjectContaining } from '../../../../__tests__/matchers'
+import { CognitoUserAttributesTierEnum } from '../../../../generated/prisma/enums'
+import { IdentityVerificationService } from '../../../../identity-verification/identity-verification.service'
 import { MagproxyService } from '../../../../magproxy/magproxy.service'
 import { PhysicalEntityService } from '../../../../physical-entity/physical-entity.service'
 import { RfoIdentityListElement } from '../../../../rfo-by-birthnumber/dtos/rfoSchema'
@@ -21,6 +24,7 @@ describe('VerificationSubservice', () => {
   let magproxyService: Mocked<MagproxyService>
   let verificationDataSubservice: Mocked<VerificationDataSubservice>
   let physicalEntityService: Mocked<PhysicalEntityService>
+  let identityVerificationService: Mocked<IdentityVerificationService>
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
@@ -37,6 +41,10 @@ describe('VerificationSubservice', () => {
           provide: PhysicalEntityService,
           useValue: createMock<PhysicalEntityService>(),
         },
+        {
+          provide: IdentityVerificationService,
+          useValue: createMock<IdentityVerificationService>(),
+        },
       ],
     }).compile()
 
@@ -44,6 +52,7 @@ describe('VerificationSubservice', () => {
     magproxyService = module.get(MagproxyService)
     verificationDataSubservice = module.get(VerificationDataSubservice)
     physicalEntityService = module.get(PhysicalEntityService)
+    identityVerificationService = module.get(IdentityVerificationService)
   })
 
   it('should be defined', () => {
@@ -347,7 +356,7 @@ describe('VerificationSubservice', () => {
     const dbUser = userFactory()
 
     const request: IdentityCardVerificationRequest = {
-      user: cognitoUserDataFactory({ given_name: 'Ján', family_name: 'Novák' }),
+      user: cognitoUserDataWithTierFactory({ given_name: 'Ján', family_name: 'Novák' }),
       data: { birthNumber: BIRTH_NUMBER, identityCard: IDENTITY_CARD_NUMBER, turnstileToken: '' },
     }
 
@@ -370,7 +379,11 @@ describe('VerificationSubservice', () => {
       verificationDataSubservice.checkAndCreateUserIfoAndBirthNumber.mockResolvedValue({
         success: true,
       })
-      verificationDataSubservice.findUserByEmailOrExternalId.mockResolvedValue(dbUser)
+      verificationDataSubservice.findUserByExternalId.mockResolvedValue(dbUser)
+      identityVerificationService.getIdentity.mockResolvedValue({
+        accountType: AccountType.PHYSICAL_ENTITY,
+        tier: CognitoUserAttributesTierEnum.QUEUE_IDENTITY_CARD,
+      })
     })
 
     it('should save the user and link the physical entity when matched in the RFO list', async () => {
@@ -429,6 +442,21 @@ describe('VerificationSubservice', () => {
         success: false,
         reason: VerificationErrorsEnum.BIRTHNUMBER_IFO_DUPLICITY,
       })
+      expect(physicalEntityService.linkToUserIdByBirthnumber).not.toHaveBeenCalled()
+    })
+
+    it('should not save the birth number of a user verified while the message waited', async () => {
+      magproxyService.rfoBirthNumberList.mockResolvedValue({ success: true, data: [matchingRfo] })
+      // E.g. by eID, with another birth number.
+      identityVerificationService.getIdentity.mockResolvedValue({
+        accountType: AccountType.PHYSICAL_ENTITY,
+        tier: CognitoUserAttributesTierEnum.EID,
+      })
+
+      const result = await service.verifyIdentityCard(request)
+
+      expect(result).toEqual({ success: false, reason: VerificationErrorsEnum.ALREADY_VERIFIED })
+      expect(verificationDataSubservice.checkAndCreateUserIfoAndBirthNumber).not.toHaveBeenCalled()
       expect(physicalEntityService.linkToUserIdByBirthnumber).not.toHaveBeenCalled()
     })
   })

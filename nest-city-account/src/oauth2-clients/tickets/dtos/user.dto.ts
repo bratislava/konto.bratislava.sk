@@ -1,7 +1,7 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 
 import { CognitoUserAttributesTierEnum } from '../../../generated/prisma/client'
-import { CognitoUserAccountTypesEnum } from '../../../utils/global-dtos/cognito.dto'
 
 export class TicketsUserDto {
   @ApiProperty({
@@ -24,11 +24,11 @@ export class TicketsUserDto {
 
   @ApiProperty({
     description: 'Account type',
-    enum: CognitoUserAccountTypesEnum,
+    enum: AccountType,
     enumName: 'CognitoUserAccountTypesEnum',
-    example: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+    example: AccountType.PHYSICAL_ENTITY,
   })
-  accountType!: CognitoUserAccountTypesEnum
+  accountType!: AccountType
 
   @ApiPropertyOptional({
     description: 'Name (usually company name for legal entities)',

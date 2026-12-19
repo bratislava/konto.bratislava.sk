@@ -89,7 +89,6 @@ export class UserDataSubservice {
       `Requested user does not exist. Creating the user as a fallback option. externalId: ${cognitoUserData.idUser}`,
       {
         accountType: cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-        tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
       }
     )
 
@@ -111,13 +110,9 @@ export class UserDataSubservice {
   async upsertUser(cognitoUserData: CognitoGetUserData, isAdminCall = false) {
     const userData = this.cognitoDataToDatabaseData(cognitoUserData)
 
-    let user = await this.prisma.user.findUnique({
-      where: { email: userData.email },
+    const user = await this.prisma.user.findUnique({
+      where: { externalId: userData.externalId },
     })
-    const foundByEmail = !!user
-    if (!foundByEmail) {
-      user = await this.getUserByExternalId(userData.externalId)
-    }
 
     if (!user) {
       return this.createUser(cognitoUserData)
@@ -134,22 +129,21 @@ export class UserDataSubservice {
         console: {
           userId: user.id,
           externalId: userData.externalId,
-          foundByEmail,
           markedDeceasedAt: user.markedDeceasedAt,
         },
       })
     }
 
     // user found, update data
-    if (!foundByEmail) {
+    if (user.email !== userData.email) {
       this.logger.log(`Email changed for user ${userData.externalId} (userId: ${user.id}).`)
     }
 
-    user = await this.prisma.user.update({
-      where: foundByEmail ? { email: userData.email } : { externalId: userData.externalId },
+    const updatedUser = await this.prisma.user.update({
+      where: { externalId: userData.externalId },
       data: userData,
     })
-    return this.postprocessUser(userData.externalId, user)
+    return this.postprocessUser(userData.externalId, updatedUser)
   }
 
   private async postprocessUser(externalId: string, user: User, setDefaultConsents = false) {
@@ -203,7 +197,6 @@ export class UserDataSubservice {
       `Requested legalPerson does not exist. Creating the legalPerson as a fallback option. externalId: ${cognitoLegalPersonData.idUser}`,
       {
         accountType: cognitoLegalPersonData[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-        tier: cognitoLegalPersonData[CognitoUserAttributesEnum.TIER],
       }
     )
 
@@ -228,13 +221,7 @@ export class UserDataSubservice {
       registeredAt: cognitoLegalPersonData.UserCreateDate,
     }
 
-    let legalPerson = await this.prisma.legalPerson.findUnique({
-      where: { email: legalPersonData.email },
-    })
-    const foundByEmail = !!legalPerson
-    if (!foundByEmail) {
-      legalPerson = await this.getLegalPersonByExternalId(legalPersonData.externalId)
-    }
+    const legalPerson = await this.getLegalPersonByExternalId(legalPersonData.externalId)
 
     if (!legalPerson) {
       return await this.createLegalPerson(cognitoLegalPersonData)
@@ -245,19 +232,17 @@ export class UserDataSubservice {
     // same as in getOrCreateUser
 
     // LegalPerson found, update data
-    if (!foundByEmail) {
+    if (legalPerson.email !== legalPersonData.email) {
       this.logger.log(
         `Email changed for legal person ${legalPersonData.externalId} (legalPersonId: ${legalPerson.id}).`
       )
     }
 
-    legalPerson = await this.prisma.legalPerson.update({
-      where: foundByEmail
-        ? { email: legalPersonData.email }
-        : { externalId: legalPersonData.externalId },
+    const updatedLegalPerson = await this.prisma.legalPerson.update({
+      where: { externalId: legalPersonData.externalId },
       data: legalPersonData,
     })
-    return this.postprocessLegalPerson(legalPersonData.externalId, legalPerson)
+    return this.postprocessLegalPerson(legalPersonData.externalId, updatedLegalPerson)
   }
 
   private async postprocessLegalPerson(
@@ -524,8 +509,8 @@ export class UserDataSubservice {
   // ===========================================================================
   // 8. Data removal / anonymization
   // ===========================================================================
-  async removeUserBirthNumber(externalId: string) {
-    const user = await this.prisma.user.update({
+  async removeUserBirthNumber(externalId: string, tx: Prisma.TransactionClient) {
+    const user = await tx.user.update({
       where: {
         externalId,
       },
@@ -537,8 +522,8 @@ export class UserDataSubservice {
     return user
   }
 
-  async removeLegalPersonBirthNumber(externalId: string) {
-    const user = await this.prisma.legalPerson.update({
+  async removeLegalPersonBirthNumber(externalId: string, tx: Prisma.TransactionClient) {
+    const user = await tx.legalPerson.update({
       where: {
         externalId,
       },
@@ -550,14 +535,17 @@ export class UserDataSubservice {
     return user
   }
 
-  private async removePhysicalEntityUserIdRelation(userId: string): Promise<void> {
-    const physicalEntity = await this.prisma.physicalEntity.findUnique({
+  private async removePhysicalEntityUserIdRelation(
+    userId: string,
+    tx: Prisma.TransactionClient
+  ): Promise<void> {
+    const physicalEntity = await tx.physicalEntity.findUnique({
       where: {
         userId,
       },
     })
     if (physicalEntity) {
-      await this.prisma.physicalEntity.update({
+      await tx.physicalEntity.update({
         where: {
           userId,
         },
@@ -568,10 +556,15 @@ export class UserDataSubservice {
     }
   }
 
-  async removeUserDataFromDatabase(externalId: string): Promise<User | null> {
-    const user = await this.getUserByExternalId(externalId)
+  async removeUserDataFromDatabase(
+    externalId: string,
+    tx: Prisma.TransactionClient
+  ): Promise<User | null> {
+    const user = await tx.user.findUnique({
+      where: { externalId, ...ACTIVE_USER_FILTER },
+    })
     if (user) {
-      await this.prisma.user.update({
+      await tx.user.update({
         where: {
           externalId,
         },
@@ -589,17 +582,22 @@ export class UserDataSubservice {
         },
       })
 
-      await this.removePhysicalEntityUserIdRelation(user.id)
+      await this.removePhysicalEntityUserIdRelation(user.id, tx)
     }
 
     return user
   }
 
-  async removeLegalPersonDataFromDatabase(externalId: string): Promise<void> {
-    const legalPerson = await this.getLegalPersonByExternalId(externalId)
+  async removeLegalPersonDataFromDatabase(
+    externalId: string,
+    tx: Prisma.TransactionClient
+  ): Promise<void> {
+    const legalPerson = await tx.legalPerson.findUnique({
+      where: { externalId },
+    })
 
     if (legalPerson) {
-      await this.prisma.legalPerson.update({
+      await tx.legalPerson.update({
         where: {
           externalId,
         },

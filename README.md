@@ -45,7 +45,7 @@ Each sub-project contains a README which should get you up and running. More doc
 
 📟 `/@konto-shared/forms` Forms definitions, components and utils shared by the frontend and backend
 
-📦 `/@konto-shared/utils` Utils shared by the services (env validation, secret comparison, birth numbers), imported per module, e.g. `@konto-shared/utils/env`
+📦 `/@konto-shared/utils` Utils shared by the services (env validation, secret comparison, birth numbers, identity verification tiers), imported per module, e.g. `@konto-shared/utils/env`
 
 🗄️ `/nest-city-account` Service which is handling user related logic for konto
 

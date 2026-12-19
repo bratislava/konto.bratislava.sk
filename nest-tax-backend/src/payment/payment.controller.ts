@@ -18,12 +18,10 @@ import {
   ApiTags,
 } from '@nestjs/swagger'
 import { AuthenticationGuard } from '@nestjs-cognito/auth'
-import { CognitoUserAttributesTierEnum } from 'openapi-clients/city-account'
 
 import { BratislavaUser } from '../auth/decorators/user-info.decorator'
-import { TiersGuard } from '../auth/guards/tiers.guard'
+import { VerifiedPhysicalPersonGuard } from '../auth/guards/verified-physical-person.guard'
 import { TaxType } from '../generated/prisma/client'
-import { Tiers } from '../utils/decorators/tier.decorator'
 import { BratislavaUserDto } from '../utils/global-dtos/city-account.dto'
 import {
   ResponseErrorDto,
@@ -66,9 +64,7 @@ export class PaymentController {
     type: ResponseInternalServerErrorDto,
   })
   @ApiBearerAuth()
-  @Tiers(CognitoUserAttributesTierEnum.IdentityCard)
-  @UseGuards(TiersGuard)
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Post('cardpay/full-payment/:year/:type/:order')
   async generateFullPaymentLink(
     @BratislavaUser() baUser: BratislavaUserDto,
@@ -110,9 +106,7 @@ export class PaymentController {
     type: ResponseInternalServerErrorDto,
   })
   @ApiBearerAuth()
-  @Tiers(CognitoUserAttributesTierEnum.IdentityCard)
-  @UseGuards(TiersGuard)
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Post('cardpay/installment-payment/:year/:type/:order')
   async generateInstallmentPaymentLink(
     @BratislavaUser() baUser: BratislavaUserDto,

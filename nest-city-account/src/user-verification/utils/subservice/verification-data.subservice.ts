@@ -19,44 +19,22 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
   ) {}
 
   @CatchDatabaseError()
-  async findUserByEmailOrExternalId(email: string, externalId: string): Promise<User | null> {
-    let user: User | null
-    user = await this.prisma.user.findUnique({
+  async findUserByExternalId(externalId: string): Promise<User | null> {
+    return this.prisma.user.findUnique({
       where: {
-        email,
+        externalId,
         ...ACTIVE_USER_FILTER,
       },
     })
-    if (!user) {
-      user = await this.prisma.user.findUnique({
-        where: {
-          externalId,
-          ...ACTIVE_USER_FILTER,
-        },
-      })
-    }
-    return user
   }
 
   @CatchDatabaseError()
-  async findLegalPersonByEmailOrExternalId(
-    email: string,
-    externalId: string
-  ): Promise<LegalPerson | null> {
-    let legalPerson: LegalPerson | null
-    legalPerson = await this.prisma.legalPerson.findUnique({
+  async findLegalPersonByExternalId(externalId: string): Promise<LegalPerson | null> {
+    return this.prisma.legalPerson.findUnique({
       where: {
-        email,
+        externalId,
       },
     })
-    if (!legalPerson) {
-      legalPerson = await this.prisma.legalPerson.findUnique({
-        where: {
-          externalId,
-        },
-      })
-    }
-    return legalPerson
   }
 
   @CatchDatabaseError()
@@ -71,7 +49,7 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
         birthNumber,
       },
     })
-    const user = await this.findUserByEmailOrExternalId(cognitoUser.email, cognitoUser.idUser)
+    const user = await this.findUserByExternalId(cognitoUser.idUser)
 
     // TODO this is a weird situation. We should look more into this.
     if (checkUser && user && checkUser.externalId !== cognitoUser.idUser) {
@@ -89,7 +67,6 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
             increment: 1,
           },
           birthnumberAlreadyExistsLast: birthNumber,
-          externalId: cognitoUser.idUser,
         },
       })
       return { success: false, reason: VerificationErrorsEnum.BIRTHNUMBER_IFO_DUPLICITY }
@@ -118,7 +95,6 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
           ifo,
           birthNumber,
           lastVerificationIdentityCard: new Date(),
-          externalId: cognitoUser.idUser,
           oldMagproxyDatabase: {
             increment: oldMagproxyDatabase,
           },
@@ -153,10 +129,7 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
         },
       },
     })
-    const legalPerson = await this.findLegalPersonByEmailOrExternalId(
-      cognitoUser.email,
-      cognitoUser.idUser
-    )
+    const legalPerson = await this.findLegalPersonByExternalId(cognitoUser.idUser)
 
     // TODO this is a weird situation. We should look more into this.
     if (checkUser && legalPerson && checkUser.externalId !== cognitoUser.idUser) {
@@ -170,7 +143,6 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
             increment: 1,
           },
           birthnumberIcoAlreadyExistsLast: `${birthNumber}-${ico}`,
-          externalId: cognitoUser.idUser,
         },
       })
       return {
@@ -202,7 +174,6 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
           id: legalPerson.id,
         },
         data: {
-          externalId: cognitoUser.idUser,
           ico,
           birthNumber,
           lastVerificationAttempt: new Date(),
@@ -225,7 +196,7 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
 
   @CatchDatabaseError()
   async requeuedInVerificationIncrement(cognitoUser: CognitoGetUserData) {
-    const user = await this.findUserByEmailOrExternalId(cognitoUser.email, cognitoUser.idUser)
+    const user = await this.findUserByExternalId(cognitoUser.idUser)
     if (user) {
       return await this.prisma.user.update({
         where: {
@@ -250,7 +221,7 @@ export class VerificationDataSubservice implements HasErrorFactoryService {
 
   @CatchDatabaseError()
   async createVerificationUserInQueue(cognitoUser: CognitoGetUserData) {
-    const user = await this.findUserByEmailOrExternalId(cognitoUser.email, cognitoUser.idUser)
+    const user = await this.findUserByExternalId(cognitoUser.idUser)
     if (user) {
       return await this.prisma.user.update({
         where: {

@@ -1,6 +1,5 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
-
-import { CognitoUserAccountTypesEnum } from '../../../utils/global-dtos/cognito.dto'
 
 export class DpbUserDto {
   @ApiProperty({
@@ -23,11 +22,11 @@ export class DpbUserDto {
 
   @ApiProperty({
     description: 'Account type',
-    enum: CognitoUserAccountTypesEnum,
+    enum: AccountType,
     enumName: 'CognitoUserAccountTypesEnum',
-    example: CognitoUserAccountTypesEnum.PHYSICAL_ENTITY,
+    example: AccountType.PHYSICAL_ENTITY,
   })
-  account_type!: CognitoUserAccountTypesEnum
+  account_type!: AccountType
 
   @ApiPropertyOptional({
     description: 'Name (usually company name for legal entities)',

@@ -2,7 +2,6 @@ import * as z from 'zod'
 
 import { BloomreachCommandName, ConsentEnum } from '../generated/prisma/enums'
 import { UserOfficialCorrespondenceChannelEnum } from '../user/dtos/gdpr.user.dto'
-import { CognitoUserAccountTypesEnum } from '../utils/global-dtos/cognito.dto'
 
 /** A single consent state Bloomreach consent events are built from. */
 export interface Consent {
@@ -45,7 +44,7 @@ export interface BloomreachCustomerProperties {
   first_name?: string
   last_name?: string
   name?: string
-  person_type?: CognitoUserAccountTypesEnum | string
+  person_type?: string
   registration_date?: string
   email?: string
   phone?: string

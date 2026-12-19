@@ -1,6 +1,9 @@
 import { LineLoggerService } from '@bratislava/log-nest'
+import { AccountType, hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
+import { CognitoUserAttributesTierEnum } from '../../../generated/prisma/enums'
+import { IdentityVerificationService } from '../../../identity-verification/identity-verification.service'
 import { MagproxyErrorsEnum } from '../../../magproxy/magproxy.errors.enum'
 import { MagproxyService } from '../../../magproxy/magproxy.service'
 import { PhysicalEntityService } from '../../../physical-entity/physical-entity.service'
@@ -8,7 +11,7 @@ import { RfoIdentityListElement } from '../../../rfo-by-birthnumber/dtos/rfoSche
 import { isValidBirthNumber } from '../../../utils/birthNumbers'
 import {
   CognitoGetUserData,
-  CognitoUserAttributesEnum,
+  CognitoGetUserDataWithTier,
 } from '../../../utils/global-dtos/cognito.dto'
 import { IdentityCardVerificationRequest } from '../../dtos/identity-card-verification-queue.dto'
 import { RequestBodyVerifyIdentityCardDto } from '../../dtos/requests.verification.dto'
@@ -22,6 +25,7 @@ export class VerificationSubservice {
     private magproxyService: MagproxyService,
     private verificationDataSubservice: VerificationDataSubservice,
     private physicalEntityService: PhysicalEntityService,
+    private identityVerificationService: IdentityVerificationService,
     private readonly logger: LineLoggerService
   ) {}
 
@@ -185,7 +189,7 @@ export class VerificationSubservice {
   private findMatchingRfoEntry(
     rfoEntries: RfoIdentityListElement[],
     identityCard: string,
-    user: CognitoGetUserData
+    user: CognitoGetUserDataWithTier
   ): { firstMatchingRfo: RfoIdentityListElement | null; birthNumberNotExistCounter: number } {
     let birthNumberNotExistCounter = 0
 
@@ -209,7 +213,7 @@ export class VerificationSubservice {
           hasFamilyName: !!user.family_name,
           source: 'RFO_LIST',
           rfoEntryCount: rfoEntries.length,
-          tier: user[CognitoUserAttributesEnum.TIER],
+          tier: user.tier,
         })
         continue
       }
@@ -233,7 +237,7 @@ export class VerificationSubservice {
   }
 
   private async verifyIdentityCardViaDcom(
-    user: CognitoGetUserData,
+    user: CognitoGetUserDataWithTier,
     data: RequestBodyVerifyIdentityCardDto
   ): Promise<VerificationReturnType> {
     const rfoDataDcom = await this.magproxyService.rfoBirthNumberDcom(data.birthNumber)
@@ -258,7 +262,7 @@ export class VerificationSubservice {
         hasGivenName: !!user.given_name,
         hasFamilyName: !!user.family_name,
         source: 'DCOM',
-        tier: user[CognitoUserAttributesEnum.TIER],
+        tier: user.tier,
       })
       return { success: false, reason: VerificationErrorsEnum.NAMES_NOT_MATCHING }
     }
@@ -273,6 +277,14 @@ export class VerificationSubservice {
     birthNumber: string,
     oldMagproxyDatabase: number
   ): Promise<VerificationReturnType> {
+    const { tier } = await this.identityVerificationService.getIdentity(
+      user.idUser,
+      AccountType.PHYSICAL_ENTITY
+    )
+    if (hasMinimumTier(tier, CognitoUserAttributesTierEnum.IDENTITY_CARD)) {
+      return { success: false, reason: VerificationErrorsEnum.ALREADY_VERIFIED }
+    }
+
     const databaseResult =
       await this.verificationDataSubservice.checkAndCreateUserIfoAndBirthNumber(
         user,
@@ -284,10 +296,7 @@ export class VerificationSubservice {
       return databaseResult
     }
 
-    const dbUser = await this.verificationDataSubservice.findUserByEmailOrExternalId(
-      user.email,
-      user.idUser
-    )
+    const dbUser = await this.verificationDataSubservice.findUserByExternalId(user.idUser)
     if (dbUser !== null) {
       await this.physicalEntityService.linkToUserIdByBirthnumber(dbUser.id, birthNumber)
     }

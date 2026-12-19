@@ -2,7 +2,6 @@ import { Global, Module } from '@nestjs/common'
 
 import ClientsModule from '../../clients/clients.module'
 import { CityAccountSubservice } from './cityaccount.subservice'
-import { CognitoSubservice } from './cognito.subservice'
 import DatabaseSubservice from './database.subservice'
 
 /**
@@ -16,7 +15,7 @@ import DatabaseSubservice from './database.subservice'
  * - Do NOT import feature modules to avoid circular dependencies
  *
  * ## What can be provided:
- * - Subservices: Reusable business logic services (e.g., CityAccountSubservice, CognitoSubservice)
+ * - Subservices: Reusable business logic services (e.g., CityAccountSubservice)
  * - Guards: Global guards
  * - Utilities: Cross-cutting concerns that don't belong to a specific feature
  *
@@ -32,7 +31,7 @@ import DatabaseSubservice from './database.subservice'
 @Global()
 @Module({
   imports: [ClientsModule], // Only leaf modules can be imported here.
-  providers: [CityAccountSubservice, CognitoSubservice, DatabaseSubservice],
-  exports: [CityAccountSubservice, CognitoSubservice, DatabaseSubservice],
+  providers: [CityAccountSubservice, DatabaseSubservice],
+  exports: [CityAccountSubservice, DatabaseSubservice],
 })
 export class SharedModule {}

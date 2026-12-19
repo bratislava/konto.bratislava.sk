@@ -29,7 +29,6 @@
     "vulnerabilities": "pnpm audit --audit-level=high --registry=https://registry.npmjs.org"
   },
   "dependencies": {
-    "@aws-sdk/client-cognito-identity-provider": "3.1159.0",
     "@bratislava/log-nest": "catalog:",
     "@konto-shared/utils": "workspace:*",
     "@nestjs-cognito/auth": "4.1.0",

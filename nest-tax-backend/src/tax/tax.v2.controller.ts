@@ -16,12 +16,10 @@ import {
   getSchemaPath,
 } from '@nestjs/swagger'
 import { AuthenticationGuard } from '@nestjs-cognito/auth'
-import { CognitoUserAttributesTierEnum } from 'openapi-clients/city-account'
 
 import { BratislavaUser } from '../auth/decorators/user-info.decorator'
-import { TiersGuard } from '../auth/guards/tiers.guard'
+import { VerifiedPhysicalPersonGuard } from '../auth/guards/verified-physical-person.guard'
 import { TaxType } from '../generated/prisma/client'
-import { Tiers } from '../utils/decorators/tier.decorator'
 import { BratislavaUserDto } from '../utils/global-dtos/city-account.dto'
 import {
   ResponseErrorDto,
@@ -75,9 +73,7 @@ export class TaxControllerV2 {
     description: 'Internal server error',
     type: ResponseInternalServerErrorDto,
   })
-  @Tiers(CognitoUserAttributesTierEnum.IdentityCard)
-  @UseGuards(TiersGuard)
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Get('get-tax-detail-by-year-and-type')
   async getTaxDetailByYear(
     @BratislavaUser() baUser: BratislavaUserDto,
@@ -110,9 +106,7 @@ export class TaxControllerV2 {
     description: 'Internal server error',
     type: ResponseInternalServerErrorDto,
   })
-  @Tiers(CognitoUserAttributesTierEnum.IdentityCard)
-  @UseGuards(TiersGuard)
-  @UseGuards(AuthenticationGuard)
+  @UseGuards(AuthenticationGuard, VerifiedPhysicalPersonGuard)
   @Get('taxes')
   async getTaxesList(
     @BratislavaUser() baUser: BratislavaUserDto,

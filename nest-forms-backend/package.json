@@ -93,7 +93,7 @@
     "@nestjs/schematics": "catalog:",
     "@nestjs/testing": "catalog:",
     "@ngneat/falso": "8.0.2",
-    "@testcontainers/postgresql": "12.2.1",
+    "@testcontainers/postgresql": "12.2.3",
     "@tsconfig/node26": "catalog:",
     "@types/express": "5.0.6",
     "@types/json-schema": "7.0.15",

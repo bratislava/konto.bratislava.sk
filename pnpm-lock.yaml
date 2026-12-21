@@ -745,8 +745,8 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       dotenv:
-        specifier: 18.0.9
-        version: 18.0.9
+        specifier: 18.0.10
+        version: 18.0.10
       eslint:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)

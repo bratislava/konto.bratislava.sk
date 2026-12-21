@@ -12,7 +12,7 @@ export const useJsonParseMemo = <T>(stringToParse: string | undefined | null) =>
 
       return JSON.parse(stringToParse) as T
     } catch (error) {
-      logger.error('Error parsing JSON: ', stringToParse, error)
+      logger.error({ err: error, stringToParse }, 'Error parsing JSON: ')
     }
 
     return null

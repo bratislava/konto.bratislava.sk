@@ -104,8 +104,8 @@ const EmailChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
       )
     } catch (error) {
       logger.error(
+        { err: error },
         `[AUTH] Failed to resend email verification code for email ${userAttributes?.email}`,
-        error,
       )
       if (isError(error)) {
         handleErrorChange(error)
@@ -135,8 +135,8 @@ const EmailChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
       setEmailChangeStatus(EmailChangeStatus.EMAIL_VERIFICATION_SUCCESS)
     } catch (error) {
       logger.error(
+        { err: error },
         `[AUTH] Failed to verify new email ${lastEmail} for email ${userAttributes?.email}`,
-        error,
       )
       if (isError(error)) {
         handleErrorChange(error)
@@ -182,8 +182,8 @@ const EmailChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
       }
     } catch (error) {
       logger.error(
+        { err: error },
         `[AUTH] Failed to change email to ${newEmail} for email ${userAttributes?.email}`,
-        error,
       )
       if (isError(error)) {
         handleErrorChange(error)
@@ -194,7 +194,9 @@ const EmailChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
   }
 
   const onConfirm = async () => {
-    await router.push(ROUTES.HOME).catch((error_) => logger.error('Failed redirect', error_))
+    await router
+      .push(ROUTES.HOME)
+      .catch((error_) => logger.error({ err: error_ }, 'Failed redirect'))
   }
 
   return (

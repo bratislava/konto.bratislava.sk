@@ -158,7 +158,7 @@ const RegisterPage = ({ general, clientInfo }: AuthPageCommonProps) => {
         )
       }
     } catch (error) {
-      logger.error(`[AUTH] Failed to complete auto sign in for email ${lastEmail}`, error)
+      logger.error({ err: error }, `[AUTH] Failed to complete auto sign in for email ${lastEmail}`)
       if (isError(error)) {
         handleErrorChange(error)
       } else {
@@ -205,7 +205,7 @@ const RegisterPage = ({ general, clientInfo }: AuthPageCommonProps) => {
         throw new Error(`Unknown "nextStep" after trying to sign up: ${JSON.stringify(nextStep)}`)
       }
     } catch (error) {
-      logger.error(`[AUTH] Failed to sign up for email ${email}`, error)
+      logger.error({ err: error }, `[AUTH] Failed to sign up for email ${email}`)
       if (isError(error)) {
         handleErrorChange(error)
       } else {
@@ -221,7 +221,10 @@ const RegisterPage = ({ general, clientInfo }: AuthPageCommonProps) => {
       await resendSignUpCode({ username: lastEmail })
       logger.info(`[AUTH] Successfully resent verification code for email ${lastEmail}`)
     } catch (error) {
-      logger.error(`[AUTH] Failed to resend verification code for email ${lastEmail}`, error)
+      logger.error(
+        { err: error },
+        `[AUTH] Failed to resend verification code for email ${lastEmail}`,
+      )
 
       if (isSpecialAlreadyConfirmedError(error)) {
         logger.info(
@@ -265,7 +268,7 @@ const RegisterPage = ({ general, clientInfo }: AuthPageCommonProps) => {
         )
       }
     } catch (error) {
-      logger.error(`[AUTH] Failed to verify email for email ${lastEmail}`, error)
+      logger.error({ err: error }, `[AUTH] Failed to verify email for email ${lastEmail}`)
 
       if (isSpecialAlreadyConfirmedError(error)) {
         logger.info(

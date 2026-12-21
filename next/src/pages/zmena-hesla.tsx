@@ -66,7 +66,9 @@ const PasswordChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
   }
 
   const onConfirm = async () => {
-    await router.push(ROUTES.HOME).catch((error_) => logger.error('Failed redirect', error_))
+    await router
+      .push(ROUTES.HOME)
+      .catch((error_) => logger.error({ err: error_ }, 'Failed redirect'))
   }
 
   const changePassword = async (oldPassword: string, newPassword: string) => {
@@ -80,7 +82,10 @@ const PasswordChangePage = ({ general, clientInfo }: AuthPageCommonProps) => {
       logger.info(`[AUTH] Successfully changed password for email ${userAttributes?.email}`)
       setPasswordChangeStatus(PasswordChangeStatus.NEW_PASSWORD_SUCCESS)
     } catch (error) {
-      logger.error(`[AUTH] Failed to change password for email ${userAttributes?.email}`, error)
+      logger.error(
+        { err: error },
+        `[AUTH] Failed to change password for email ${userAttributes?.email}`,
+      )
       if (isError(error)) {
         handleErrorChange(error)
       } else {

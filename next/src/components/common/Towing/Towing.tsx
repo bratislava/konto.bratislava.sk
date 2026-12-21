@@ -77,8 +77,8 @@ const Towing = ({ title, text }: TowingSectionProps) => {
     onError: (error) => {
       if (!isAxiosError(error) || error.response?.status !== 404) {
         logger.error(
+          { errorMessage: isAxiosError(error) ? error.response?.data.message : error.message },
           'Error fetching towing:',
-          isAxiosError(error) ? error.response?.data.message : error.message,
         )
       }
     },
@@ -134,7 +134,7 @@ const Towing = ({ title, text }: TowingSectionProps) => {
                   onChange(token)
                 }}
                 onError={(error) => {
-                  logger.error('Turnstile error:', error)
+                  logger.error({ err: error }, 'Turnstile error:')
                   setCaptchaWarning('show')
 
                   return onChange(null)

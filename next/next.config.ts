@@ -9,6 +9,11 @@ const bundleAnalyzer = withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 })
 
+const strapiMinioUrl = process.env.NEXT_PUBLIC_STRAPI_MINIO_URL
+if (!strapiMinioUrl) {
+  throw new Error('Missing environment variable: NEXT_PUBLIC_STRAPI_MINIO_URL')
+}
+
 /**
  * Copies the iframe-resizer child script into `public/scripts` and returns its public path.
  *
@@ -54,7 +59,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: `${process.env.MINIO_BUCKET}.s3.bratislava.sk`,
+        hostname: new URL(strapiMinioUrl).hostname,
       },
     ],
   },

@@ -77,6 +77,10 @@ export const environment = {
     'NEXT_PUBLIC_CITY_ACCOUNT_STRAPI_URL',
     process.env.NEXT_PUBLIC_CITY_ACCOUNT_STRAPI_URL,
   ),
+  strapiMinioUrl: assertEnv(
+    'NEXT_PUBLIC_STRAPI_MINIO_URL',
+    process.env.NEXT_PUBLIC_STRAPI_MINIO_URL,
+  ),
   cloudflareTurnstileSiteKey: assertEnv(
     'NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY',
     process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY,

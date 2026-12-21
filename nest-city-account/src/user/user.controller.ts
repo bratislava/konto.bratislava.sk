@@ -3,6 +3,7 @@ import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common'
 import {
   ApiBearerAuth,
+  ApiExcludeEndpoint,
   ApiExtraModels,
   ApiOkResponse,
   ApiOperation,
@@ -19,15 +20,8 @@ import {
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { ResponseInternalServerErrorDto } from '../utils/guards/dtos/error.dto'
-import {
-  ResponseLegalPersonDataDto,
-  ResponseLegalPersonDataSimpleDto,
-} from './dtos/gdpr.legalperson.dto'
-import {
-  ChangeEmailRequestDto,
-  ResponseUserDataBasicDto,
-  ResponseUserDataDto,
-} from './dtos/gdpr.user.dto'
+import { ResponseLegalPersonDataDto } from './dtos/gdpr.legalperson.dto'
+import { ResponseUserDataDto } from './dtos/gdpr.user.dto'
 import {
   SetDeliveryMethodPreferenceDto,
   UpdateGdprConsentRequestDto,
@@ -36,12 +30,7 @@ import {
 import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
 import { UserService } from './user.service'
 
-@ApiExtraModels(
-  ResponseUserDataDto,
-  ResponseLegalPersonDataDto,
-  ResponseUserDataBasicDto,
-  ResponseLegalPersonDataSimpleDto
-)
+@ApiExtraModels(ResponseUserDataDto, ResponseLegalPersonDataDto)
 @ApiTags('Users manipulation')
 @ApiBearerAuth()
 @Controller('user')
@@ -89,6 +78,29 @@ export class UserController {
   @UseGuards(CognitoGuard)
   @Post('upsert')
   async upsertUser(
+    @User() user: CognitoGetUserDataWithTier
+  ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
+    return this.userService.upsertUserOrLegalPerson(user)
+  }
+
+  /**
+   * TODO(#1802 rollout): Remove once next calls `/user/upsert` after an email change on prod. Until
+   * then, the old next calls this after the change is confirmed; its body is ignored.
+   */
+  @ApiExcludeEndpoint()
+  @HttpCode(200)
+  @ApiResponse({
+    status: 200,
+    schema: {
+      oneOf: [
+        { $ref: getSchemaPath(ResponseUserDataDto) },
+        { $ref: getSchemaPath(ResponseLegalPersonDataDto) },
+      ],
+    },
+  })
+  @UseGuards(CognitoGuard)
+  @Post('change-email')
+  async changeEmail(
     @User() user: CognitoGetUserDataWithTier
   ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
     return this.userService.upsertUserOrLegalPerson(user)
@@ -178,53 +190,6 @@ export class UserController {
           },
         })
     }
-  }
-
-  @HttpCode(200)
-  @ApiOperation({
-    summary: 'Change email of cognito user in database',
-    description: 'Change email saved in database for a given cognito user.',
-  })
-  @ApiResponse({
-    status: 200,
-    description: 'Return info of a given user or a legal person.',
-    schema: {
-      oneOf: [
-        { $ref: getSchemaPath(ResponseUserDataBasicDto) },
-        { $ref: getSchemaPath(ResponseLegalPersonDataSimpleDto) },
-      ],
-    },
-  })
-  @UseGuards(CognitoGuard)
-  @Post('change-email')
-  async changeEmail(
-    @User() user: CognitoGetUserDataWithTier,
-    @Body() body: ChangeEmailRequestDto
-  ): Promise<ResponseUserDataBasicDto | ResponseLegalPersonDataSimpleDto> {
-    const accountType = user[CognitoUserAttributesEnum.ACCOUNT_TYPE]
-    let result: ResponseUserDataBasicDto | ResponseLegalPersonDataSimpleDto
-    switch (accountType) {
-      case AccountType.PHYSICAL_ENTITY:
-        result = await this.userService.changeUserEmail(user.sub, body.newEmail)
-        break
-      case AccountType.LEGAL_ENTITY:
-      case AccountType.SELF_EMPLOYED_ENTITY:
-        result = await this.userService.changeLegalPersonEmail(user.sub, body.newEmail)
-        break
-      default:
-        throw this.errorFactoryService.UnprocessableEntityException({
-          errorEnum: UserErrorsEnum.COGNITO_TYPE_ERROR,
-          message: UserErrorsResponseEnum.COGNITO_TYPE_ERROR,
-          console: {
-            userSub: user.sub,
-            accountType,
-            tier: user.tier,
-          },
-        })
-    }
-
-    await this.bloomreachOutboxService.trackCustomer(user.idUser)
-    return result
   }
 
   @HttpCode(204)

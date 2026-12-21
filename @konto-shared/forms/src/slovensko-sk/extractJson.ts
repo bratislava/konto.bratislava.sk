@@ -96,7 +96,9 @@ export async function extractJsonFromSlovenskoSkXml(
 ) {
   let parsedXml: any
   try {
-    parsedXml = await parser.parseStringPromise(xmlString)
+    // An uploaded file can have whitespace before the XML declaration, which sax (the parser behind
+    // xml2js) rejects since 2.0. `trimStart` also removes a BOM.
+    parsedXml = await parser.parseStringPromise(xmlString.trimStart())
   } catch {
     throw new ExtractJsonFromSlovenskoSkXmlError(ExtractJsonFromSlovenskoSkXmlErrorType.InvalidXml)
   }

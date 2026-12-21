@@ -1251,8 +1251,8 @@ importers:
         specifier: 4.18.1
         version: 4.18.1
       mssql:
-        specifier: 12.7.13
-        version: 12.7.13(supports-color@11.0.0)
+        specifier: 12.8.9
+        version: 12.8.9(supports-color@11.0.0)
       nodemailer:
         specifier: 10.3.0
         version: 10.3.0
@@ -1306,8 +1306,8 @@ importers:
         specifier: 4.17.28
         version: 4.17.28
       '@types/mssql':
-        specifier: 12.3.0
-        version: 12.3.0(supports-color@11.0.0)
+        specifier: 12.3.2
+        version: 12.3.2(supports-color@11.0.0)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -9067,6 +9067,9 @@ packages:
   '@types/mssql@12.3.0':
     resolution: {integrity: sha512-+jy+AJtfuTDI5+nhh0hDNcir1p8P+pf+qsHXpUpYvg7EikxUUePBe+a+Kr6j/Xs89o4EbHlVzrh0HOxbqWM31Q==}
 
+  '@types/mssql@12.3.2':
+    resolution: {integrity: sha512-p3t4s6jfQETfbDMxOI3If81MefZ5njRiLV+Q7ikZ+iw/u6skoNQH2TNYnnXnHd40/cs/fToS0bnRPY+Rxg332A==}
+
   '@types/multer@2.3.0':
     resolution: {integrity: sha512-i7STIm9V4K2MPH4ZYMtrZAwNxs3kglk2LgleaTuB9pUXgADBcQYQuYMd7+6xgTIxfoggIkFA/DkkvycdZpIARA==}
 
@@ -14261,6 +14264,11 @@ packages:
 
   mssql@12.7.13:
     resolution: {integrity: sha512-RwNhOEU1A7vCbKmkZapbfLk31fKFByrEnK2eDPIw/rlloLUxNhuCcWj4CmXvyHiyjIjI0TMZWid20PAGoRX4xA==}
+    engines: {node: '>=18.19.0'}
+    hasBin: true
+
+  mssql@12.8.9:
+    resolution: {integrity: sha512-2IKRzyJ5qxGJWiKuEHnIdqhcaJYe5gzWXKjHowIa9sw5eEhIz9nMwoxV7Sxg0f2WYpq0gBY/EJGuRxCO49KIsA==}
     engines: {node: '>=18.19.0'}
     hasBin: true
 
@@ -26702,6 +26710,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@types/mssql@12.3.2(supports-color@11.0.0)':
+    dependencies:
+      '@types/node': 26.6.12
+      tarn: 3.1.2
+      tedious: 20.6.0(supports-color@11.0.0)
+    transitivePeerDependencies:
+      - supports-color
+
   '@types/multer@2.3.0':
     dependencies:
       '@types/express': 5.0.6
@@ -32878,6 +32894,16 @@ snapshots:
       msgpackr-extract: 3.0.7
 
   mssql@12.7.13(supports-color@11.0.0):
+    dependencies:
+      '@tediousjs/connection-string': 1.1.3
+      commander: 11.1.0
+      debug: 4.4.3(supports-color@11.0.0)
+      tarn: 3.1.2
+      tedious: 20.6.0(supports-color@11.0.0)
+    transitivePeerDependencies:
+      - supports-color
+
+  mssql@12.8.9(supports-color@11.0.0):
     dependencies:
       '@tediousjs/connection-string': 1.1.3
       commander: 11.1.0

@@ -1152,8 +1152,8 @@ importers:
         specifier: 9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@11.0.0)
       nock:
-        specifier: 15.0.5
-        version: 15.0.5(supports-color@11.0.0)
+        specifier: 15.0.7
+        version: 15.0.7(supports-color@11.0.0)
       prettier:
         specifier: 3.9.10
         version: 3.9.10
@@ -5322,8 +5322,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@mswjs/interceptors@0.44.0':
-    resolution: {integrity: sha512-IYHevRStF4ijM20GI9c9Ndhw483NSAjCydQhUr4/zIB0BNLsTVw3vFAxTo6TlvX4QnV60wEHttUa9539TTAq+A==}
+  '@mswjs/interceptors@0.45.16':
+    resolution: {integrity: sha512-OHIAaRTqvQcYe1NUvVS18qJh77oDeuXxylu+2ND65KinKxn4sPdYkKKjs/6XCj3Y03/mVnCzMJLQ2koQw0M3mQ==}
     engines: {node: '>=22'}
 
   '@mux/mux-player-react@3.1.0':
@@ -14412,8 +14412,8 @@ packages:
   no-case@3.0.4:
     resolution: {integrity: sha512-fgAN3jGAh+RoxUGZHTSOLJIqUc2wmoBwGR4tbpNAKmmovFoWq0OdRkb0VkldReO2a2iBT/OEulG9XSUc10r3zg==}
 
-  nock@15.0.5:
-    resolution: {integrity: sha512-nVeuZGS2we1PyvqbW082Qj0EB4bd//6pZk/zOPDlaTPU72qcWrqfHg3kx9JcBcH1fJxwJHjmsfuQ4mss42su4w==}
+  nock@15.0.7:
+    resolution: {integrity: sha512-BH7UHCRo/zHX0PT0oyz6RH0KZwkYo6TiSF5eJ3gg8lrvtSW6aKiNAXTmWUbHxmjMfvvrTT0ygl7/WM15XoAthg==}
     engines: {node: '>=22.20.0'}
 
   node-abort-controller@3.1.1:
@@ -22210,7 +22210,7 @@ snapshots:
   '@msgpackr-extract/msgpackr-extract-win32-x64@3.0.7':
     optional: true
 
-  '@mswjs/interceptors@0.44.0(supports-color@11.0.0)':
+  '@mswjs/interceptors@0.45.16(supports-color@11.0.0)':
     dependencies:
       '@open-draft/until': 3.0.1
       '@types/debug': 4.1.13
@@ -33025,9 +33025,9 @@ snapshots:
       lower-case: 2.0.2
       tslib: 2.9.1
 
-  nock@15.0.5(supports-color@11.0.0):
+  nock@15.0.7(supports-color@11.0.0):
     dependencies:
-      '@mswjs/interceptors': 0.44.0(supports-color@11.0.0)
+      '@mswjs/interceptors': 0.45.16(supports-color@11.0.0)
     transitivePeerDependencies:
       - supports-color
 

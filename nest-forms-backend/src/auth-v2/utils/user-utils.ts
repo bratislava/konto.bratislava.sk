@@ -1,4 +1,8 @@
 import {
+  hasMinimumTier,
+  Identity,
+} from '@konto-shared/utils/identity-verification'
+import {
   CognitoUserAccountTypesEnum,
   CognitoUserAttributesTierEnum,
 } from 'openapi-clients/city-account'
@@ -6,21 +10,27 @@ import {
 import { FormOwnerType } from '../../generated/prisma/client'
 import { AuthUser, isAuthUser, User } from '../types/user'
 
-const tierVerifiedMap = {
-  [CognitoUserAttributesTierEnum.Eid]: true,
-  [CognitoUserAttributesTierEnum.IdentityCard]: true,
-  [CognitoUserAttributesTierEnum.NotVerifiedIdentityCard]: false,
-  [CognitoUserAttributesTierEnum.QueueIdentityCard]: false,
-  [CognitoUserAttributesTierEnum.New]: false,
-} satisfies Record<CognitoUserAttributesTierEnum, boolean>
+/**
+ * TODO(#1802 rollout): Return `user.cityAccountUser` directly once city-account returns `tier` and
+ * `accountType`. Until then, fall back to Cognito.
+ */
+function identityOf(user: AuthUser) {
+  const { tier, accountType } = user.cityAccountUser as Partial<Identity>
+  if (tier != null && accountType != null) {
+    return { tier, accountType }
+  }
+  const { userAttributes } = user.cognitoUser
+  return {
+    tier: userAttributes['custom:tier'],
+    accountType: userAttributes['custom:account_type'],
+  }
+}
 
 export function isUserVerified(user: AuthUser) {
-  const tier = user.cognitoUser.userAttributes['custom:tier']
-  if (!tier) {
-    return false
-  }
-
-  return tierVerifiedMap[tier]
+  return hasMinimumTier(
+    identityOf(user).tier,
+    CognitoUserAttributesTierEnum.IdentityCard,
+  )
 }
 
 const userFormOwnerTypeMap = {
@@ -34,8 +44,7 @@ export function userToFormOwnerType(user: User) {
     return null
   }
 
-  const accountType = user.cognitoUser.userAttributes['custom:account_type']
-  return userFormOwnerTypeMap[accountType]
+  return userFormOwnerTypeMap[identityOf(user).accountType]
 }
 
 export function getUserIco(user: User) {

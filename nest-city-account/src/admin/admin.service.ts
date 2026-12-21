@@ -92,7 +92,6 @@ export class AdminService {
             {
               userSub: user.sub,
               accountType: user[CognitoUserAttributesEnum.ACCOUNT_TYPE],
-              tier: user[CognitoUserAttributesEnum.TIER],
             },
             error
           )

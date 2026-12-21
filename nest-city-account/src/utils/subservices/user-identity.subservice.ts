@@ -1,9 +1,9 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { DeliveryMethodEnum, Prisma } from '../../generated/prisma/client'
 import { ACTIVE_USER_FILTER, PrismaService } from '../../prisma/prisma.service'
 import { UserOfficialCorrespondenceChannelEnum } from '../../user/dtos/gdpr.user.dto'
-import { CognitoUserAccountTypesEnum } from '../global-dtos/cognito.dto'
 
 @Injectable()
 export class UserIdentitySubservice {
@@ -44,10 +44,10 @@ export class UserIdentitySubservice {
 
   async getVerifiedIdentifiers(
     externalId: string,
-    accountType: CognitoUserAccountTypesEnum
+    accountType: AccountType
   ): Promise<{ birthNumber?: string; ico?: string }> {
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         const user = await this.prisma.user.findUnique({
           where: {
             externalId,
@@ -61,8 +61,8 @@ export class UserIdentitySubservice {
         return { birthNumber: user?.birthNumber ?? undefined }
       }
 
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY: {
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY: {
         const legalPerson = await this.prisma.legalPerson.findUnique({
           where: {
             externalId,

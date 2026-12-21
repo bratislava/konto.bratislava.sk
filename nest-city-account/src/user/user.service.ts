@@ -1,5 +1,6 @@
 // TODO - communication state to LEGAL_ENTITY
 import { ErrorFactoryService, LineLoggerService } from '@bratislava/log-nest'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Injectable } from '@nestjs/common'
 
 import { AdminErrorsEnum, AdminErrorsResponseEnum } from '../admin/admin.errors.enum'
@@ -16,6 +17,8 @@ import {
   LoginClientEnum,
   User,
 } from '../generated/prisma/client'
+import { IdentityVerificationService } from '../identity-verification/identity-verification.service'
+import { IdentityVerificationRevokeReasonEnum } from '../identity-verification/identity-verification.types'
 import {
   GetNewVerifiedUsersBirthNumbersResponseDto,
   ResponseUserByBirthNumberDto,
@@ -26,7 +29,7 @@ import { ACTIVE_USER_FILTER, PrismaService } from '../prisma/prisma.service'
 import { getTaxDeadlineDate } from '../utils/constants/tax-deadline'
 import {
   CognitoGetUserData,
-  CognitoUserAccountTypesEnum,
+  CognitoGetUserDataWithTier,
   CognitoUserAttributesEnum,
 } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
@@ -45,7 +48,6 @@ import {
   MarkDeceasedAccountResponseDto,
 } from './dtos/user-modification-response.dto'
 import { UserErrorsEnum, UserErrorsResponseEnum } from './user.error.enum'
-import { UserTierService } from './user-tier.service'
 import { UserDataSubservice } from './utils/subservice/user-data.subservice'
 
 const USER_REQUEST_LIMIT = 100
@@ -58,7 +60,7 @@ export class UserService {
     private errorFactoryService: ErrorFactoryService,
     private bloomreachOutboxService: BloomreachOutboxService,
     private cognitoSubservice: CognitoSubservice,
-    private userTierService: UserTierService,
+    private identityVerificationService: IdentityVerificationService,
     private norisDeliveryMethodService: NorisDeliveryMethodService,
     private readonly logger: LineLoggerService
   ) {}
@@ -90,7 +92,8 @@ export class UserService {
   }
 
   private async convertUserToResponseUserData(
-    user: Omit<User, 'ifo'>
+    user: Omit<User, 'ifo'>,
+    tier: CognitoUserAttributesTierEnum
   ): Promise<ResponseUserDataDto> {
     const officialCorrespondenceChannel = await this.userDataSubservice.getActiveDeliveryMethod(
       user.id
@@ -100,6 +103,8 @@ export class UserService {
     const consents = await this.userDataSubservice.getUserConsents(user.id)
     return {
       ...user,
+      accountType: AccountType.PHYSICAL_ENTITY,
+      tier,
       officialCorrespondenceChannel,
       showEmailCommunicationBanner,
       consents,
@@ -109,18 +114,22 @@ export class UserService {
     }
   }
 
-  async upsertUserData(cognitoUserData: CognitoGetUserData): Promise<ResponseUserDataDto> {
+  // CognitoStrategy has set the tier and account type from the database.
+  async upsertUserData(cognitoUserData: CognitoGetUserDataWithTier): Promise<ResponseUserDataDto> {
     const user = await this.userDataSubservice.upsertUser(cognitoUserData)
-    return await this.convertUserToResponseUserData(user)
+    return await this.convertUserToResponseUserData(user, cognitoUserData.tier)
   }
 
+  // CognitoStrategy has set the tier and account type from the database.
   async upsertLegalPersonData(
-    cognitoUserData: CognitoGetUserData
+    cognitoUserData: CognitoGetUserDataWithTier
   ): Promise<ResponseLegalPersonDataDto> {
     const user = await this.userDataSubservice.upsertLegalPerson(cognitoUserData)
     const consents = await this.userDataSubservice.getLegalPersonConsents(user.id)
     return {
       ...user,
+      accountType: cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE],
+      tier: cognitoUserData.tier,
       consents,
     }
   }
@@ -153,15 +162,27 @@ export class UserService {
   }
 
   async removeBirthNumber(id: string): Promise<ResponseUserDataDto> {
-    const user = await this.userDataSubservice.removeUserBirthNumber(id)
-    return await this.convertUserToResponseUserData(user)
+    const user = await this.identityVerificationService.revokeVerifications(
+      id,
+      AccountType.PHYSICAL_ENTITY,
+      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
+      async (tx) => this.userDataSubservice.removeUserBirthNumber(id, tx)
+    )
+    return await this.convertUserToResponseUserData(user, CognitoUserAttributesTierEnum.NEW)
   }
 
-  async removeLegalPersonBirthNumber(id: string) {
-    const user = await this.userDataSubservice.removeLegalPersonBirthNumber(id)
+  async removeLegalPersonBirthNumber(id: string, accountType: AccountType) {
+    const user = await this.identityVerificationService.revokeVerifications(
+      id,
+      accountType,
+      IdentityVerificationRevokeReasonEnum.BIRTH_NUMBER_REMOVED,
+      async (tx) => this.userDataSubservice.removeLegalPersonBirthNumber(id, tx)
+    )
     const consents = await this.userDataSubservice.getLegalPersonConsents(user.id)
     return {
       ...user,
+      accountType,
+      tier: CognitoUserAttributesTierEnum.NEW,
       officialCorrespondenceChannel: null,
       consents,
       showEmailCommunicationBanner: false, // TODO add this for legal persons
@@ -233,13 +254,16 @@ export class UserService {
    * @returns raw database entity without additional computed fields
    */
   async upsertUserOrLegalPersonRaw(cognitoUserData: CognitoGetUserData) {
-    const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    const { accountType } = await this.identityVerificationService.getIdentity(
+      cognitoUserData.idUser,
+      cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    )
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         return this.userDataSubservice.upsertUser(cognitoUserData, true)
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY: {
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY: {
         return this.userDataSubservice.upsertLegalPerson(cognitoUserData)
       }
       default:
@@ -249,22 +273,21 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
           },
         })
     }
   }
 
   async upsertUserOrLegalPerson(
-    cognitoUserData: CognitoGetUserData
+    cognitoUserData: CognitoGetUserDataWithTier
   ): Promise<ResponseUserDataDto | ResponseLegalPersonDataDto> {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
 
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
+      case AccountType.PHYSICAL_ENTITY:
         return this.upsertUserData(cognitoUserData)
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
         return this.upsertLegalPersonData(cognitoUserData)
       default:
         throw this.errorFactoryService.UnprocessableEntityException({
@@ -273,25 +296,25 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
           },
         })
     }
   }
 
   async recordLoginClient(
-    cognitoUserData: CognitoGetUserData,
+    cognitoUserData: CognitoGetUserDataWithTier,
     loginClient: LoginClientEnum
   ): Promise<void> {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     const externalId = cognitoUserData.idUser
 
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
+      case AccountType.PHYSICAL_ENTITY:
         await this.recordUserLoginClient(externalId, loginClient)
         return
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
         await this.recordLegalPersonLoginClient(externalId, loginClient)
         return
       default:
@@ -301,7 +324,7 @@ export class UserService {
           console: {
             externalId,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
           },
         })
     }
@@ -312,17 +335,20 @@ export class UserService {
   ): Promise<UserContactAndIdInfoResponseDto | LegalPersonContactAndIdInfoResponseDto> {
     // Get data from Cognito
     const cognitoData = await this.cognitoSubservice.getDataFromCognito(externalId)
-    const accountType = cognitoData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    const { accountType } = await this.identityVerificationService.getIdentity(
+      externalId,
+      cognitoData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
+    )
 
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         // Get user from database
         const user = await this.userDataSubservice.getUserByExternalId(externalId)
         if (!user) {
           throw this.errorFactoryService.NotFoundException({
             errorEnum: UserErrorsEnum.USER_NOT_FOUND,
             message: `User not found for external ID: ${externalId}`,
-            console: { accountType, tier: cognitoData[CognitoUserAttributesEnum.TIER] },
+            console: { accountType },
           })
         }
 
@@ -335,15 +361,15 @@ export class UserService {
           birthNumber: user.birthNumber ?? undefined,
         }
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY: {
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY: {
         // Get legal person from database
         const legalPerson = await this.userDataSubservice.getLegalPersonByExternalId(externalId)
         if (!legalPerson) {
           throw this.errorFactoryService.NotFoundException({
             errorEnum: UserErrorsEnum.USER_NOT_FOUND,
             message: `Legal person not found for external ID: ${externalId}`,
-            console: { accountType, tier: cognitoData[CognitoUserAttributesEnum.TIER] },
+            console: { accountType },
           })
         }
 
@@ -362,7 +388,6 @@ export class UserService {
           console: {
             externalId,
             accountType,
-            tier: cognitoData[CognitoUserAttributesEnum.TIER],
           },
         })
     }
@@ -428,35 +453,17 @@ export class UserService {
     await this.cognitoSubservice.cognitoDeactivateUser(externalId)
     await this.cognitoSubservice.deactivateCognitoMail(externalId, cognitoUser.email)
 
-    // We also need to change the account to unverified, since we delete birthNumber from database
-    await this.userTierService.changeTier(
+    // Both the User and the LegalPerson, just in case the account has both.
+    const removedUser = await this.identityVerificationService.revokeAllVerifications(
       externalId,
-      CognitoUserAttributesTierEnum.NEW,
-      cognitoUser['custom:account_type']
+      IdentityVerificationRevokeReasonEnum.ACCOUNT_DEACTIVATED,
+      async (tx) => {
+        const user = await this.userDataSubservice.removeUserDataFromDatabase(externalId, tx)
+        await this.userDataSubservice.removeLegalPersonDataFromDatabase(externalId, tx)
+        return user
+      }
     )
     await this.bloomreachOutboxService.trackCustomer(externalId)
-
-    const accountType = cognitoUser[CognitoUserAttributesEnum.ACCOUNT_TYPE]
-    let removedUser: User | null = null
-    switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY:
-        removedUser = await this.userDataSubservice.removeUserDataFromDatabase(externalId)
-        break
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
-        await this.userDataSubservice.removeLegalPersonDataFromDatabase(externalId)
-        break
-      default:
-        throw this.errorFactoryService.UnprocessableEntityException({
-          errorEnum: UserErrorsEnum.COGNITO_TYPE_ERROR,
-          message: UserErrorsResponseEnum.COGNITO_TYPE_ERROR,
-          console: {
-            externalId,
-            accountType,
-            tier: cognitoUser[CognitoUserAttributesEnum.TIER],
-          },
-        })
-    }
 
     await this.bloomreachOutboxService.anonymizeCustomer(externalId)
 
@@ -476,7 +483,7 @@ export class UserService {
           this.errorFactoryService.InternalServerErrorException({
             errorEnum: CustomErrorNorisTypesEnum.FAILED_TO_REMOVE_DELIVERY_METHOD_FROM_NORIS,
             message: CustomErrorNorisTypesResponseEnum.FAILED_TO_REMOVE_DELIVERY_METHOD_FROM_NORIS,
-            console: { externalId, userId: removedUser.id, accountType },
+            console: { externalId, userId: removedUser.id },
             error,
           })
         )
@@ -635,20 +642,20 @@ export class UserService {
   }
 
   async setDeliveryMethodPreference(
-    cognitoUserData: CognitoGetUserData,
+    cognitoUserData: CognitoGetUserDataWithTier,
     deliveryMethod: DeliveryMethodUserPreferenceEnum
   ) {
     const accountType = cognitoUserData[CognitoUserAttributesEnum.ACCOUNT_TYPE]
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         await this.userDataSubservice.setDeliveryMethodPreference(
           cognitoUserData.sub,
           deliveryMethod
         )
         break
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY:
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY:
       default: {
         throw this.errorFactoryService.UnprocessableEntityException({
           errorEnum: UserErrorsEnum.COGNITO_TYPE_ERROR,
@@ -656,7 +663,7 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
             deliveryMethod,
           },
         })
@@ -665,7 +672,7 @@ export class UserService {
   }
 
   async updateGdprConsent(
-    cognitoUserData: CognitoGetUserData,
+    cognitoUserData: CognitoGetUserDataWithTier,
     consentType: ConsentEnum,
     isGranted: boolean
   ): Promise<void> {
@@ -675,13 +682,13 @@ export class UserService {
     // Resolve the right entity, persist the consent, and capture what the
     // single Bloomreach call below needs (id / externalId / isLegalPerson).
     switch (accountType) {
-      case CognitoUserAccountTypesEnum.PHYSICAL_ENTITY: {
+      case AccountType.PHYSICAL_ENTITY: {
         const user = await this.userDataSubservice.getOrFallbackCreateUser(cognitoUserData)
         await this.userDataSubservice.setUserConsents(user.id, user.externalId, consents)
         break
       }
-      case CognitoUserAccountTypesEnum.LEGAL_ENTITY:
-      case CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY: {
+      case AccountType.LEGAL_ENTITY:
+      case AccountType.SELF_EMPLOYED_ENTITY: {
         const legalPerson =
           await this.userDataSubservice.getOrFallbackCreateLegalPerson(cognitoUserData)
         await this.userDataSubservice.setLegalPersonConsents(
@@ -698,7 +705,7 @@ export class UserService {
           console: {
             userSub: cognitoUserData.sub,
             accountType,
-            tier: cognitoUserData[CognitoUserAttributesEnum.TIER],
+            tier: cognitoUserData.tier,
             consentType,
           },
         })

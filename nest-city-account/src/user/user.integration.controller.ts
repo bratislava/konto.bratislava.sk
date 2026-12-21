@@ -1,4 +1,5 @@
 import { LogAllowList } from '@bratislava/log-nest'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { Controller, Get, HttpCode, Param, UseGuards } from '@nestjs/common'
 import {
   ApiExtraModels,
@@ -10,7 +11,6 @@ import {
 } from '@nestjs/swagger'
 
 import { AdminGuard } from '../auth/guards/admin.guard'
-import { CognitoUserAccountTypesEnum } from '../utils/global-dtos/cognito.dto'
 import {
   LegalPersonContactAndIdInfoResponseDto,
   UserContactAndIdInfoResponseDto,
@@ -53,15 +53,9 @@ export class UserIntegrationController {
       discriminator: {
         propertyName: 'accountType',
         mapping: {
-          [CognitoUserAccountTypesEnum.PHYSICAL_ENTITY]: getSchemaPath(
-            UserContactAndIdInfoResponseDto
-          ),
-          [CognitoUserAccountTypesEnum.LEGAL_ENTITY]: getSchemaPath(
-            LegalPersonContactAndIdInfoResponseDto
-          ),
-          [CognitoUserAccountTypesEnum.SELF_EMPLOYED_ENTITY]: getSchemaPath(
-            LegalPersonContactAndIdInfoResponseDto
-          ),
+          [AccountType.PHYSICAL_ENTITY]: getSchemaPath(UserContactAndIdInfoResponseDto),
+          [AccountType.LEGAL_ENTITY]: getSchemaPath(LegalPersonContactAndIdInfoResponseDto),
+          [AccountType.SELF_EMPLOYED_ENTITY]: getSchemaPath(LegalPersonContactAndIdInfoResponseDto),
         },
       },
     },

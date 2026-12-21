@@ -5,7 +5,7 @@ import { ClientName } from '../../oauth2/decorators/client-name.decorator'
 import { OAuth2AccessGuard } from '../../oauth2/guards/oauth2-access.guard'
 import { OAuth2ClientName } from '../../oauth2/oauth2-client-name.enum'
 import { User } from '../../utils/decorators/request.decorator'
-import { CognitoGetUserData, CognitoUserAttributesEnum } from '../../utils/global-dtos/cognito.dto'
+import { CognitoGetUserDataWithTier } from '../../utils/global-dtos/cognito.dto'
 import { TicketsUserDto } from './dtos/user.dto'
 
 @ApiTags('Tickets')
@@ -24,7 +24,7 @@ export class TicketsController {
     description: 'User data retrieved successfully',
     type: TicketsUserDto,
   })
-  userData(@User() user: CognitoGetUserData): TicketsUserDto {
+  userData(@User() user: CognitoGetUserDataWithTier): TicketsUserDto {
     return {
       id: user.idUser || user.sub,
       email: user.email,
@@ -33,7 +33,7 @@ export class TicketsController {
       name: user.name,
       firstName: user.given_name,
       lastName: user.family_name,
-      verificationState: user[CognitoUserAttributesEnum.TIER],
+      verificationState: user.tier,
     }
   }
 }

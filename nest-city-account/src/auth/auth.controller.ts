@@ -3,7 +3,7 @@ import { Controller, Get, HttpCode, UseGuards } from '@nestjs/common'
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
 
 import { User } from '../utils/decorators/request.decorator'
-import { CognitoGetUserData } from '../utils/global-dtos/cognito.dto'
+import { CognitoGetUserDataWithTier } from '../utils/global-dtos/cognito.dto'
 import { CognitoGuard } from './guards/cognito.guard'
 
 @ApiTags('Auth')
@@ -18,11 +18,11 @@ export class AuthController {
   @ApiResponse({
     status: 200,
     description: 'Return data from cognito',
-    type: CognitoGetUserData,
+    type: CognitoGetUserDataWithTier,
   })
   @UseGuards(CognitoGuard)
   @Get('user')
-  login(@User() user: CognitoGetUserData): CognitoGetUserData {
+  login(@User() user: CognitoGetUserDataWithTier): CognitoGetUserDataWithTier {
     return user
   }
 }

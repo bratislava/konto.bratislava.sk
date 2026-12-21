@@ -23,6 +23,12 @@ enum CognitoUserAttributesTierEnum {
   EID
 }
 
+enum IdentityVerificationMethodEnum {
+  IDENTITY_CARD
+  EID
+  MANUAL
+}
+
 enum DeliveryMethodEnum {
   EDESK
   CITY_ACCOUNT
@@ -112,7 +118,8 @@ model User {
   taxDeliveryMethodCityAccountLockDate DateTime? // Date when CITY_ACCOUNT delivery method was selected by user before lock date
   // This is used to store the last time we tried to update the delivery methods in Noris for this user.
   lastTaxDeliveryMethodsUpdateTry      DateTime                          @default(now())
-  cognitoTier                          CognitoUserAttributesTierEnum?
+  cognitoTier                          CognitoUserAttributesTierEnum? // Cache of the tier, written only by IdentityVerificationService.syncTier; derived from identityVerifications.
+  identityVerifications                IdentityVerification[]
   userIdCardVerify                     UserIdCardVerify[]
   userLoginClients                     UserLoginClient[]
   isDeceased                           Boolean                           @default(false)
@@ -165,6 +172,24 @@ model UserIdCardVerify {
   givenName   String
   familyName  String
   verifyStart DateTime @default(now())
+}
+
+/// Source of truth for the verification tier (#1802). Belongs to exactly one of User or LegalPerson
+/// (DB CHECK constraint).
+model IdentityVerification {
+  id            String                         @id @default(uuid()) @db.Uuid
+  createdAt     DateTime                       @default(now())
+  userId        String?                        @db.Uuid
+  user          User?                          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  legalPersonId String?                        @db.Uuid
+  legalPerson   LegalPerson?                   @relation(fields: [legalPersonId], references: [id], onDelete: Cascade)
+  method        IdentityVerificationMethodEnum
+  verifiedAt    DateTime
+  revokedAt     DateTime?
+  revokedReason String?
+
+  @@index([userId])
+  @@index([legalPersonId])
 }
 
 // consolidates data from magproxy / NASES
@@ -241,7 +266,8 @@ model LegalPerson {
   birthnumberIcoAlreadyExistsCounter Int                            @default(0)
   userAttribute                      String?
   legalPersonGdprData                LegalPersonGdprData[]
-  cognitoTier                        CognitoUserAttributesTierEnum?
+  cognitoTier                        CognitoUserAttributesTierEnum? // Cache of the tier, written only by IdentityVerificationService.syncTier; derived from identityVerifications.
+  identityVerifications              IdentityVerification[]
   legalPersonLoginClients            LegalPersonLoginClient[]
   legalPersonConsents                LegalPersonConsents[]
   legalPersonConsentsHistory         LegalPersonConsentsHistory[]

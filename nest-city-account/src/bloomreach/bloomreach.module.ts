@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common'
 
+import { IdentityVerificationModule } from '../identity-verification/identity-verification.module'
 import { PrismaModule } from '../prisma/prisma.module'
 import { BloomreachExportService } from './bloomreach-export.service'
 import { BloomreachMergeConsentService } from './bloomreach-merge-consent.service'
@@ -11,7 +12,7 @@ import { bloomreachContactDatabaseProvider } from './contact-database/bloomreach
 import { BloomreachContactDatabaseService } from './contact-database/bloomreach-contact-database.service'
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, IdentityVerificationModule],
   providers: [
     BloomreachPayloadBuilder,
     BloomreachExportService,

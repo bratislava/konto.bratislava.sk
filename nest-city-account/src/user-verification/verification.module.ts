@@ -6,11 +6,11 @@ import ApiJwtTokensModule from '../api-jwt-tokens/api-jwt-tokens.module'
 import { BloomreachModule } from '../bloomreach/bloomreach.module'
 import BaConfigModule from '../config/ba-config.module'
 import BaConfigService from '../config/ba-config.service'
+import { IdentityVerificationModule } from '../identity-verification/identity-verification.module'
 import { MagproxyModule } from '../magproxy/magproxy.module'
 import { MailgunModule } from '../mailgun/mailgun.module'
 import { NasesModule } from '../nases/nases.module'
 import { PhysicalEntityModule } from '../physical-entity/physical-entity.module'
-import { UserModule } from '../user/user.module'
 import { RABBIT_MQ } from './constants'
 import { VerificationSubservice } from './utils/subservice/verification.subservice'
 import { VerificationDataSubservice } from './utils/subservice/verification-data.subservice'
@@ -42,7 +42,7 @@ import { VerificationService } from './verification.service'
     PhysicalEntityModule,
     BloomreachModule,
     MailgunModule,
-    UserModule,
+    IdentityVerificationModule,
     ApiJwtTokensModule,
   ],
   providers: [VerificationService, VerificationDataSubservice, VerificationSubservice],

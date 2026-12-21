@@ -1,6 +1,6 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 
-import { CognitoUserAccountTypesEnum } from '../../utils/global-dtos/cognito.dto'
 abstract class BaseContactAndIdInfoResponseDto {
   @ApiProperty({
     description: 'External ID from Cognito',
@@ -10,10 +10,10 @@ abstract class BaseContactAndIdInfoResponseDto {
 
   @ApiProperty({
     description: 'Account type from Cognito',
-    enum: CognitoUserAccountTypesEnum,
+    enum: AccountType,
     enumName: 'CognitoUserAccountTypesEnum',
   })
-  accountType!: CognitoUserAccountTypesEnum
+  accountType!: AccountType
 
   @ApiPropertyOptional({
     description: 'Email address',

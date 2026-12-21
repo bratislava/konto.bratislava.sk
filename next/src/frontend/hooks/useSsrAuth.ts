@@ -1,3 +1,4 @@
+import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
 import { useContext } from 'react'
 
 import { SsrAuthContext } from '@/src/components/logic/SsrAuthContext'
@@ -24,7 +25,7 @@ export const useSsrAuth = () => {
       isIdentityVerificationNotYetAttempted: !tier || tier === Tier.NEW,
       isInQueue: tier === Tier.QUEUE_IDENTITY_CARD,
       isNotVerifiedIdentityCard: tier === Tier.NOT_VERIFIED_IDENTITY_CARD,
-      isIdentityVerified: tier === Tier.IDENTITY_CARD || tier === Tier.EID,
+      isIdentityVerified: hasMinimumTier(tier, Tier.IDENTITY_CARD),
     },
   }
 }

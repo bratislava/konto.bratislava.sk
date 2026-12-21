@@ -1,4 +1,5 @@
 import { Button } from '@bratislava/component-library'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { useTranslation } from 'next-i18next/pages'
 
 import Markdown from '@/src/components/formatting/Markdown'
@@ -7,7 +8,6 @@ import Icon from '@/src/components/icon-components/Icon'
 import HorizontalDivider from '@/src/components/simple-components/HorizontalDivider'
 import { ModalProps } from '@/src/components/simple-components/Modal'
 import MessageModal from '@/src/components/widget-components/Modals/MessageModal'
-import { AccountType } from '@/src/frontend/dtos/accountDto'
 
 type IdentityVerificationModalProps = {
   accountType: AccountType | undefined

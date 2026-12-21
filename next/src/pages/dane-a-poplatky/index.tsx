@@ -1,3 +1,4 @@
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { dehydrate, DehydratedState, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import { AuthSession } from 'aws-amplify/auth'
 import { fetchUserAttributes } from 'aws-amplify/auth/server'
@@ -20,7 +21,6 @@ import { StrapiTaxAdministratorProvider } from '@/src/components/page-contents/T
 import { StrapiTaxConfigProvider } from '@/src/components/page-contents/TaxesPageContent/useStrapiTaxConfig'
 import { TaxesDataProvider } from '@/src/components/page-contents/TaxesPageContent/useTaxesData'
 import SeoHead from '@/src/components/simple-components/SeoHead'
-import { AccountType } from '@/src/frontend/dtos/accountDto'
 import { prefetchUserQuery } from '@/src/frontend/hooks/useUser'
 import { amplifyGetServerSideProps } from '@/src/frontend/utils/amplifyServer'
 import { slovakServerSideTranslations } from '@/src/frontend/utils/slovakServerSideTranslations'
@@ -86,8 +86,8 @@ export const getServerSideProps = amplifyGetServerSideProps<TaxesPageProps>(
 
       // Hide taxes and fees section for legal entities
       if (
-        accountType === AccountType.FyzickaOsobaPodnikatel ||
-        accountType === AccountType.PravnickaOsoba
+        accountType === AccountType.SELF_EMPLOYED_ENTITY ||
+        accountType === AccountType.LEGAL_ENTITY
       ) {
         return { notFound: true }
       }

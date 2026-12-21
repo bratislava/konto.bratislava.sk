@@ -1,11 +1,5 @@
-import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
-import {
-  AuthError,
-  fetchUserAttributes,
-  getCurrentUser,
-  resendSignUpCode,
-  signIn,
-} from 'aws-amplify/auth'
+import { hasMinimumTier, Tier } from '@konto-shared/utils/identity-verification'
+import { AuthError, getCurrentUser, resendSignUpCode, signIn } from 'aws-amplify/auth'
 import { useRouter } from 'next/router'
 import { useTranslation } from 'next-i18next/pages'
 import {
@@ -25,7 +19,6 @@ import { SsrAuthProviderHOC } from '@/src/components/logic/SsrAuthContext'
 import AccountLink from '@/src/components/segments/AccountLink/AccountLink'
 import HorizontalDivider from '@/src/components/simple-components/HorizontalDivider'
 import SeoHead from '@/src/components/simple-components/SeoHead'
-import { Tier, UserAttributes } from '@/src/frontend/dtos/accountDto'
 import {
   AmplifyClientOAuthProvider,
   useOAuthGetContext,
@@ -101,7 +94,7 @@ const LoginPage = ({ general, clientInfo }: AuthPageCommonProps) => {
 
         // In order to ensure every user is in City Account BE database it's good to do this on each successful sign-in,
         // there might be some cases where user is not there yet.
-        await cityAccountClient.userControllerUpsertUserAndRecordClient(
+        const { data: user } = await cityAccountClient.userControllerUpsertUserAndRecordClient(
           {
             loginClient:
               (clientInfo?.clientName as UpsertUserRecordClientRequestDtoLoginClientEnum) ??
@@ -111,9 +104,7 @@ const LoginPage = ({ general, clientInfo }: AuthPageCommonProps) => {
         )
 
         if (isOAuthLogin) {
-          // TODO OAuth: Make util function for this? Or can we use userAttributes from useSsrAuth() hook?
-          const { 'custom:tier': tier }: UserAttributes = await fetchUserAttributes()
-          const isIdentityVerified = hasMinimumTier(tier, Tier.IDENTITY_CARD)
+          const isIdentityVerified = hasMinimumTier(user.tier, Tier.IDENTITY_CARD)
           const shouldRedirectToIdentityVerification =
             isIdentityVerificationRequired && !isIdentityVerified
 

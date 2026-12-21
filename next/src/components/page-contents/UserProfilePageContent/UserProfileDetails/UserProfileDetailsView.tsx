@@ -1,9 +1,10 @@
 import { Typography } from '@bratislava/component-library'
+import { AccountType } from '@konto-shared/utils/identity-verification'
 import { useTranslation } from 'next-i18next/pages'
 import { Fragment } from 'react/jsx-runtime'
 
 import HorizontalDivider from '@/src/components/simple-components/HorizontalDivider'
-import { AccountType, UserAttributes } from '@/src/frontend/dtos/accountDto'
+import { UserAttributes } from '@/src/frontend/dtos/accountDto'
 
 type RowProps = {
   label: string
@@ -44,7 +45,7 @@ const UserProfileDetailsView = ({ userAttributes }: Props) => {
     'custom:account_type': account_type,
   } = userAttributes
 
-  const isLegalEntity = account_type !== AccountType.FyzickaOsoba
+  const isLegalEntity = account_type !== AccountType.PHYSICAL_ENTITY
 
   const nameLabel = isLegalEntity
     ? t('UserProfileDetails.businessName')

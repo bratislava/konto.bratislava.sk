@@ -1,9 +1,10 @@
 import { Typography } from '@bratislava/component-library'
+import { AccountType, Tier } from '@konto-shared/utils/identity-verification'
 import { ClientInfoResponseDto } from 'openapi-clients/city-account'
 
 import { SsrAuthContext, SsrAuthContextType } from '@/src/components/logic/SsrAuthContext'
 import NavBar from '@/src/components/segments/NavBar/NavBar'
-import { AccountType, Tier, UserAttributes } from '@/src/frontend/dtos/accountDto'
+import { UserAttributes } from '@/src/frontend/dtos/accountDto'
 import { AmplifyClientOAuthProvider } from '@/src/frontend/hooks/useAmplifyClientOAuthContext'
 
 import { Wrapper } from '../Wrapper'
@@ -35,21 +36,21 @@ const signedIn = (userAttributes: UserAttributes): SsrAuthContextType => ({
 
 const physicalPersonNotVerified = signedIn(
   makeUserAttributes({
-    'custom:account_type': AccountType.FyzickaOsoba,
+    'custom:account_type': AccountType.PHYSICAL_ENTITY,
     'custom:tier': Tier.NEW,
   }),
 )
 
 const physicalPersonInQueue = signedIn(
   makeUserAttributes({
-    'custom:account_type': AccountType.FyzickaOsoba,
+    'custom:account_type': AccountType.PHYSICAL_ENTITY,
     'custom:tier': Tier.QUEUE_IDENTITY_CARD,
   }),
 )
 
 const physicalPersonVerified = signedIn(
   makeUserAttributes({
-    'custom:account_type': AccountType.FyzickaOsoba,
+    'custom:account_type': AccountType.PHYSICAL_ENTITY,
     'custom:tier': Tier.IDENTITY_CARD,
   }),
 )
@@ -57,7 +58,7 @@ const physicalPersonVerified = signedIn(
 const legalEntityVerified = signedIn(
   makeUserAttributes({
     name: 'Bratislavská Firma s.r.o.',
-    'custom:account_type': AccountType.PravnickaOsoba,
+    'custom:account_type': AccountType.LEGAL_ENTITY,
     'custom:tier': Tier.IDENTITY_CARD,
   }),
 )

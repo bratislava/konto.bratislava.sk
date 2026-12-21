@@ -1,3 +1,4 @@
+import { Tier } from '@konto-shared/utils/identity-verification'
 import { TaxStatusEnum, TaxType } from 'openapi-clients/tax'
 import { useMemo, useState } from 'react'
 
@@ -5,7 +6,6 @@ import TaxPageContent from '@/src/components/page-contents/TaxesPageContent/TaxP
 import { StrapiTaxAdministratorProvider } from '@/src/components/page-contents/TaxesPageContent/useStrapiTaxAdministrator'
 import { TaxDataProvider } from '@/src/components/page-contents/TaxesPageContent/useTaxData'
 import { SelectOption } from '@/src/components/widget-components/SelectField/SelectField'
-import { Tier } from '@/src/frontend/dtos/accountDto'
 
 import { createMockTaxDetail, createQueryClient, MOCK_USER_WITH_DELIVERY_METHOD } from './mockData'
 import { ShowcaseLayout, ShowcaseSelectField, TaxShowcaseProviders } from './shared'

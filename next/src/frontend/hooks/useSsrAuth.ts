@@ -1,8 +1,7 @@
-import { hasMinimumTier } from '@konto-shared/utils/identity-verification'
+import { AccountType, hasMinimumTier, Tier } from '@konto-shared/utils/identity-verification'
 import { useContext } from 'react'
 
 import { SsrAuthContext } from '@/src/components/logic/SsrAuthContext'
-import { AccountType, Tier } from '@/src/frontend/dtos/accountDto'
 
 export const useSsrAuth = () => {
   const ssrAuthContext = useContext(SsrAuthContext)
@@ -18,8 +17,7 @@ export const useSsrAuth = () => {
     ...ssrAuthContext,
     accountType,
     isLegalEntity:
-      accountType === AccountType.FyzickaOsobaPodnikatel ||
-      accountType === AccountType.PravnickaOsoba,
+      accountType === AccountType.SELF_EMPLOYED_ENTITY || accountType === AccountType.LEGAL_ENTITY,
     tierStatus: {
       tier,
       isIdentityVerificationNotYetAttempted: !tier || tier === Tier.NEW,

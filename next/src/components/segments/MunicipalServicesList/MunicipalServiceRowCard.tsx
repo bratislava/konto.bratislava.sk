@@ -38,7 +38,7 @@ const MunicipalServiceRowCard = ({ service, highlight }: Props) => {
   const categories = service.categories.filter(isDefined)
 
   return (
-    <li className="flex px-4 wrapper-focus-ring lg:px-6">
+    <div className="flex wrapper-focus-ring">
       <div className="relative flex grow items-center gap-4 py-4">
         <div className="flex grow flex-col items-start gap-2">
           {categories.length > 0 || highlight ? (
@@ -76,7 +76,7 @@ const MunicipalServiceRowCard = ({ service, highlight }: Props) => {
           <Icon name="chevron-right" className="size-5" />
         </div>
       </div>
-    </li>
+    </div>
   )
 }
 

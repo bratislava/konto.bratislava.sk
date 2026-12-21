@@ -1,12 +1,12 @@
 import { Typography } from '@bratislava/component-library'
 import { useTranslation } from 'next-i18next/pages'
-import { Fragment } from 'react'
 
 import {
   MunicipalServiceCategoryEntityFragment,
   MunicipalServiceListItemEntityFragment,
   PinnedMunicipalServiceFragment,
 } from '@/src/clients/graphql-strapi/api'
+import RowGroupWrapper from '@/src/components/common/RowGroupWrapper'
 import SearchField from '@/src/components/fields/SearchField'
 import Markdown from '@/src/components/formatting/Markdown'
 import SectionContainer from '@/src/components/layouts/SectionContainer'
@@ -20,9 +20,7 @@ import MunicipalServicesActiveFilters from '@/src/components/segments/MunicipalS
 import MunicipalServicesCategoryFacet from '@/src/components/segments/MunicipalServicesList/MunicipalServicesCategoryFacet'
 import MunicipalServicesEmptyState from '@/src/components/segments/MunicipalServicesList/MunicipalServicesEmptyState'
 import MunicipalServicesFilterModal from '@/src/components/segments/MunicipalServicesList/MunicipalServicesFilterModal'
-import MunicipalServicesRowGroup from '@/src/components/segments/MunicipalServicesList/MunicipalServicesRowGroup'
 import PageHeader from '@/src/components/segments/PageHeader/PageHeader'
-import HorizontalDivider from '@/src/components/simple-components/HorizontalDivider'
 import Pagination from '@/src/components/simple-components/Pagination/Pagination'
 import { useSsrAuth } from '@/src/frontend/hooks/useSsrAuth'
 import { isDefined } from '@/src/frontend/utils/general'
@@ -141,22 +139,20 @@ const MunicipalServicesPageContent = ({
                       {t('MunicipalServicesPageContent.pinnedServices')}
                     </Typography>
 
-                    <MunicipalServicesRowGroup>
-                      {pins.map((pin, index) => (
-                        <Fragment key={pin.id}>
-                          {index > 0 && <HorizontalDivider asListItem />}
-
-                          <MunicipalServiceRowCard
-                            service={pin.service}
-                            highlight={
-                              pin.highlightText
-                                ? { text: pin.highlightText, variant: pin.highlightVariant }
-                                : null
-                            }
-                          />
-                        </Fragment>
+                    <RowGroupWrapper
+                      asList
+                      items={pins.map((pin) => (
+                        <MunicipalServiceRowCard
+                          key={pin.id}
+                          service={pin.service}
+                          highlight={
+                            pin.highlightText
+                              ? { text: pin.highlightText, variant: pin.highlightVariant }
+                              : null
+                          }
+                        />
                       ))}
-                    </MunicipalServicesRowGroup>
+                    />
                   </section>
                 ) : null}
 
@@ -207,15 +203,12 @@ const MunicipalServicesPageContent = ({
                   ) : null}
 
                   {filteredServices.length > 0 ? (
-                    <MunicipalServicesRowGroup>
-                      {servicesOnPage.map((service, index) => (
-                        <Fragment key={service.documentId}>
-                          {index > 0 && <HorizontalDivider asListItem />}
-
-                          <MunicipalServiceRowCard service={service} />
-                        </Fragment>
+                    <RowGroupWrapper
+                      asList
+                      items={servicesOnPage.map((service) => (
+                        <MunicipalServiceRowCard key={service.documentId} service={service} />
                       ))}
-                    </MunicipalServicesRowGroup>
+                    />
                   ) : (
                     <MunicipalServicesEmptyState
                       search={search}

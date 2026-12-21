@@ -1591,7 +1591,7 @@ ziadatelPrijem + manzelManzelkaPrijem + druhDruzkaPrijem + detiPrijmy + inyCleno
             links: [
               {
                 title: 'Overiť príjem',
-                href: 'https://bratislavask.s3.bratislava.sk/upload/Tabulka_zivotne_minimum_2026_2_cf8fdd83e3_d87600107c.pdf',
+                href: 'https://bratislava.sk/dokumenty/tabulka-vypocet-zivotneho-minima-2026',
               },
             ],
           },

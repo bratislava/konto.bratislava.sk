@@ -1,13 +1,11 @@
 import 'yet-another-react-lightbox/styles.css'
 
 import { Button } from '@bratislava/component-library'
-import type { FormImagePreviewName } from '@konto-shared/forms/form-previews/formImagePreview'
 import { useTranslation } from 'next-i18next/pages'
 import { useId } from 'react'
 import Lightbox, { GenericSlide } from 'yet-another-react-lightbox'
 import { Zoom } from 'yet-another-react-lightbox/plugins'
 
-import { formImagePreviews } from '@/src/components/formatting/FormMarkdown/FormImagePreview/formImagePreviews'
 import Icon from '@/src/components/icon-components/Icon'
 
 declare module 'yet-another-react-lightbox' {
@@ -31,17 +29,22 @@ const getSvgSize = (markup: string) => {
 }
 
 type FormImagePreviewModalProps = {
-  name: FormImagePreviewName
+  title: string
+  description: string
   /** Content of the SVG file. */
   markup: string
   onClose: () => void
 }
 
-const FormImagePreviewModal = ({ name, markup, onClose }: FormImagePreviewModalProps) => {
+const FormImagePreviewModal = ({
+  title,
+  description,
+  markup,
+  onClose,
+}: FormImagePreviewModalProps) => {
   const { t } = useTranslation()
   const descriptionId = useId()
 
-  const { title, description } = formImagePreviews[name]
   const dialogTitle = t('FormImagePreviewModal.title', { title })
 
   return (

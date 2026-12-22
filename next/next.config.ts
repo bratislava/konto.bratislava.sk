@@ -9,6 +9,11 @@ const bundleAnalyzer = withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 })
 
+const cityAccountStrapiS3Url = process.env.NEXT_PUBLIC_CITY_ACCOUNT_STRAPI_S3_URL
+if (!cityAccountStrapiS3Url) {
+  throw new Error('Missing environment variable: NEXT_PUBLIC_CITY_ACCOUNT_STRAPI_S3_URL')
+}
+
 /**
  * Copies the iframe-resizer child script into `public/scripts` and returns its public path.
  *
@@ -54,7 +59,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: `${process.env.MINIO_BUCKET}.s3.bratislava.sk`,
+        hostname: new URL(cityAccountStrapiS3Url).hostname,
       },
     ],
   },

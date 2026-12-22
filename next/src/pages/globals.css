@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
 @import 'tailwind-scrollbar-hide/v4';
 @import '../components/formatting/markdown.css';
+@import '../components/formatting/FormMarkdown/FormImagePreview/formImagePreview.css';
 
 @plugin 'tailwindcss-react-aria-components';
 

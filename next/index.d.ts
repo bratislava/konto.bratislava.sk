@@ -9,6 +9,11 @@ declare module '*.svg' {
   export default src
 }
 
+declare module '*.svg?raw' {
+  const content: string
+  export default content
+}
+
 declare module '*.bmp' {
   const src: string
   export default src

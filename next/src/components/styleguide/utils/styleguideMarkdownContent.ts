@@ -1,3 +1,5 @@
+import { formImagePreview } from '@konto-shared/forms/form-previews/formImagePreview'
+
 /**
  * Shared markdown content for styleguide showcases.
  */
@@ -97,6 +99,6 @@ Daňový rok: :tax-year
 
 Nasledujúci rok: :tax-year-next
 
-Form image preview: :form-image-preview[Zobraziť ukážku]{src="https://general-strapi.s3.bratislava.sk/upload/5_stavba_spoluvlastnicky_podiel_d931ee97e7.png"}
+Form image preview: ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-spoluvlastnicky-podiel')}
 
 `

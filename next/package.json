@@ -26,6 +26,7 @@
     "@aws-amplify/adapter-nextjs": "1.8.1",
     "@aws-amplify/core": "6.19.3",
     "@bratislava/component-library": "1.1.5",
+    "@fontsource/tinos": "5.3.1",
     "@grafana/faro-core": "2.16.1",
     "@grafana/faro-web-sdk": "2.16.1",
     "@hookform/resolvers": "7.0.22",

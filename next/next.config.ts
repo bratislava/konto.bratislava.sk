@@ -75,30 +75,38 @@ const nextConfig: NextConfig = {
     // https://github.com/vercel/next.js/issues/73360
     root: path.join(__dirname, '..'),
     rules: {
-      '*.svg': {
-        loaders: [
-          {
-            loader: '@svgr/webpack',
-            options: {
-              svgoConfig: {
-                plugins: [
-                  {
-                    name: 'preset-default',
-                    params: {
-                      overrides: {
-                        removeViewBox: false,
-                        /* The icons are misplaced when `cleanupIds` is not turned off. */
-                        cleanupIds: false,
+      '*.svg': [
+        {
+          // The content of the file, without the optimizations below, which remove `role` attributes.
+          condition: { query: '?raw' },
+          type: 'text',
+        },
+        {
+          condition: { not: { query: '?raw' } },
+          loaders: [
+            {
+              loader: '@svgr/webpack',
+              options: {
+                svgoConfig: {
+                  plugins: [
+                    {
+                      name: 'preset-default',
+                      params: {
+                        overrides: {
+                          removeViewBox: false,
+                          /* The icons are misplaced when `cleanupIds` is not turned off. */
+                          cleanupIds: false,
+                        },
                       },
                     },
-                  },
-                ],
+                  ],
+                },
               },
             },
-          },
-        ],
-        as: '*.js',
-      },
+          ],
+          as: '*.js',
+        },
+      ],
     },
   },
   env: {

@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.125 842.25" role="group" lang="sk" font-family="'Form Image Serif', 'Times New Roman', Times, serif" text-rendering="geometricPrecision">
+  <!-- Edit only as text. Design tools remove the texts and roles which screen readers need. -->
+  <g>
+    <g role="group" aria-label="Výpis z listu vlastníctva k priestoru v stavbe, strana 1">
+      <g aria-hidden="true">
+        <rect width="595.125" height="842.25" fill="#fff"/>
+        <rect x="275.241" y="369.27" width="44.558" height="18" fill="#e6f3ec"/>
+        <rect x="88.304" y="408.5" width="78.456" height="44" fill="#e6f3ec"/>
+        <path d="M36 408.5H559.04V496.5H36ZM36 435.5H88.304M88.304 408.5V435.5M88.304 435.5H166.76M166.76 408.5V435.5M166.76 435.5H219.064M219.064 408.5V435.5M219.064 435.5H391.6672M391.6672 408.5V435.5M391.6672 435.5H480.584M480.584 408.5V435.5M480.584 435.5H559.04M36 452.5H88.304M88.304 435.5V452.5M88.304 452.5H166.76M166.76 435.5V452.5M166.76 452.5H219.064M219.064 435.5V452.5M219.064 452.5H391.6672M391.6672 435.5V452.5M391.6672 452.5H480.584M480.584 435.5V452.5M480.584 452.5H559.04M36 469.5H559.04M36 726H559.04V793H36ZM192.912 726V793M297.52 726V793M402.128 726V793" fill="none" stroke="#000" stroke-width="0.5"/>
+        <rect x="275.241" y="369.27" width="44.558" height="18" fill="none" stroke="#01843d" stroke-width="2.25"/>
+        <rect x="88.304" y="408.5" width="78.456" height="44" fill="none" stroke="#01843d" stroke-width="2.25"/>
+      </g>
+      <g role="paragraph">
+        <text x="297.52" y="52.55" font-size="12" text-anchor="middle">Úrad geodézie, kartografie a katastra Slovenskej republiky</text>
+      </g>
+      <g role="paragraph">
+        <text x="295.82" y="73.75" font-size="14" text-anchor="middle">VÝPIS Z KATASTRA NEHNUTEĽNOSTÍ</text>
+      </g>
+      <g role="list" aria-label="Základné údaje">
+        <g role="listitem">
+          <text y="105.25" font-size="9"><tspan x="40.24">Okres</tspan><tspan x="123.9">:</tspan><tspan x="134.44"><tspan font-size="0"> </tspan>101</tspan><tspan x="181.47"><tspan font-size="0"> </tspan>Bratislava V</tspan></text>
+        </g>
+        <g role="listitem">
+          <text y="121.25" font-size="9"><tspan x="40.24">Obec</tspan><tspan x="123.9">:</tspan><tspan x="134.44"><tspan font-size="0"> </tspan>528595</tspan><tspan x="181.47"><tspan font-size="0"> </tspan>Bratislava-Petržalka</tspan></text>
+        </g>
+        <g role="listitem">
+          <text y="137.25" font-size="9"><tspan x="40.24">Katastrálne územie</tspan><tspan x="123.9">:</tspan><tspan x="134.44"><tspan font-size="0"> </tspan>804096</tspan><tspan x="181.47"><tspan font-size="0"> </tspan>Petržalka</tspan></text>
+        </g>
+        <g role="listitem">
+          <text y="105.25" font-size="9"><tspan x="380.17">Dátum vyhotovenia</tspan><tspan x="463.9">:</tspan><tspan x="474.3"><tspan font-size="0"> </tspan>01.01.2023</tspan></text>
+        </g>
+        <g role="listitem">
+          <text y="121.25" font-size="9"><tspan x="380.17">Čas vyhotovenia</tspan><tspan x="463.9">:</tspan><tspan x="474.3"><tspan font-size="0"> </tspan>9:41:33</tspan></text>
+        </g>
+        <g role="listitem">
+          <text y="137.25" font-size="9"><tspan x="380.17">Údaje platné k</tspan><tspan x="463.9">:</tspan><tspan x="474.3"><tspan font-size="0"> </tspan>01.01.2023 18:00:00</tspan></text>
+        </g>
+      </g>
+      <g role="paragraph">
+        <text x="297.52" y="182.75" font-size="14" text-anchor="middle">Výpis je nepoužiteľný na právne úkony</text>
+      </g>
+      <g role="heading" aria-level="3">
+        <text x="290.62" y="227" font-size="20" text-anchor="middle">VÝPIS Z LISTU VLASTNÍCTVA č. 0002</text>
+      </g>
+      <g role="paragraph">
+        <text x="297.52" y="257" font-size="20" text-anchor="middle">ČIASTOČNÝ</text>
+      </g>
+      <g role="heading" aria-level="4">
+        <text x="36" y="330.29" font-size="12">ČASŤ A: MAJETKOVÁ PODSTATA</text>
+      </g>
+      <g role="heading" aria-level="5">
+        <text x="297.52" y="381.9" font-size="1" fill="transparent">Zvýraznené:&#160;</text>
+        <text x="297.52" y="381.9" font-size="11" text-anchor="middle">Stavby</text>
+      </g>
+      <g role="paragraph">
+        <text x="559.04" y="397.5" font-size="10" text-anchor="end">Počet stavieb: 1</text>
+      </g>
+      <g role="table" aria-label="Stavby" aria-colcount="6" aria-rowcount="4">
+        <g role="row" aria-rowindex="1">
+          <g role="columnheader" aria-colindex="1">
+            <rect x="36" y="408.5" width="52.304" height="27" fill="transparent"/>
+            <text x="62.002" y="419.5" font-size="10" text-anchor="middle"><tspan x="62.002" y="419.5">Súpisné<tspan font-size="0"> </tspan></tspan><tspan x="62.002" y="429.5">číslo</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="2">
+            <rect x="88.304" y="408.5" width="78.456" height="27" fill="transparent"/>
+            <text x="92.174" y="419.5" font-size="1" fill="transparent">Zvýraznené:&#160;</text>
+            <text x="127.382" y="419.5" font-size="10" text-anchor="middle"><tspan x="127.382" y="419.5">Na pozemku<tspan font-size="0"> </tspan></tspan><tspan x="127.382" y="429.5">parcelné číslo</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="3">
+            <rect x="166.76" y="408.5" width="52.304" height="27" fill="transparent"/>
+            <text x="192.762" y="419.5" font-size="10" text-anchor="middle"><tspan x="192.762" y="419.5">Druh<tspan font-size="0"> </tspan></tspan><tspan x="192.762" y="429.5">stavby</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="4">
+            <rect x="219.064" y="408.5" width="172.6032" height="27" fill="transparent"/>
+            <text x="305.2156" y="419.5" font-size="10" text-anchor="middle">Popis stavby</text>
+          </g>
+          <g role="columnheader" aria-colindex="5">
+            <rect x="391.6672" y="408.5" width="88.9168" height="27" fill="transparent"/>
+            <text x="435.9756" y="419.5" font-size="10" text-anchor="middle"><tspan x="435.9756" y="419.5">Druh chránenej<tspan font-size="0"> </tspan></tspan><tspan x="435.9756" y="429.5">nehnuteľnosti</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="6">
+            <rect x="480.584" y="408.5" width="78.456" height="27" fill="transparent"/>
+            <text x="519.662" y="419.5" font-size="10" text-anchor="middle"><tspan x="519.662" y="419.5">Umiestnenie<tspan font-size="0"> </tspan></tspan><tspan x="519.662" y="429.5">stavby</tspan></text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="2">
+          <g role="cell" aria-colindex="1">
+            <rect x="36" y="435.5" width="52.304" height="17" fill="transparent"/>
+            <text x="84.134" y="446.5" font-size="10" text-anchor="end">7952</text>
+          </g>
+          <g role="cell" aria-colindex="2">
+            <rect x="88.304" y="435.5" width="78.456" height="17" fill="transparent"/>
+            <text x="92.174" y="446.5" font-size="1" fill="transparent">Zvýraznené:&#160;</text>
+            <text x="162.44" y="446.5" font-size="10" text-anchor="end">7968/2</text>
+          </g>
+          <g role="cell" aria-colindex="3">
+            <rect x="166.76" y="435.5" width="52.304" height="17" fill="transparent"/>
+            <text x="214.894" y="446.5" font-size="10" text-anchor="end">15</text>
+          </g>
+          <g role="cell" aria-colindex="4">
+            <rect x="219.064" y="435.5" width="172.6032" height="17" fill="transparent"/>
+            <text x="222.934" y="446.5" font-size="10">Príkladná 50</text>
+          </g>
+          <g role="cell" aria-colindex="5">
+            <rect x="391.6672" y="435.5" width="88.9168" height="17" fill="transparent"/>
+          </g>
+          <g role="cell" aria-colindex="6">
+            <rect x="480.584" y="435.5" width="78.456" height="17" fill="transparent"/>
+            <text x="554.87" y="446.5" font-size="10" text-anchor="end">1</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="3">
+          <g role="cell" aria-colindex="1" aria-colspan="6">
+            <rect x="36" y="452.5" width="523.04" height="17" fill="transparent"/>
+            <text x="297.37" y="463.5" font-size="10" text-anchor="middle">Právny vzťah k pozemku parcelné číslo 7968/2 pod stavbou s.č. 7952 je evidovaný na liste vlastníctva č. 6481.</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="4">
+          <g role="cell" aria-colindex="1" aria-colspan="6">
+            <rect x="36" y="469.5" width="523.04" height="27" fill="transparent"/>
+            <text x="39.87" y="480.5" font-size="10"><tspan x="39.87" y="480.5">Iné údaje:<tspan font-size="0"> </tspan></tspan><tspan x="39.87" y="490.5">Bez zápisu</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g>
+        <g role="heading" aria-level="6">
+          <text x="39.85" y="517.5" font-size="10">Legenda</text>
+        </g>
+        <g>
+          <g role="paragraph">
+            <text x="42.37" y="534.5" font-size="10">Druh stavby</text>
+          </g>
+          <g role="list" aria-label="Druh stavby">
+            <g role="listitem">
+              <text x="73.65" y="551.5" font-size="10" text-anchor="end">15<tspan font-size="0">&#160;</tspan></text>
+              <text x="81.75" y="551.5" font-size="10">Administratívna budova</text>
+            </g>
+          </g>
+        </g>
+        <g>
+          <g role="paragraph">
+            <text x="42.37" y="568.5" font-size="10">Umiestnenie stavby</text>
+          </g>
+          <g role="list" aria-label="Umiestnenie stavby">
+            <g role="listitem">
+              <text x="73.65" y="585.5" font-size="10" text-anchor="end">1<tspan font-size="0">&#160;</tspan></text>
+              <text x="81.75" y="585.5" font-size="10">Stavba postavená na zemskom povrchu</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g role="heading" aria-level="4">
+        <text x="36" y="632.85" font-size="12">ČASŤ B: VLASTNÍCI A INÉ OPRÁVNENÉ OSOBY Z PRÁVA K NEHNUTEĽNOSTI</text>
+      </g>
+      <g role="heading" aria-level="5">
+        <text x="297.52" y="684.6" font-size="11" text-anchor="middle">Byty</text>
+      </g>
+      <g role="paragraph">
+        <text x="559.04" y="700.1" font-size="10" text-anchor="end">Počet bytov: 1</text>
+      </g>
+      <g role="table" aria-label="Byt" aria-colcount="4" aria-rowcount="1">
+        <g role="row" aria-rowindex="1">
+          <g role="cell" aria-colindex="1">
+            <rect x="36" y="726" width="156.912" height="67" fill="transparent"/>
+            <text x="39.87" y="742" font-size="10"><tspan x="39.87" y="742">Vchod (číslo)<tspan font-size="0"> </tspan></tspan><tspan x="39.87" y="757">Príkladná&#160; 50</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="2">
+            <rect x="192.912" y="726" width="104.608" height="67" fill="transparent"/>
+            <text x="196.782" y="742" font-size="10"><tspan x="196.782" y="742">Poschodie<tspan font-size="0"> </tspan></tspan><tspan x="196.782" y="757">7</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="3">
+            <rect x="297.52" y="726" width="104.608" height="67" fill="transparent"/>
+            <text x="301.39" y="742" font-size="10"><tspan x="301.39" y="742">Číslo bytu<tspan font-size="0"> </tspan></tspan><tspan x="301.39" y="757">7 - B</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="4">
+            <rect x="402.128" y="726" width="156.912" height="67" fill="transparent"/>
+            <text x="405.998" y="742" font-size="10"><tspan x="405.998" y="742">Podiel priestoru na spoločných<tspan font-size="0"> </tspan></tspan><tspan x="405.998" y="757">častiach a spoločných zariadeniach<tspan font-size="0"> </tspan></tspan><tspan x="405.998" y="772">domu, na príslušenstve<tspan font-size="0"> </tspan></tspan><tspan x="405.998" y="787">4827/624441</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g role="paragraph">
+        <text x="529.95" y="805.05" font-size="10">1 z 2</text>
+      </g>
+    </g>
+  </g>
+</svg>

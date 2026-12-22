@@ -5,7 +5,7 @@ import remarkDirective from 'remark-directive'
 import remarkDirectiveRehype from 'remark-directive-rehype'
 import remarkSupersub from 'remark-supersub'
 
-import FormLightboxModal from '@/src/components/formatting/FormMarkdown/FormLightboxModal'
+import FormImagePreviewButton from '@/src/components/formatting/FormMarkdown/FormImagePreview/FormImagePreviewButton'
 import MLink from '@/src/components/simple-components/MLink'
 
 function getTaxYear() {
@@ -68,7 +68,7 @@ const FormMarkdown = ({ children, pAsSpan }: FormMarkdownProps) => {
                 'tax-year-next',
               ],
               attributes: {
-                'form-image-preview': ['src'],
+                'form-image-preview': ['preview'],
                 a: ['href'],
               },
             },
@@ -77,11 +77,9 @@ const FormMarkdown = ({ children, pAsSpan }: FormMarkdownProps) => {
         components={{
           'form-image-preview': ({ children: childrenInner, node }) => {
             return (
-              <FormLightboxModal
-                imageUrl={(node?.properties?.src as string | null | undefined) ?? ''}
-              >
+              <FormImagePreviewButton name={String(node?.properties.preview)}>
                 {childrenInner}
-              </FormLightboxModal>
+              </FormImagePreviewButton>
             )
           },
           a: ({ href, children: childrenInner }) => (

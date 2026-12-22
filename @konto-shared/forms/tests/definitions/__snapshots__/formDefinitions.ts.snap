@@ -48813,7 +48813,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                     "cannotAddItemMessage": "Dosiahli ste maximálny počet pozemkov (17) na jedno priznanie. Pridajte ďalšie priznanie.",
                                     "description": "Pozemky pod stavbami, v ktorej máte nehnuteľnosť, sa nezdaňujú.
 
-:form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_3820df5501.png"}",
+:form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-nezdanovany-pozemok"}",
                                     "descriptionMarkdown": true,
                                     "itemTitle": "Pozemok č. {index}",
                                     "variant": "nested",
@@ -49004,7 +49004,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                               "value": "H",
                                             },
                                           ],
-                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_druh_pozemku_1423bb0e43.png"}",
+                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-druh-pozemku"}",
                                           "helptextFooterMarkdown": true,
                                         },
                                         "ui:widget": "Select",
@@ -49143,7 +49143,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                           "baOrder": 1,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_cislo_parcely_c226f3335e.png"}",
+                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-cislo-parcely"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 7986/1",
@@ -49465,7 +49465,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                     "cannotAddItemMessage": "Dosiahli ste maximálny počet pozemkov (17) na jedno priznanie. Pridajte ďalšie priznanie.",
                                     "description": "Pozemky pod stavbami, v ktorej máte nehnuteľnosť, sa nezdaňujú.
 
-:form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_3820df5501.png"}",
+:form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-nezdanovany-pozemok"}",
                                     "descriptionMarkdown": true,
                                     "itemTitle": "Pozemok č. {index}",
                                     "variant": "nested",
@@ -49576,7 +49576,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                       "baOrder": 7,
                                       "baUiSchema": {
                                         "ui:options": {
-                                          "helptextFooter": "Zadávajte číslo, nachádza sa ako 2. v poradí v tabuľke na LV. Pozemky pod stavbami sa nezdaňujú. Sčítate len tie, ktoré majú iný kód využitia ako “15” a “16”. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_celkova_vymera_5584339554.png"}",
+                                          "helptextFooter": "Zadávajte číslo, nachádza sa ako 2. v poradí v tabuľke na LV. Pozemky pod stavbami sa nezdaňujú. Sčítate len tie, ktoré majú iný kód využitia ako “15” a “16”. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-celkova-vymera"}",
                                           "helptextFooterMarkdown": true,
                                         },
                                         "ui:widget": "Number",
@@ -49669,7 +49669,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                               "value": "H",
                                             },
                                           ],
-                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_druh_pozemku_1423bb0e43.png"}",
+                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-druh-pozemku"}",
                                           "helptextFooterMarkdown": true,
                                         },
                                         "ui:widget": "Select",
@@ -49808,7 +49808,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                           "baOrder": 1,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_cislo_parcely_c226f3335e.png"}",
+                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-cislo-parcely"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 7986/1",
@@ -49842,7 +49842,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                       "baOrder": 8,
                                       "baUiSchema": {
                                         "ui:options": {
-                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. Ak ho nemáte, zadajte 1/1. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_podiel_priestoru_fcfeff4312.png"}",
+                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. Ak ho nemáte, zadajte 1/1. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-podiel-priestoru"}",
                                           "helptextFooterMarkdown": true,
                                           "inputType": "text",
                                           "placeholder": "Napr. 4827/624441",
@@ -49857,7 +49857,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti > schema matches sn
                                       "baOrder": 9,
                                       "baUiSchema": {
                                         "ui:options": {
-                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_spoluvlastnicky_podiel_7ddaa880cd.png"}",
+                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-spoluvlastnicky-podiel"}",
                                           "helptextFooterMarkdown": true,
                                           "inputType": "text",
                                           "placeholder": "Napr. 1/1 alebo 1/105",
@@ -50090,7 +50090,7 @@ floorToTwoDecimals(evalRatio(podielPriestoruNaSpolocnychCastiachAZariadeniachDom
 
 V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
 
-:form-image-preview[Zobraziť ukážku LV k pozemkom]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_priznanie_fd91104c1d.png"}",
+:form-image-preview[Zobraziť ukážku LV k pozemkom]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",
@@ -50581,7 +50581,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_cislo_parcely_434882ea2f.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -51025,7 +51025,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                 "baOrder": 10,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Uveďte výmeru zastavanej plochy pozemku/ov, na ktorom je umiestnená stavba. Nájdete ju na LV, v časti A. (druh pozemku - zastavaná plocha a nádvorie). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_celkova_zastavana_plocha_08cf682735.png"}",
+                                    "helptextFooter": "Uveďte výmeru zastavanej plochy pozemku/ov, na ktorom je umiestnená stavba. Nájdete ju na LV, v časti A. (druh pozemku - zastavaná plocha a nádvorie). :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-celkova-zastavana-plocha"}",
                                     "helptextFooterMarkdown": true,
                                   },
                                   "ui:widget": "Number",
@@ -51244,7 +51244,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_cislo_parcely_434882ea2f.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -51381,7 +51381,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                 "baOrder": 11,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Nájdete ho na LV, časti B, vedľa údajov o vlastníkovi. Zadávajte celý zlomok. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_spoluvlastnicky_podiel_040f2c8742.png"}",
+                                    "helptextFooter": "Nájdete ho na LV, časti B, vedľa údajov o vlastníkovi. Zadávajte celý zlomok. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-spoluvlastnicky-podiel"}",
                                     "helptextFooterMarkdown": true,
                                     "inputType": "text",
                                     "placeholder": "Napr. 1/1",
@@ -51555,7 +51555,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
 
 V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, túto časť preskočte (napr. podávate priznanie dani k nehnuteľností za byt/nebytový priestor v bytovom dome).
 
-:form-image-preview[Zobraziť ukážku LV k jednoúčelovým stavbám]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_priznanie_6b1da85e39.png"}",
+:form-image-preview[Zobraziť ukážku LV k jednoúčelovým stavbám]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",
@@ -51816,7 +51816,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                 "baOrder": 11,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_celkova_vymera_bdcf805b3b.png"}",
+                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-celkova-vymera"}",
                                     "helptextFooterMarkdown": true,
                                   },
                                   "ui:widget": "Number",
@@ -52140,7 +52140,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_cislo_parcely_490ea2bf14.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -52548,7 +52548,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                 "baOrder": 11,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_celkova_vymera_bdcf805b3b.png"}",
+                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-celkova-vymera"}",
                                     "helptextFooterMarkdown": true,
                                   },
                                   "ui:widget": "Number",
@@ -52626,7 +52626,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                           "baOrder": 2,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu resp. nebytového priestoru. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_podiel_priestoru_bbc845e631.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu resp. nebytového priestoru. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-podiel-priestoru"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 4827/624441",
@@ -52641,7 +52641,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                           "baOrder": 3,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_spoluvlastnicky_podiel_1fe5cf98c4.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-spoluvlastnicky-podiel"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 1/1 alebo 1/105",
@@ -52919,7 +52919,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_cislo_parcely_490ea2bf14.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -53188,7 +53188,7 @@ K úspešnému vyplneniu potrebujete list(y) vlastníctva (LV):
 
 V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka, túto časť preskočte.
 
-:form-image-preview[Zobraziť ukážku LV k viacúčelovým stavbám]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_priznanie_fa01aa75f1.png"}",
+:form-image-preview[Zobraziť ukážku LV k viacúčelovým stavbám]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",
@@ -53652,7 +53652,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                                     "baOrder": 2,
                                                     "baUiSchema": {
                                                       "ui:options": {
-                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_cislo_5fe531079c.png"}",
+                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-cislo"}",
                                                         "helptextFooterMarkdown": true,
                                                         "inputType": "text",
                                                         "selfColumn": "2/4",
@@ -53799,7 +53799,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_cislo_parcely_9402697765.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -54292,7 +54292,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                           "baOrder": 4,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_podiel_priestoru_5400bc2180.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-podiel-priestoru"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 4827/624441",
@@ -54320,7 +54320,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                           "baOrder": 6,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_spoluvlastnicky_podiel_b5ff8a69eb.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-spoluvlastnicky-podiel"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 1/150",
@@ -54530,7 +54530,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                                 "baOrder": 2,
                                                 "baUiSchema": {
                                                   "ui:options": {
-                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle priestoru. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_podiel_priestoru_e84e0c5dae.png"}",
+                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle priestoru. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-podiel-priestoru"}",
                                                     "helptextFooterMarkdown": true,
                                                     "inputType": "text",
                                                     "placeholder": "Napr. 124827/624441",
@@ -54548,7 +54548,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                                     "baOrder": 2,
                                                     "baUiSchema": {
                                                       "ui:options": {
-                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_cislo_5fe531079c.png"}",
+                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-cislo"}",
                                                         "helptextFooterMarkdown": true,
                                                         "inputType": "text",
                                                         "selfColumn": "2/4",
@@ -54582,7 +54582,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                                 "baOrder": 4,
                                                 "baUiSchema": {
                                                   "ui:options": {
-                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_spoluvlastnicky_podiel_254472bedc.png"}",
+                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-spoluvlastnicky-podiel"}",
                                                     "helptextFooterMarkdown": true,
                                                     "inputType": "text",
                                                     "placeholder": "Napr. 1/150",
@@ -54733,7 +54733,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_cislo_parcely_9402697765.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -54994,7 +54994,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
 
 V prípade, že sa vás daň z bytov a z nebytových priestorov netýka, túto časť preskočte.
 
-:form-image-preview[Zobraziť ukážku LV k bytovému domu]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_priznanie_b81026b48c.png"}",
+:form-image-preview[Zobraziť ukážku LV k bytovému domu]{preview="priznanie-k-dani-z-nehnutelnosti/bytovy-dom-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",
@@ -63840,7 +63840,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                     "cannotAddItemMessage": "Dosiahli ste maximálny počet pozemkov (17) na jedno priznanie. Pridajte ďalšie priznanie.",
                                     "description": "Pozemky pod stavbami, v ktorej máte nehnuteľnosť, sa nezdaňujú.
 
-:form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_3820df5501.png"}",
+:form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-nezdanovany-pozemok"}",
                                     "descriptionMarkdown": true,
                                     "itemTitle": "Pozemok č. {index}",
                                     "variant": "nested",
@@ -64031,7 +64031,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                               "value": "H",
                                             },
                                           ],
-                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_druh_pozemku_1423bb0e43.png"}",
+                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-druh-pozemku"}",
                                           "helptextFooterMarkdown": true,
                                         },
                                         "ui:widget": "Select",
@@ -64170,7 +64170,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                           "baOrder": 1,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_cislo_parcely_c226f3335e.png"}",
+                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-cislo-parcely"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 7986/1",
@@ -64492,7 +64492,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                     "cannotAddItemMessage": "Dosiahli ste maximálny počet pozemkov (17) na jedno priznanie. Pridajte ďalšie priznanie.",
                                     "description": "Pozemky pod stavbami, v ktorej máte nehnuteľnosť, sa nezdaňujú.
 
-:form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_3820df5501.png"}",
+:form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-nezdanovany-pozemok"}",
                                     "descriptionMarkdown": true,
                                     "itemTitle": "Pozemok č. {index}",
                                     "variant": "nested",
@@ -64603,7 +64603,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                       "baOrder": 7,
                                       "baUiSchema": {
                                         "ui:options": {
-                                          "helptextFooter": "Zadávajte číslo, nachádza sa ako 2. v poradí v tabuľke na LV. Pozemky pod stavbami sa nezdaňujú. Sčítate len tie, ktoré majú iný kód využitia ako “15” a “16”. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_celkova_vymera_5584339554.png"}",
+                                          "helptextFooter": "Zadávajte číslo, nachádza sa ako 2. v poradí v tabuľke na LV. Pozemky pod stavbami sa nezdaňujú. Sčítate len tie, ktoré majú iný kód využitia ako “15” a “16”. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-celkova-vymera"}",
                                           "helptextFooterMarkdown": true,
                                         },
                                         "ui:widget": "Number",
@@ -64696,7 +64696,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                               "value": "H",
                                             },
                                           ],
-                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_druh_pozemku_1423bb0e43.png"}",
+                                          "helptextFooter": "V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-druh-pozemku"}",
                                           "helptextFooterMarkdown": true,
                                         },
                                         "ui:widget": "Select",
@@ -64835,7 +64835,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                           "baOrder": 1,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_cislo_parcely_c226f3335e.png"}",
+                                              "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-cislo-parcely"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 7986/1",
@@ -64869,7 +64869,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                       "baOrder": 8,
                                       "baUiSchema": {
                                         "ui:options": {
-                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. Ak ho nemáte, zadajte 1/1. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_podiel_priestoru_fcfeff4312.png"}",
+                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. Ak ho nemáte, zadajte 1/1. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-podiel-priestoru"}",
                                           "helptextFooterMarkdown": true,
                                           "inputType": "text",
                                           "placeholder": "Napr. 4827/624441",
@@ -64884,7 +64884,7 @@ exports[`Form definitions > priznanie-k-dani-z-nehnutelnosti-test > schema match
                                       "baOrder": 9,
                                       "baUiSchema": {
                                         "ui:options": {
-                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_spoluvlastnicky_podiel_7ddaa880cd.png"}",
+                                          "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-spoluvlastnicky-podiel"}",
                                           "helptextFooterMarkdown": true,
                                           "inputType": "text",
                                           "placeholder": "Napr. 1/1 alebo 1/105",
@@ -65117,7 +65117,7 @@ floorToTwoDecimals(evalRatio(podielPriestoruNaSpolocnychCastiachAZariadeniachDom
 
 V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
 
-:form-image-preview[Zobraziť ukážku LV k pozemkom]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_priznanie_fd91104c1d.png"}",
+:form-image-preview[Zobraziť ukážku LV k pozemkom]{preview="priznanie-k-dani-z-nehnutelnosti/pozemky-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",
@@ -65608,7 +65608,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_cislo_parcely_434882ea2f.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -66052,7 +66052,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                 "baOrder": 10,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Uveďte výmeru zastavanej plochy pozemku/ov, na ktorom je umiestnená stavba. Nájdete ju na LV, v časti A. (druh pozemku - zastavaná plocha a nádvorie). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_celkova_zastavana_plocha_08cf682735.png"}",
+                                    "helptextFooter": "Uveďte výmeru zastavanej plochy pozemku/ov, na ktorom je umiestnená stavba. Nájdete ju na LV, v časti A. (druh pozemku - zastavaná plocha a nádvorie). :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-celkova-zastavana-plocha"}",
                                     "helptextFooterMarkdown": true,
                                   },
                                   "ui:widget": "Number",
@@ -66271,7 +66271,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_cislo_parcely_434882ea2f.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -66408,7 +66408,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
                                 "baOrder": 11,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Nájdete ho na LV, časti B, vedľa údajov o vlastníkovi. Zadávajte celý zlomok. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_spoluvlastnicky_podiel_040f2c8742.png"}",
+                                    "helptextFooter": "Nájdete ho na LV, časti B, vedľa údajov o vlastníkovi. Zadávajte celý zlomok. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-spoluvlastnicky-podiel"}",
                                     "helptextFooterMarkdown": true,
                                     "inputType": "text",
                                     "placeholder": "Napr. 1/1",
@@ -66582,7 +66582,7 @@ V prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.
 
 V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, túto časť preskočte (napr. podávate priznanie dani k nehnuteľností za byt/nebytový priestor v bytovom dome).
 
-:form-image-preview[Zobraziť ukážku LV k jednoúčelovým stavbám]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_priznanie_6b1da85e39.png"}",
+:form-image-preview[Zobraziť ukážku LV k jednoúčelovým stavbám]{preview="priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",
@@ -66843,7 +66843,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                 "baOrder": 11,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_celkova_vymera_bdcf805b3b.png"}",
+                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-celkova-vymera"}",
                                     "helptextFooterMarkdown": true,
                                   },
                                   "ui:widget": "Number",
@@ -67167,7 +67167,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_cislo_parcely_490ea2bf14.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -67575,7 +67575,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                 "baOrder": 11,
                                 "baUiSchema": {
                                   "ui:options": {
-                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_celkova_vymera_bdcf805b3b.png"}",
+                                    "helptextFooter": "Výmera zastavanej plochy, na ktorej je postavená nebytová budova (pozrite LV s “Parcely registra “C” a parcelu s spôsobom využívania “16” alebo “15”). Ak je stavba na viacerých parceliach, sčítajte plochu. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-celkova-vymera"}",
                                     "helptextFooterMarkdown": true,
                                   },
                                   "ui:widget": "Number",
@@ -67653,7 +67653,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                           "baOrder": 2,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu resp. nebytového priestoru. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_podiel_priestoru_bbc845e631.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu resp. nebytového priestoru. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-podiel-priestoru"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 4827/624441",
@@ -67668,7 +67668,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                           "baOrder": 3,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_spoluvlastnicky_podiel_1fe5cf98c4.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-spoluvlastnicky-podiel"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 1/1 alebo 1/105",
@@ -67946,7 +67946,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, t�
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_cislo_parcely_490ea2bf14.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -68215,7 +68215,7 @@ K úspešnému vyplneniu potrebujete list(y) vlastníctva (LV):
 
 V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka, túto časť preskočte.
 
-:form-image-preview[Zobraziť ukážku LV k viacúčelovým stavbám]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_priznanie_fa01aa75f1.png"}",
+:form-image-preview[Zobraziť ukážku LV k viacúčelovým stavbám]{preview="priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",
@@ -68679,7 +68679,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                                     "baOrder": 2,
                                                     "baUiSchema": {
                                                       "ui:options": {
-                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_cislo_5fe531079c.png"}",
+                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-cislo"}",
                                                         "helptextFooterMarkdown": true,
                                                         "inputType": "text",
                                                         "selfColumn": "2/4",
@@ -68826,7 +68826,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_cislo_parcely_9402697765.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -69319,7 +69319,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                           "baOrder": 4,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_podiel_priestoru_5400bc2180.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-podiel-priestoru"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 4827/624441",
@@ -69347,7 +69347,7 @@ V prípade, že sa vás daň zo stavieb slúžiacich na viaceré účely netýka
                                           "baOrder": 6,
                                           "baUiSchema": {
                                             "ui:options": {
-                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_spoluvlastnicky_podiel_b5ff8a69eb.png"}",
+                                              "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-spoluvlastnicky-podiel"}",
                                               "helptextFooterMarkdown": true,
                                               "inputType": "text",
                                               "placeholder": "Napr. 1/150",
@@ -69557,7 +69557,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                                 "baOrder": 2,
                                                 "baUiSchema": {
                                                   "ui:options": {
-                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle priestoru. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_podiel_priestoru_e84e0c5dae.png"}",
+                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle priestoru. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-podiel-priestoru"}",
                                                     "helptextFooterMarkdown": true,
                                                     "inputType": "text",
                                                     "placeholder": "Napr. 124827/624441",
@@ -69575,7 +69575,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                                     "baOrder": 2,
                                                     "baUiSchema": {
                                                       "ui:options": {
-                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_cislo_5fe531079c.png"}",
+                                                        "helptextFooter": "Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-cislo"}",
                                                         "helptextFooterMarkdown": true,
                                                         "inputType": "text",
                                                         "selfColumn": "2/4",
@@ -69609,7 +69609,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                                 "baOrder": 4,
                                                 "baUiSchema": {
                                                   "ui:options": {
-                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_spoluvlastnicky_podiel_254472bedc.png"}",
+                                                    "helptextFooter": "Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-spoluvlastnicky-podiel"}",
                                                     "helptextFooterMarkdown": true,
                                                     "inputType": "text",
                                                     "placeholder": "Napr. 1/150",
@@ -69760,7 +69760,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
                                     "baOrder": 2,
                                     "baUiSchema": {
                                       "ui:options": {
-                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_cislo_parcely_9402697765.png"}",
+                                        "helptextFooter": "Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{preview="priznanie-k-dani-z-nehnutelnosti/byt-cislo-parcely"}",
                                         "helptextFooterMarkdown": true,
                                         "inputType": "text",
                                         "placeholder": "Napr. 7986/1",
@@ -70021,7 +70021,7 @@ ceil ((isSpecialCase ? celkovaVymeraSpecialCase : ratioNumerator(podielPriestoru
 
 V prípade, že sa vás daň z bytov a z nebytových priestorov netýka, túto časť preskočte.
 
-:form-image-preview[Zobraziť ukážku LV k bytovému domu]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_priznanie_b81026b48c.png"}",
+:form-image-preview[Zobraziť ukážku LV k bytovému domu]{preview="priznanie-k-dani-z-nehnutelnosti/bytovy-dom-list-vlastnictva"}",
                       "helptextMarkdown": true,
                       "labelSize": "h3",
                       "orientations": "row",

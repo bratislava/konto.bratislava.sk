@@ -14,13 +14,13 @@ import { kalkulackaFields } from './kalkulacky'
 import { stavbyBase } from './stavbyBase'
 import { StepEnum } from './stepEnum'
 import { vyplnitKrokRadio } from './vyplnitKrokRadio'
+import { formImagePreview } from '../../form-previews/formImagePreview'
 
 const celkovaZastavanaPlocha = number(
   'celkovaZastavanaPlocha',
   { type: 'integer', title: 'Celková zastavaná plocha', required: true, minimum: 0 },
   {
-    helptextFooter:
-      'Uveďte výmeru zastavanej plochy pozemku/ov, na ktorom je umiestnená stavba. Nájdete ju na LV, v časti A. (druh pozemku - zastavaná plocha a nádvorie). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_celkova_zastavana_plocha_08cf682735.png"}',
+    helptextFooter: `Uveďte výmeru zastavanej plochy pozemku/ov, na ktorom je umiestnená stavba. Nájdete ju na LV, v časti A. (druh pozemku - zastavaná plocha a nádvorie). ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-celkova-zastavana-plocha')}`,
     helptextFooterMarkdown: true,
   },
 )
@@ -34,8 +34,7 @@ const spoluvlastnickyPodiel = input(
   },
   {
     placeholder: 'Napr. 1/1',
-    helptextFooter:
-      'Nájdete ho na LV, časti B, vedľa údajov o vlastníkovi. Zadávajte celý zlomok. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_spoluvlastnicky_podiel_040f2c8742.png"}',
+    helptextFooter: `Nájdete ho na LV, časti B, vedľa údajov o vlastníkovi. Zadávajte celý zlomok. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-spoluvlastnicky-podiel')}`,
     helptextFooterMarkdown: true,
   },
 )
@@ -242,7 +241,7 @@ export default step(
   },
   vyplnitKrokRadio({
     title: 'Chcete podať daňové priznanie k dani zo stavieb slúžiacich na jeden účel?',
-    helptext: `K úspešnému vyplneniu oddielu potrebujete list vlastníctva (LV) k jednoúčelovej stavbe. Ide o tú časť LV, kde máte nadpis “Stavby” v časti “A: MAJETKOVÁ PODSTATA”.\n\nV prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, túto časť preskočte (napr. podávate priznanie dani k nehnuteľností za byt/nebytový priestor v bytovom dome).\n\n:form-image-preview[Zobraziť ukážku LV k jednoúčelovým stavbám]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_priznanie_6b1da85e39.png"}`,
+    helptext: `K úspešnému vyplneniu oddielu potrebujete list vlastníctva (LV) k jednoúčelovej stavbe. Ide o tú časť LV, kde máte nadpis “Stavby” v časti “A: MAJETKOVÁ PODSTATA”.\n\nV prípade, že sa vás daň zo stavieb slúžiacich na jeden účel netýka, túto časť preskočte (napr. podávate priznanie dani k nehnuteľností za byt/nebytový priestor v bytovom dome).\n\n${formImagePreview('priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-list-vlastnictva', 'Zobraziť ukážku LV k jednoúčelovým stavbám')}`,
     helptextMarkdown: true,
     fields: kalkulackaFields({
       title: 'Kalkulačka výpočtu výmery zastavanej plochy stavby',

@@ -41,6 +41,10 @@ on:
         type: string
         required: false
         default: ""
+    outputs:
+      deploy_tag:
+        description: "Cluster tag this workflow pushed, for the infra deploy (e.g. development-bb41f09). Empty in CI."
+        value: ${{ jobs.test.outputs.deploy_tag }}
     secrets:
       DOCKER_REGISTRY_USERNAME:
         required: true
@@ -66,6 +70,8 @@ jobs:
   test:
     name: Build ${{ inputs.service }}
     runs-on: bratislava
+    outputs:
+      deploy_tag: ${{ steps.sha.outputs.deploy_tag }}
     env:
       # Per-cluster deploy tag prefix (empty in CI).
       CLUSTER_PREFIX: ${{ inputs.cluster != '' && format('{0}-', inputs.cluster) || '' }}
@@ -94,7 +100,13 @@ jobs:
 
       - name: Resolve short SHA
         id: sha
-        run: echo "short_sha=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+          # The cluster tag this job pushes (built or re-tagged), for the infra deploy. Empty in CI.
+          if [ -n "$CLUSTER_PREFIX" ]; then
+            echo "deploy_tag=${CLUSTER_PREFIX}${SHORT_SHA}${ENV_SUFFIX:-}" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Docker build
         uses: bratislava/github-actions/.github/actions/setup-docker-build@7a3c849b65c1edbea5c3a95fd29952ae1f3e1412 # v3.0.1

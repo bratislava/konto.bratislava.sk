@@ -115,7 +115,7 @@
     "prisma-json-types-generator": "6.0.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
-    "vite": "8.3.7",
+    "vite": "8.4.5",
     "vitest": "5.1.2",
     "vitest-mock-extended": "6.0.1"
   },

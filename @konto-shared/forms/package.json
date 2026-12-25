@@ -89,7 +89,7 @@
     "app-root-dir": "1.0.2",
     "archiver": "8.0.0",
     "cross-env": "10.1.0",
-    "glob": "15.0.5",
+    "glob": "15.0.10",
     "inquirer": "16.0.0",
     "jest-image-snapshot": "6.5.2",
     "pdf-to-img": "7.0.2",

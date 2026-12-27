@@ -5,6 +5,7 @@ import { createStringItems } from '../../generator/helpers'
 import { object } from '../../generator/object'
 import { pravnyVztahSpoluvlastnictvo } from './pravnyVztahSpoluvlastnictvo'
 import { StepEnum } from './stepEnum'
+import { formImagePreview } from '../../form-previews/formImagePreview'
 
 export const stavbyBase = (step: StepEnum) => [
   input(
@@ -65,14 +66,10 @@ export const stavbyBase = (step: StepEnum) => [
         selfColumn: '2/4',
         placeholder: 'Napr. 7986/1',
         helptextFooter: {
-          [StepEnum.DanZPozemkov]:
-            'Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_cislo_parcely_c226f3335e.png"}',
-          [StepEnum.DanZoStaviebJedencel]:
-            'Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/4_stavba_cislo_parcely_434882ea2f.png"}',
-          [StepEnum.DanZoStaviebViacereUcely]:
-            'Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/5_stavba_cislo_parcely_490ea2bf14.png"}',
-          [StepEnum.DanZBytovANebytovychPriestorov]:
-            'Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_cislo_parcely_9402697765.png"}',
+          [StepEnum.DanZPozemkov]: `Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-cislo-parcely')}`,
+          [StepEnum.DanZoStaviebJedencel]: `Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/jednoucelova-stavba-cislo-parcely')}`,
+          [StepEnum.DanZoStaviebViacereUcely]: `Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/viacucelova-stavba-cislo-parcely')}`,
+          [StepEnum.DanZBytovANebytovychPriestorov]: `Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. Ak dom stojí na viacerých parcelách, uveďte prvú z nich. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/byt-cislo-parcely')}`,
         }[step],
         helptextFooterMarkdown: true,
       },

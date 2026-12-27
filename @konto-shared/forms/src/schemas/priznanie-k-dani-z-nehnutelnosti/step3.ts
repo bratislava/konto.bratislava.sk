@@ -16,13 +16,13 @@ import { kalkulackaFields } from './kalkulacky'
 import { pravnyVztahSpoluvlastnictvo } from './pravnyVztahSpoluvlastnictvo'
 import { StepEnum } from './stepEnum'
 import { vyplnitKrokRadio } from './vyplnitKrokRadio'
+import { formImagePreview } from '../../form-previews/formImagePreview'
 
 const celkovaVymeraPozemku = number(
   'celkovaVymeraPozemku',
   { type: 'integer', title: 'Celková výmera pozemku', required: true, minimum: 0 },
   {
-    helptextFooter:
-      'Zadávajte číslo, nachádza sa ako 2. v poradí v tabuľke na LV. Pozemky pod stavbami sa nezdaňujú. Sčítate len tie, ktoré majú iný kód využitia ako “15” a “16”. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_celkova_vymera_5584339554.png"}',
+    helptextFooter: `Zadávajte číslo, nachádza sa ako 2. v poradí v tabuľke na LV. Pozemky pod stavbami sa nezdaňujú. Sčítate len tie, ktoré majú iný kód využitia ako “15” a “16”. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-celkova-vymera')}`,
     helptextFooterMarkdown: true,
   },
 )
@@ -36,8 +36,7 @@ const podielPriestoruNaSpolocnychCastiachAZariadeniachDomu = input(
   },
   {
     placeholder: 'Napr. 4827/624441',
-    helptextFooter:
-      'Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. Ak ho nemáte, zadajte 1/1. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_podiel_priestoru_fcfeff4312.png"}',
+    helptextFooter: `Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. Ak ho nemáte, zadajte 1/1. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-podiel-priestoru')}`,
     helptextFooterMarkdown: true,
   },
 )
@@ -47,8 +46,7 @@ const spoluvlastnickyPodiel = input(
   { type: 'ba-ratio', title: 'Spoluvlastnícky podiel', required: true },
   {
     placeholder: 'Napr. 1/1 alebo 1/105',
-    helptextFooter:
-      'Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_spoluvlastnicky_podiel_7ddaa880cd.png"}',
+    helptextFooter: `Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-spoluvlastnicky-podiel')}`,
     helptextFooterMarkdown: true,
   },
 )
@@ -112,8 +110,7 @@ const innerArray = (kalkulacka: boolean) =>
           variant: 'nested',
           addButtonLabel: 'Pridať ďalší pozemok (na tom istom LV)',
           itemTitle: 'Pozemok č. {index}',
-          description:
-            'Pozemky pod stavbami, v ktorej máte nehnuteľnosť, sa nezdaňujú.\n\n:form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_3820df5501.png"}',
+          description: `Pozemky pod stavbami, v ktorej máte nehnuteľnosť, sa nezdaňujú.\n\n${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-nezdanovany-pozemok')}`,
           descriptionMarkdown: true,
           cannotAddItemMessage:
             'Dosiahli ste maximálny počet pozemkov (17) na jedno priznanie. Pridajte ďalšie priznanie.',
@@ -164,8 +161,7 @@ const innerArray = (kalkulacka: boolean) =>
               {
                 selfColumn: '2/4',
                 placeholder: 'Napr. 7986/1',
-                helptextFooter:
-                  'Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemok_cislo_parcely_c226f3335e.png"}',
+                helptextFooter: `Zadávajte číslo s lomítkom. Nachádza sa na LV ako parcelné číslo. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-cislo-parcely')}`,
                 helptextFooterMarkdown: true,
               },
             ),
@@ -220,8 +216,7 @@ const innerArray = (kalkulacka: boolean) =>
               ],
             },
             {
-              helptextFooter:
-                'V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_pozemky_druh_pozemku_1423bb0e43.png"}',
+              helptextFooter: `V prípade, že máte vydané právoplatné stavebné povolenie na stavbu vyberte možnosť G - Stavebné pozemky. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-druh-pozemku')}`,
               helptextFooterMarkdown: true,
             },
           ),
@@ -308,7 +303,7 @@ export default step(
   { title: 'Priznanie k dani z pozemkov', stepperTitle: 'Daň z pozemkov' },
   vyplnitKrokRadio({
     title: 'Chcete podať daňové priznanie k dani z pozemkov?',
-    helptext: `K úspešnému vyplneniu oddielov k pozemkom potrebujete list vlastníctva (LV) k pozemkom. Ide o tú časť LV, kde máte nadpis “Parcely registra "C", resp. "E" evidované na katastrálnej mape” v časti “A: MAJETKOVÁ PODSTATA”.\n\nV prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.\n\n:form-image-preview[Zobraziť ukážku LV k pozemkom]{src="https://city-account-strapi.s3.bratislava.sk/upload/3_priznanie_fd91104c1d.png"}`,
+    helptext: `K úspešnému vyplneniu oddielov k pozemkom potrebujete list vlastníctva (LV) k pozemkom. Ide o tú časť LV, kde máte nadpis “Parcely registra "C", resp. "E" evidované na katastrálnej mape” v časti “A: MAJETKOVÁ PODSTATA”.\n\nV prípade, že sa vás daň z pozemkov netýka, túto časť preskočte.\n\n${formImagePreview('priznanie-k-dani-z-nehnutelnosti/pozemky-list-vlastnictva', 'Zobraziť ukážku LV k pozemkom')}`,
     helptextMarkdown: true,
     fields: kalkulackaFields({
       title: 'Kalkulačka výpočtu výmery pozemkov',

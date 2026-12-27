@@ -13,6 +13,7 @@ import { kalkulackaFields } from './kalkulacky'
 import { stavbyBase } from './stavbyBase'
 import { StepEnum } from './stepEnum'
 import { vyplnitKrokRadio } from './vyplnitKrokRadio'
+import { formImagePreview } from '../../form-previews/formImagePreview'
 
 enum Typ {
   Byt,
@@ -100,8 +101,8 @@ const podielPriestoruNaSpolocnychCastiachAZariadeniachDomu = (typ: Typ) =>
       placeholder: typ === Typ.Byt ? 'Napr. 4827/624441' : 'Napr. 124827/624441',
       helptextFooter:
         typ === Typ.Byt
-          ? 'Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_podiel_priestoru_5400bc2180.png"}'
-          : 'Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle priestoru. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_podiel_priestoru_e84e0c5dae.png"}',
+          ? `Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle bytu. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/byt-podiel-priestoru')}`
+          : `Zadávajte celý zlomok. Nájdete ho vedľa údajov o vchode, poschodí a čísle priestoru. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-podiel-priestoru')}`,
       helptextFooterMarkdown: true,
     },
   )
@@ -114,8 +115,8 @@ const spoluvlastnickyPodiel = (typ: Typ) =>
       placeholder: 'Napr. 1/150',
       helptextFooter:
         typ === Typ.Byt
-          ? 'Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_byt_spoluvlastnicky_podiel_b5ff8a69eb.png"}'
-          : 'Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_spoluvlastnicky_podiel_254472bedc.png"}',
+          ? `Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/byt-spoluvlastnicky-podiel')}`
+          : `Zadávajte celý zlomok. Nájdete ho vedľa údajov o mene vlastníkov. ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-spoluvlastnicky-podiel')}`,
       helptextFooterMarkdown: true,
     },
   )
@@ -280,8 +281,7 @@ const innerArray = (kalkulacka: boolean) =>
                     },
                     {
                       selfColumn: '2/4',
-                      helptextFooter:
-                        'Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). :form-image-preview[Zobraziť ukážku]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_nebytovypriestor_cislo_5fe531079c.png"}',
+                      helptextFooter: `Napr. číslo parkovacieho státia alebo pivničnej kobky (malo by byť uvedené aj na LV). ${formImagePreview('priznanie-k-dani-z-nehnutelnosti/nebytovy-priestor-cislo')}`,
                       helptextFooterMarkdown: true,
                     },
                   ),
@@ -337,7 +337,7 @@ export default step(
   },
   vyplnitKrokRadio({
     title: 'Chcete podať daňové priznanie k dani z bytov a z nebytových priestorov v bytovom dome?',
-    helptext: `K úspešnému vyplneniu oddielu potrebujete list vlastníctva (LV) k jednotlivým priestorom. Ide o tú časť LV, kde máte nadpis “Byty a nebytové priestory” v časti “ČASŤ B: VLASTNÍCI A INÉ OPRÁVNENÉ OSOBY Z PRÁVA K NEHNUTEĽNOSTI”.\n\nV prípade, že sa vás daň z bytov a z nebytových priestorov netýka, túto časť preskočte.\n\n:form-image-preview[Zobraziť ukážku LV k bytovému domu]{src="https://city-account-strapi.s3.bratislava.sk/upload/6_priznanie_b81026b48c.png"}`,
+    helptext: `K úspešnému vyplneniu oddielu potrebujete list vlastníctva (LV) k jednotlivým priestorom. Ide o tú časť LV, kde máte nadpis “Byty a nebytové priestory” v časti “ČASŤ B: VLASTNÍCI A INÉ OPRÁVNENÉ OSOBY Z PRÁVA K NEHNUTEĽNOSTI”.\n\nV prípade, že sa vás daň z bytov a z nebytových priestorov netýka, túto časť preskočte.\n\n${formImagePreview('priznanie-k-dani-z-nehnutelnosti/bytovy-dom-list-vlastnictva', 'Zobraziť ukážku LV k bytovému domu')}`,
     helptextMarkdown: true,
     fields: kalkulackaFields({
       title: 'Kalkulačka výpočtu výmery podlahových plôch bytov a nebytových priestorov',

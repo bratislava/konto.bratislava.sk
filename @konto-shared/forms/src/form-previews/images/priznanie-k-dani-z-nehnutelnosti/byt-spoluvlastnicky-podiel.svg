@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.125 842.25" role="group" lang="sk" font-family="'Form Image Serif', 'Times New Roman', Times, serif" text-rendering="geometricPrecision">
+  <!-- Edit only as text. Design tools remove the texts and roles which screen readers need. -->
+  <g>
+    <g role="group" aria-label="Výpis z listu vlastníctva k bytu, strana 2">
+      <g aria-hidden="true">
+        <rect width="595.125" height="842.25" fill="#fff"/>
+        <rect x="473.4516" y="487" width="85.5884" height="64" fill="#e6f3ec"/>
+        <path d="M36 77.5H559.04V148.5H36ZM36 104.5H88.304M88.304 77.5V104.5M88.304 104.5H166.76M166.76 77.5V104.5M166.76 104.5H219.064M219.064 77.5V104.5M219.064 104.5H391.6672M391.6672 77.5V104.5M391.6672 104.5H480.584M480.584 77.5V104.5M480.584 104.5H559.04M36 121.5H88.304M88.304 104.5V121.5M88.304 121.5H166.76M166.76 104.5V121.5M166.76 121.5H219.064M219.064 104.5V121.5M219.064 121.5H391.6672M391.6672 104.5V121.5M391.6672 121.5H480.584M480.584 104.5V121.5M480.584 121.5H559.04M36 378H559.04V487H36ZM36 415H192.912M192.912 378V415M192.912 415H297.52M297.52 378V415M297.52 415H402.128M402.128 378V415M402.128 460H559.04M36 460H192.912M192.912 415V460M192.912 460H402.128M402.128 415V460M36 487H559.04V723H36ZM36 524H83.5491M83.5491 487V524M83.5491 524H473.4516M473.4516 487V524M473.4516 524H559.04M36 653H83.5491M83.5491 524V653M83.5491 551H473.4516M473.4516 524V551M473.4516 551H559.04M83.5491 568H559.04M83.5491 585H559.04M83.5491 602H559.04M83.5491 619H559.04M83.5491 636H559.04M83.5491 653H559.04M36 671H559.04M36 688H559.04M36 706H559.04" fill="none" stroke="#000" stroke-width="0.5"/>
+        <rect x="473.4516" y="487" width="85.5884" height="64" fill="none" stroke="#01843d" stroke-width="2.25"/>
+      </g>
+      <g role="heading" aria-level="3">
+        <text x="297.52" y="51.1" font-size="11" text-anchor="middle">Stavby</text>
+      </g>
+      <g role="paragraph">
+        <text x="559.04" y="66.7" font-size="10" text-anchor="end">Počet stavieb: 1</text>
+      </g>
+      <g role="table" aria-label="Stavby" aria-colcount="6" aria-rowcount="3">
+        <g role="row" aria-rowindex="1">
+          <g role="columnheader" aria-colindex="1">
+            <rect x="36" y="77.5" width="52.304" height="27" fill="transparent"/>
+            <text x="62.002" y="88.5" font-size="10" text-anchor="middle"><tspan x="62.002" y="88.5">Súpisné<tspan font-size="0"> </tspan></tspan><tspan x="62.002" y="98.5">číslo</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="2">
+            <rect x="88.304" y="77.5" width="78.456" height="27" fill="transparent"/>
+            <text x="127.382" y="88.5" font-size="10" text-anchor="middle"><tspan x="127.382" y="88.5">Na pozemku<tspan font-size="0"> </tspan></tspan><tspan x="127.382" y="98.5">parcelné číslo</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="3">
+            <rect x="166.76" y="77.5" width="52.304" height="27" fill="transparent"/>
+            <text x="192.762" y="88.5" font-size="10" text-anchor="middle"><tspan x="192.762" y="88.5">Druh<tspan font-size="0"> </tspan></tspan><tspan x="192.762" y="98.5">stavby</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="4">
+            <rect x="219.064" y="77.5" width="172.6032" height="27" fill="transparent"/>
+            <text x="305.2156" y="88.5" font-size="10" text-anchor="middle">Popis stavby</text>
+          </g>
+          <g role="columnheader" aria-colindex="5">
+            <rect x="391.6672" y="77.5" width="88.9168" height="27" fill="transparent"/>
+            <text x="435.9756" y="88.5" font-size="10" text-anchor="middle"><tspan x="435.9756" y="88.5">Druh chránenej<tspan font-size="0"> </tspan></tspan><tspan x="435.9756" y="98.5">nehnuteľnosti</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="6">
+            <rect x="480.584" y="77.5" width="78.456" height="27" fill="transparent"/>
+            <text x="519.662" y="88.5" font-size="10" text-anchor="middle"><tspan x="519.662" y="88.5">Umiestnenie<tspan font-size="0"> </tspan></tspan><tspan x="519.662" y="98.5">stavby</tspan></text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="2">
+          <g role="cell" aria-colindex="1">
+            <rect x="36" y="104.5" width="52.304" height="17" fill="transparent"/>
+            <text x="84.134" y="115.5" font-size="10" text-anchor="end">27</text>
+          </g>
+          <g role="cell" aria-colindex="2">
+            <rect x="88.304" y="104.5" width="78.456" height="17" fill="transparent"/>
+            <text x="162.44" y="115.5" font-size="10" text-anchor="end">11352/2</text>
+          </g>
+          <g role="cell" aria-colindex="3">
+            <rect x="166.76" y="104.5" width="52.304" height="17" fill="transparent"/>
+            <text x="214.894" y="115.5" font-size="10" text-anchor="end">9</text>
+          </g>
+          <g role="cell" aria-colindex="4">
+            <rect x="219.064" y="104.5" width="172.6032" height="17" fill="transparent"/>
+            <text x="222.934" y="115.5" font-size="10">Príkladná 6</text>
+          </g>
+          <g role="cell" aria-colindex="5">
+            <rect x="391.6672" y="104.5" width="88.9168" height="17" fill="transparent"/>
+          </g>
+          <g role="cell" aria-colindex="6">
+            <rect x="480.584" y="104.5" width="78.456" height="17" fill="transparent"/>
+            <text x="554.87" y="115.5" font-size="10" text-anchor="end">1</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="3">
+          <g role="cell" aria-colindex="1" aria-colspan="6">
+            <rect x="36" y="121.5" width="523.04" height="27" fill="transparent"/>
+            <text x="39.87" y="132.5" font-size="10"><tspan x="39.87" y="132.5">Iné údaje:<tspan font-size="0"> </tspan></tspan><tspan x="39.87" y="142.5">Bez zápisu</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g>
+        <g role="heading" aria-level="4">
+          <text x="39.85" y="169.5" font-size="10">Legenda</text>
+        </g>
+        <g>
+          <g role="paragraph">
+            <text x="42.37" y="186.5" font-size="10">Druh stavby</text>
+          </g>
+          <g role="list" aria-label="Druh stavby">
+            <g role="listitem">
+              <text x="73.65" y="203.5" font-size="10" text-anchor="end">9<tspan font-size="0">&#160;</tspan></text>
+              <text x="81.75" y="203.5" font-size="10">Bytový dom</text>
+            </g>
+          </g>
+        </g>
+        <g>
+          <g role="paragraph">
+            <text x="42.37" y="220.5" font-size="10">Umiestnenie stavby</text>
+          </g>
+          <g role="list" aria-label="Umiestnenie stavby">
+            <g role="listitem">
+              <text x="73.65" y="237.5" font-size="10" text-anchor="end">1<tspan font-size="0">&#160;</tspan></text>
+              <text x="81.75" y="237.5" font-size="10">Stavba postavená na zemskom povrchu</text>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g role="heading" aria-level="4">
+        <text x="36" y="285.15" font-size="12">ČASŤ B: VLASTNÍCI A INÉ OPRÁVNENÉ OSOBY Z PRÁVA K NEHNUTEĽNOSTI</text>
+      </g>
+      <g role="heading" aria-level="5">
+        <text x="297.52" y="336.6" font-size="11" text-anchor="middle">Byty</text>
+      </g>
+      <g role="paragraph">
+        <text x="559.04" y="352.1" font-size="10" text-anchor="end">Počet bytov: 1</text>
+      </g>
+      <g role="table" aria-label="Byt" aria-colcount="4" aria-rowcount="3">
+        <g role="row" aria-rowindex="1">
+          <g role="cell" aria-colindex="1">
+            <rect x="36" y="378" width="156.912" height="37" fill="transparent"/>
+            <text x="39.87" y="394" font-size="10"><tspan x="39.87" y="394">Vchod (číslo)<tspan font-size="0"> </tspan></tspan><tspan x="39.87" y="409">Príkladná 6</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="2">
+            <rect x="192.912" y="378" width="104.608" height="37" fill="transparent"/>
+            <text x="196.782" y="394" font-size="10"><tspan x="196.782" y="394">Poschodie<tspan font-size="0"> </tspan></tspan><tspan x="196.782" y="409">2</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="3">
+            <rect x="297.52" y="378" width="104.608" height="37" fill="transparent"/>
+            <text x="301.39" y="394" font-size="10"><tspan x="301.39" y="394">Číslo bytu<tspan font-size="0"> </tspan></tspan><tspan x="301.39" y="409">7</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="4" aria-rowspan="2">
+            <rect x="402.128" y="378" width="156.912" height="82" fill="transparent"/>
+            <text x="405.998" y="394" font-size="10"><tspan x="405.998" y="394">Podiel priestoru na spoločných<tspan font-size="0"> </tspan></tspan><tspan x="405.998" y="409">častiach a spoločných zariadeniach<tspan font-size="0"> </tspan></tspan><tspan x="405.998" y="424">domu, na príslušenstve a<tspan font-size="0"> </tspan></tspan><tspan x="405.998" y="439">spoluvlastnícky podiel k pozemku<tspan font-size="0"> </tspan></tspan><tspan x="405.998" y="454">5847/80041</tspan></text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="2">
+          <g role="cell" aria-colindex="1">
+            <rect x="36" y="415" width="156.912" height="45" fill="transparent"/>
+            <text x="39.87" y="431" font-size="10"><tspan x="39.87" y="431">Súpisné číslo<tspan font-size="0"> </tspan></tspan><tspan x="39.87" y="446">27</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="2" aria-colspan="2">
+            <rect x="192.912" y="415" width="209.216" height="45" fill="transparent"/>
+            <text x="196.782" y="431" font-size="10">Miestna časť</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="3">
+          <g role="cell" aria-colindex="1" aria-colspan="4">
+            <rect x="36" y="460" width="523.04" height="27" fill="transparent"/>
+            <text x="39.87" y="471" font-size="10"><tspan x="39.87" y="471">Iné údaje:<tspan font-size="0"> </tspan></tspan><tspan x="39.87" y="481">Bez zápisu</tspan></text>
+          </g>
+        </g>
+      </g>
+      <g role="table" aria-label="Vlastníci" aria-colcount="3" aria-rowcount="12">
+        <g role="row" aria-rowindex="1">
+          <g role="columnheader" aria-colindex="1">
+            <rect x="36" y="487" width="47.5491" height="37" fill="transparent"/>
+            <text x="59.6245" y="498" font-size="10" text-anchor="middle"><tspan x="59.6245" y="498">Poradové<tspan font-size="0"> </tspan></tspan><tspan x="59.6245" y="508">číslo</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="2">
+            <rect x="83.5491" y="487" width="389.9025" height="37" fill="transparent"/>
+            <text x="87.4191" y="498" font-size="10"><tspan x="87.4191" y="498">Titul, priezvisko, meno, odné meno / Názov<tspan font-size="0"> </tspan></tspan><tspan x="87.4191" y="508">Miesto trvalého pobytu / Sídlo<tspan font-size="0"> </tspan></tspan><tspan x="87.4191" y="518">Dátum narodenia, rodné číslo / IČO / Iný identifikačný údaj</tspan></text>
+          </g>
+          <g role="columnheader" aria-colindex="3">
+            <rect x="473.4516" y="487" width="85.5884" height="37" fill="transparent"/>
+            <text x="477.3216" y="498" font-size="1" fill="transparent">Zvýraznené:&#160;</text>
+            <text x="477.3216" y="498" font-size="10"><tspan x="477.3216" y="498">Spoluvlastnícky<tspan font-size="0"> </tspan></tspan><tspan x="477.3216" y="508">podiel</tspan></text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="2">
+          <g role="cell" aria-colindex="1" aria-rowspan="7">
+            <rect x="36" y="524" width="47.5491" height="129" fill="transparent"/>
+            <text x="59.6245" y="535" font-size="10" text-anchor="middle">5</text>
+          </g>
+          <g role="cell" aria-colindex="2">
+            <rect x="83.5491" y="524" width="389.9025" height="27" fill="transparent"/>
+            <text x="87.4191" y="535" font-size="10"><tspan x="87.4191" y="535">Príkladný Peter r. Príkladný, Mgr., Príkladná 6, Bratislava, PSČ 831 03, SR, Dátum narodenia:<tspan font-size="0"> </tspan></tspan><tspan x="87.4191" y="545">01.01.1992</tspan></text>
+          </g>
+          <g role="cell" aria-colindex="3">
+            <rect x="473.4516" y="524" width="85.5884" height="27" fill="transparent"/>
+            <text x="477.3216" y="535" font-size="1" fill="transparent">Zvýraznené:&#160;</text>
+            <text x="516.0958" y="535" font-size="10" text-anchor="middle">1/1</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="3">
+          <g role="cell" aria-colindex="2" aria-colspan="2">
+            <rect x="83.5491" y="551" width="475.4909" height="17" fill="transparent"/>
+            <text x="87.4191" y="562" font-size="10">Titul nadobudnutia</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="4">
+          <g role="cell" aria-colindex="2" aria-colspan="2">
+            <rect x="83.5491" y="568" width="475.4909" height="17" fill="transparent"/>
+            <text x="87.4191" y="579" font-size="10">Kúpna zmluva V-124588/2021 zo dňa 29.11.2021</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="5">
+          <g role="cell" aria-colindex="2" aria-colspan="2">
+            <rect x="83.5491" y="585" width="475.4909" height="17" fill="transparent"/>
+            <text x="87.4191" y="596" font-size="10">Iné údaje</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="6">
+          <g role="cell" aria-colindex="2" aria-colspan="2">
+            <rect x="83.5491" y="602" width="475.4909" height="17" fill="transparent"/>
+            <text x="87.4191" y="613" font-size="10">Zmena adresy,</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="7">
+          <g role="cell" aria-colindex="2" aria-colspan="2">
+            <rect x="83.5491" y="619" width="475.4909" height="17" fill="transparent"/>
+            <text x="87.4191" y="630" font-size="10">Poznámky</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="8">
+          <g role="cell" aria-colindex="2" aria-colspan="2">
+            <rect x="83.5491" y="636" width="475.4909" height="17" fill="transparent"/>
+            <text x="87.4191" y="647" font-size="10">Bez zápisu.</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="9">
+          <g role="columnheader" aria-colindex="1" aria-colspan="3">
+            <rect x="36" y="653" width="523.04" height="18" fill="transparent"/>
+            <text x="297.37" y="664.7" font-size="11" text-anchor="middle">Správca</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="10">
+          <g role="cell" aria-colindex="1" aria-colspan="3">
+            <rect x="36" y="671" width="523.04" height="17" fill="transparent"/>
+            <text x="297.37" y="682" font-size="10" text-anchor="middle">Neevidovaní</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="11">
+          <g role="columnheader" aria-colindex="1" aria-colspan="3">
+            <rect x="36" y="688" width="523.04" height="18" fill="transparent"/>
+            <text x="297.37" y="699.7" font-size="11" text-anchor="middle">Iná oprávnená osoba</text>
+          </g>
+        </g>
+        <g role="row" aria-rowindex="12">
+          <g role="cell" aria-colindex="1" aria-colspan="3">
+            <rect x="36" y="706" width="523.04" height="17" fill="transparent"/>
+            <text x="297.37" y="717" font-size="10" text-anchor="middle">Neevidovaní</text>
+          </g>
+        </g>
+      </g>
+      <g role="paragraph">
+        <text x="36" y="736.8" font-size="10">Ostatné priestory nevyžiadané.</text>
+      </g>
+      <g role="heading" aria-level="4">
+        <text x="36" y="789.3" font-size="12">ČASŤ C: ŤARCHY</text>
+      </g>
+      <g role="paragraph">
+        <text x="529.95" y="805.05" font-size="10">2 z 3</text>
+      </g>
+    </g>
+  </g>
+</svg>

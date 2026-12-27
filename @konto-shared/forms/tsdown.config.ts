@@ -3,8 +3,10 @@ import { defineConfig } from 'tsdown'
 export default defineConfig({
   // Every source file is an entry and the output mirrors `src`, so the `./*` subpath exports keep
   // working.
-  entry: ['src/**/*.{ts,tsx}'],
+  entry: ['src/**/*.{ts,tsx}', '!src/**/*.d.ts'],
   unbundle: true,
+  // The images are rendered inline, so consumers get their content without any setup of their own.
+  loader: { '.svg': 'text' },
   // `.js` and `.d.ts` (the package is `"type": "module"`), as the `exports` map expects.
   fixedExtension: false,
   tsconfig: 'tsconfig.build.json',

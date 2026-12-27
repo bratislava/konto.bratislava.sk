@@ -33,6 +33,8 @@ type FormImagePreviewModalProps = {
   description: string
   /** Content of the SVG file. */
   markup: string
+  /** Styles the SVG needs. */
+  css: string
   onClose: () => void
 }
 
@@ -40,6 +42,7 @@ const FormImagePreviewModal = ({
   title,
   description,
   markup,
+  css,
   onClose,
 }: FormImagePreviewModalProps) => {
   const { t } = useTranslation()
@@ -74,6 +77,7 @@ const FormImagePreviewModal = ({
           return (
             // The zoom plugin measures the slide by its HTML element, which can't be an SVG.
             <div className="relative shrink-0">
+              <style>{css}</style>
               <h2 className="sr-only">{dialogTitle}</h2>
               <p id={descriptionId} className="sr-only">
                 {description}

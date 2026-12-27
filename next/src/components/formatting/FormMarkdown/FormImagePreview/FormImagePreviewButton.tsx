@@ -19,19 +19,19 @@ const FormImagePreviewButton = ({ name, children }: FormImagePreviewButtonProps)
   const { t } = useTranslation()
   const { showToast } = useToast()
 
-  const { title, description, loadSvg } = getFormImagePreview(name)
+  const { title, description, loadSvg, loadCss } = getFormImagePreview(name)
 
   // The modal opens when everything is loaded, a document added to an open one would be announced
   // as a whole by screen readers.
   const {
-    data: markup,
+    data: image,
     mutate: open,
     reset: close,
   } = useMutation({
     mutationFn: async () => {
-      const [svg] = await Promise.all([loadSvg(), importModal()])
+      const [svg, css] = await Promise.all([loadSvg(), loadCss(), importModal()])
 
-      return svg.default
+      return { markup: svg.default, css: css.default }
     },
     networkMode: 'always',
     onError: () => {
@@ -46,11 +46,12 @@ const FormImagePreviewButton = ({ name, children }: FormImagePreviewButtonProps)
         {/* There are many buttons with the same text on a page. */}
         <span className="sr-only">: {title}</span>
       </Button>
-      {markup ? (
+      {image ? (
         <FormImagePreviewModal
           title={title}
           description={description}
-          markup={markup}
+          markup={image.markup}
+          css={image.css}
           onClose={close}
         />
       ) : null}

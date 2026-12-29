@@ -1,4 +1,5 @@
 import { TaxFormData, TaxPdfMapping } from '../../types'
+import { formatDatePdf } from '../shared/dates'
 import { getPocty } from '../shared/functions'
 import { prilohyShared } from '../shared/prilohyShared'
 import { formatIntegerPdf } from './functions'
@@ -56,7 +57,7 @@ function formatNonZeroInteger(value: number) {
 
 export const prilohy = (data: TaxFormData) => {
   const mapping = prilohyShared(data)
-  const currentDate = new Date()
+  const [day, month, year] = (formatDatePdf(new Date()) ?? '').split('.')
   const prilohaCisloFields = getPrilohaCisloFields(data)
 
   return {
@@ -64,9 +65,9 @@ export const prilohy = (data: TaxFormData) => {
     '2_Priloha2': formatNonZeroInteger(mapping.oddiel3),
     '2_Priloha3': formatNonZeroInteger(mapping.oddiel4),
     '2_Priloha7': mapping.zobrazitOslobodenie ? '1' : undefined,
-    '2_Datum1': currentDate.getDate().toString().padStart(2, '0'),
-    '2_Datum2': (currentDate.getMonth() + 1).toString().padStart(2, '0'),
-    '2_Datum4': currentDate.getFullYear().toString().slice(-2),
+    '2_Datum1': day,
+    '2_Datum2': month,
+    '2_Datum4': year.slice(-2),
     ...prilohaCisloFields,
   }
 }

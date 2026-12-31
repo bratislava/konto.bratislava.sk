@@ -8,12 +8,20 @@ import {
 } from '../user/dtos/user-modification-response.dto'
 import { UserErrorsEnum, UserErrorsResponseEnum } from '../user/user.error.enum'
 import { UserService } from '../user/user.service'
+import { UserUnverificationService } from '../user/user-unverification.service'
 import { VerificationDataForUserResponseDto } from '../user-verification/dtos/verification-response.dto'
 import { VerificationService } from '../user-verification/verification.service'
 import { CognitoUserAttributesEnum } from '../utils/global-dtos/cognito.dto'
 import { CognitoSubservice } from '../utils/subservices/cognito.subservice'
-import { ManuallyVerifyUserRequestDto } from './dtos/requests.admin.dto'
-import { OnlySuccessDto, UserVerifyState } from './dtos/responses.admin.dto'
+import {
+  ManuallyVerifyUserRequestDto,
+  UnverifyUsersWithFailingEdeskUpdateRequestDto,
+} from './dtos/requests.admin.dto'
+import {
+  OnlySuccessDto,
+  UnverifyUsersWithFailingEdeskUpdateResponseDto,
+  UserVerifyState,
+} from './dtos/responses.admin.dto'
 import { COGNITO_SYNC_CONFIG_DB_KEY } from './utils/constants'
 
 /**
@@ -44,6 +52,7 @@ export class AdminService {
     private errorFactoryService: ErrorFactoryService,
     private prismaService: PrismaService,
     private readonly userService: UserService,
+    private readonly userUnverificationService: UserUnverificationService,
     private readonly verificationService: VerificationService,
     private readonly logger: LineLoggerService
   ) {}
@@ -115,6 +124,12 @@ export class AdminService {
 
   async markAccountsAsDeceased(birthNumberList: string[]): Promise<MarkDeceasedAccountResponseDto> {
     return await this.userService.markAccountsAsDeceased(birthNumberList)
+  }
+
+  async unverifyUsersWithFailingEdeskUpdate(
+    data: UnverifyUsersWithFailingEdeskUpdateRequestDto
+  ): Promise<UnverifyUsersWithFailingEdeskUpdateResponseDto> {
+    return await this.userUnverificationService.unverifyUsersWithFailingEdeskUpdate(data)
   }
 
   async getVerificationDataForUser(email: string): Promise<VerificationDataForUserResponseDto> {

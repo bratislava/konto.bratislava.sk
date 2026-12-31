@@ -11,9 +11,12 @@ import {
   BloomreachCommandDataKind,
   BloomreachCommandNameEnum,
   BloomreachConsentActionEnum,
+  BloomreachConsentEventCommandData,
   BloomreachCustomerCommand,
   BloomreachEventCommand,
   BloomreachEventNameEnum,
+  BloomreachUnverificationEventCommandData,
+  BloomreachUnverificationReasonEnum,
   Consent,
 } from './bloomreach.types'
 import { BloomreachContactDatabaseService } from './contact-database/bloomreach-contact-database.service'
@@ -153,7 +156,28 @@ export class BloomreachPayloadBuilder {
     }
   }
 
-  buildConsentEventCommands(consents: Consent[], externalId: string): BloomreachEventCommand[] {
+  buildUnverificationEventCommand(
+    externalId: string,
+    reason: BloomreachUnverificationReasonEnum
+  ): BloomreachEventCommand<BloomreachUnverificationEventCommandData> {
+    return {
+      commandName: BloomreachCommandNameEnum.CUSTOMERS_EVENTS,
+      commandData: {
+        kind: BloomreachCommandDataKind.EVENT,
+        customer_ids: {
+          city_account_id: externalId,
+        },
+        properties: { reason },
+        event_type: BloomreachEventNameEnum.UNVERIFICATION,
+        timestamp: nowUnixSeconds(),
+      },
+    }
+  }
+
+  buildConsentEventCommands(
+    consents: Consent[],
+    externalId: string
+  ): BloomreachEventCommand<BloomreachConsentEventCommandData>[] {
     return consents.map((consent) => ({
       commandName: BloomreachCommandNameEnum.CUSTOMERS_EVENTS,
       commandData: {

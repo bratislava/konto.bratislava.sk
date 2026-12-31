@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common'
 
 import BaConfigService from '../config/ba-config.service'
 import { ConsentEnum } from '../generated/prisma/enums'
-import { Consent } from './bloomreach.types'
+import { BloomreachUnverificationReasonEnum, Consent } from './bloomreach.types'
 import { BloomreachOutboxWriterService } from './bloomreach-outbox-writer.service'
 import { nowUnixSeconds } from './bloomreach-payload.builder'
 
@@ -21,20 +21,14 @@ export class BloomreachOutboxService {
       return
     }
 
-    try {
-      await this.outboxWriter.queueCustomerCommand(externalId, phoneNumber)
-
-      this.logger.debug(`Queued customers command for ${externalId}`)
-    } catch (error) {
-      this.logger.error(
-        this.errorFactoryService.InternalServerErrorException({
-          errorEnum: ErrorEnum.INTERNAL_SERVER_ERROR,
-          message: 'Failed to queue customer tracking',
-          console: { externalId, hasPhoneNumber: !!phoneNumber },
-          error,
-        })
-      )
-    }
+    await this.queueOrLogFailure(
+      async () => {
+        await this.outboxWriter.queueCustomerCommand(externalId, phoneNumber)
+        this.logger.debug(`Queued customers command for ${externalId}`)
+      },
+      'Failed to queue customer tracking',
+      { externalId, hasPhoneNumber: !!phoneNumber }
+    )
   }
 
   /**
@@ -78,25 +72,37 @@ export class BloomreachOutboxService {
       return
     }
 
-    try {
-      await this.outboxWriter.queueConsentEvents(consents, externalId, terminal)
+    await this.queueOrLogFailure(
+      async () => {
+        await this.outboxWriter.queueConsentEvents(consents, externalId, terminal)
+        this.logger.debug(`Queued ${consents.length} consent events for ${userType} ${externalId}`)
+      },
+      'Failed to queue consent events',
+      { externalId, userId, userType, eventCount: consents.length }
+    )
+  }
 
-      this.logger.debug(`Queued ${consents.length} consent events for ${userType} ${externalId}`)
-    } catch (error) {
-      this.logger.error(
-        this.errorFactoryService.InternalServerErrorException({
-          errorEnum: ErrorEnum.INTERNAL_SERVER_ERROR,
-          message: 'Failed to queue consent events',
-          console: {
-            externalId,
-            userId,
-            userType,
-            eventCount: consents.length,
-          },
-          error,
-        })
-      )
+  /**
+   * Track that the customer's identity verification was revoked.
+   *
+   * Bloomreach should set/reset its attributes in a scenario based on this event.
+   */
+  async trackUnverification(
+    externalId: string,
+    reason: BloomreachUnverificationReasonEnum
+  ): Promise<void> {
+    if (this.baConfigService.bloomreach.integrationState !== 'ACTIVE') {
+      return
     }
+
+    await this.queueOrLogFailure(
+      async () => {
+        await this.outboxWriter.queueUnverificationEvent(externalId, reason)
+        this.logger.debug(`Queued unverification event for ${externalId}`)
+      },
+      'Failed to queue unverification event',
+      { externalId, reason }
+    )
   }
 
   async anonymizeCustomer(externalId: string): Promise<void> {
@@ -118,16 +124,30 @@ export class BloomreachOutboxService {
       true
     )
 
-    try {
-      await this.outboxWriter.queueAnonymizeCommand(externalId, anonymizedAt)
+    await this.queueOrLogFailure(
+      async () => {
+        await this.outboxWriter.queueAnonymizeCommand(externalId, anonymizedAt)
+        this.logger.debug(`Queued anonymize commands for ${externalId}`)
+      },
+      'Failed to queue anonymize commands',
+      { externalId }
+    )
+  }
 
-      this.logger.debug(`Queued anonymize commands for ${externalId}`)
+  /** Logs a failure to queue instead of throwing, so Bloomreach tracking never breaks the caller. */
+  private async queueOrLogFailure(
+    queue: () => Promise<void>,
+    failureMessage: string,
+    logContext: Record<string, unknown>
+  ): Promise<void> {
+    try {
+      await queue()
     } catch (error) {
       this.logger.error(
         this.errorFactoryService.InternalServerErrorException({
           errorEnum: ErrorEnum.INTERNAL_SERVER_ERROR,
-          message: 'Failed to queue anonymize commands',
-          console: { externalId },
+          message: failureMessage,
+          console: logContext,
           error,
         })
       )
